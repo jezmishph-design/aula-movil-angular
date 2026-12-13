@@ -1,0 +1,10 @@
+<div class="app-shell">
+  <aside class="sidebar" [class.is-open]="menuOpen" aria-label="Navegación principal">
+    <a class="brand" routerLink="/cursos" (click)="menuOpen=false"><img src="catalog-icon.svg" alt="" width="42" height="42"><span>Aula Móvil<small>APRENDE A TU RITMO</small></span></a>
+    <p class="nav-label">MI ESPACIO</p>
+    <nav><a routerLink="/cursos" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" (click)="menuOpen=false"><span aria-hidden="true">▤</span> Explorar cursos</a><a routerLink="/cursos/favoritos" routerLinkActive="active" (click)="menuOpen=false"><span aria-hidden="true">♡</span> Mis favoritos</a></nav>
+    <div class="sidebar-footer"><span class="status-dot"></span> Tu próxima idea empieza aquí<small>Angular + NativeScript</small></div>
+  </aside>
+  <button *ngIf="menuOpen" class="menu-overlay" (click)="menuOpen=false" aria-label="Cerrar menú"></button>
+  <div class="workspace"><header class="topbar"><button class="menu-toggle" (click)="menuOpen=!menuOpen" [attr.aria-expanded]="menuOpen" aria-label="Abrir menú">☰</button><span>Mi aprendizaje <span class="breadcrumb">/ Aula Móvil</span></span><span class="web-badge">VERSIÓN WEB</span></header><main id="contenido"><router-outlet></router-outlet></main><footer class="page-footer">Un paso a la vez. Un aprendizaje para siempre.<span>Proyecto académico · 2026</span></footer></div>
+</div>

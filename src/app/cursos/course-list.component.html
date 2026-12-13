@@ -1,0 +1,19 @@
+<ActionBar title="Mis cursos" class="action-bar">
+  <NavigationButton visibility="hidden"></NavigationButton>
+  <ActionItem ios.position="left" android.position="actionBar" (tap)="openDrawer()"><Label text="&#xf0c9;" class="fas"></Label></ActionItem>
+</ActionBar>
+<GridLayout rows="auto, auto, *" class="courses-page">
+  <SearchBar row="0" hint="Buscar curso o tecnología" [(ngModel)]="query"></SearchBar>
+  <Label row="1" [text]="deviceMessage" class="platform-note"></Label>
+  <ScrollView row="2"><StackLayout class="course-list">
+    <Label *ngIf="courses.length === 0" text="No encontramos cursos. Prueba otra búsqueda." textWrap="true"></Label>
+    <StackLayout *ngFor="let course of courses; trackBy: trackById" class="course-card">
+      <Label [text]="course.category + ' · ' + course.level" class="course-category"></Label>
+      <Label [text]="course.title" textWrap="true" class="course-title"></Label>
+      <Label [text]="course.description" textWrap="true" class="course-description"></Label>
+      <Label [text]="course.minutes + ' minutos'" class="course-category"></Label>
+      <Button text="Ver curso" (tap)="open(course.id)" class="primary-button"></Button>
+      <Button [text]="catalog.isFavorite(course.id) ? 'Quitar de favoritos' : 'Guardar en favoritos'" (tap)="catalog.toggleFavorite(course.id)"></Button>
+    </StackLayout>
+  </StackLayout></ScrollView>
+</GridLayout>

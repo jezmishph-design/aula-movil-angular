@@ -1,0 +1,4 @@
+@import './courses-common.css';
+/* Misma clase, variante Android elegida por el resolvedor NativeScript. */
+.course-card { border-radius: 6; }
+.primary-button { background-color: #176b5a; border-radius: 6; }

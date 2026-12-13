@@ -1,0 +1,14 @@
+Aula Móvil Angular
+Derivado de @nativescript/template-drawer-navigation-ng 8.8.0.
+Copyright de la plantilla: NativeScript Team y sus colaboradores.
+Repositorio oficial: https://github.com/NativeScript/nativescript-app-templates
+Licencia de la plantilla: Apache-2.0; se conserva en LICENSE.
+
+Modificaciones de este proyecto: feature Cursos (lista, detalle y favoritos),
+servicio compartido y adaptadores, integración al drawer, estilos por plataforma,
+ícono catalog_icon, versión Angular web, pruebas y documentación.
+Los archivos de fonts proceden de la plantilla y conservan sus metadatos originales.
+Ícono catalog_icon: dibujo vectorial propio para este proyecto.
+
+Los archivos de fuente Font Awesome 5 incluidos en la plantilla usan SIL OFL 1.1.
+Se adjunta LICENSE-FONT-AWESOME.txt con los términos del distribuidor.

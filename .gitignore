@@ -1,0 +1,9 @@
+node_modules/
+platforms/
+hooks/
+dist/
+.angular/
+.test-build/
+.check-mobile/
+*.log
+.DS_Store

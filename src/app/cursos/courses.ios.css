@@ -1,0 +1,4 @@
+@import './courses-common.css';
+/* Misma clase, variante iOS elegida por el resolvedor NativeScript. */
+.course-card { border-radius: 18; }
+.primary-button { background-color: #245edb; border-radius: 18; }
