@@ -1,43 +1,58 @@
-# Entrega final de Aula Móvil
+# Entrega final — Aula Móvil
 
-## URL para la plataforma del curso
+## Dirección que debes entregar
 
 https://github.com/jezmishph-design/aula-movil-angular
 
-Esta es la dirección del repositorio de código que pide la consigna. El código es público y el README relaciona los diez requisitos con los archivos que los demuestran.
+Es la URL del repositorio de código público. La consigna pide esta dirección; el enlace de una página web y un ZIP no la sustituyen.
 
-## Qué contiene esta versión
+## Título y descripción sugeridos
 
-- Seis cursos con título, descripción, categoría, nivel, duración sugerida y objetivo.
-- Tres lecciones por curso: 18 explicaciones con ejemplo y actividad práctica.
-- Lista con búsqueda, detalle completo, temario y estados vacíos.
-- Agregar y quitar favoritos desde lista y detalle; consultar y abrir los guardados.
-- Favoritos persistentes mediante el servicio global y los adaptadores web/móvil.
-- Código de negocio y contenido compartidos entre Angular web y NativeScript.
-- Evidencias de la plantilla, módulos, rutas, ngFor, CSS por plataforma, ícono e isAndroid.
+**Aula Móvil: catálogo interactivo de cursos con Angular y NativeScript.**
 
-## Cómo actualizar una copia descargada como ZIP
+Aplicación educativa que permite buscar cursos, consultar su contenido, guardar favoritos y escribir notas de aprendizaje. Integra actualización del listado mediante pull to refresh, selección de categorías con un diálogo action, notificaciones toast, validación personalizada, gestos, animaciones y una pantalla de inicio Android personalizada.
 
-1. Descarga el ZIP actual desde GitHub: Code → Download ZIP.
-2. Extrae el contenido en una carpeta nueva para conservar cualquier cambio de tu copia anterior.
-3. Entra en la carpeta donde está package.json. En el Explorador de Windows escribe cmd en la barra de dirección y pulsa Enter.
-4. Instala las dependencias con npm ci.
-5. Para web, ejecuta npm run start:web y abre http://localhost:4200.
-6. Para Android, conserva NativeScript CLI 8.8.2 y Java 17. Ejecuta ns platform add android@8.8.6 si esa nueva carpeta aún no tiene la plataforma.
-7. Inicia un emulador estándar de 4 KB, verifica adb shell getconf PAGE_SIZE → 4096 y ejecuta ns run android --emulator.
+## Actualizar tu copia en Windows
 
-Si utilizas un clon Git y tienes cambios locales, revísalos antes de actualizar la rama main. Los favoritos guardados solo contienen IDs; los IDs de los seis cursos se mantienen en esta versión.
+Si descargaste un ZIP antes, descarga nuevamente **Code → Download ZIP** desde el repositorio y extrae en una carpeta nueva. Eso conserva cualquier cambio particular de tu copia anterior. En la carpeta que contiene package.json, escribe cmd en la barra de dirección del Explorador y pulsa Enter.
 
-## Cómo demostrar el trabajo
+Si trabajas con Git y tu copia no tiene modificaciones locales pendientes, puedes actualizarla con git pull --ff-only. Si tienes cambios locales, revísalos antes para no perderlos.
 
-Sigue docs/DEMO.md. Durante la revisión muestra una búsqueda, el detalle de un curso, su objetivo, una lección y su actividad. Guarda el curso, abre Mis favoritos desde el drawer, vuelve al detalle y quítalo. Finalmente, muestra la tabla de los diez requisitos del README y los resultados de validación.
+```bash
+npm ci
+```
 
-El contenido está planteado como una demostración educativa con lectura y práctica. La consigna no pide videos, pagos, inscripción, certificados ni seguimiento de progreso.
+Para web:
 
-## Validación y límites
+```bash
+npm run start:web
+```
 
-El usuario confirmó el funcionamiento de web y Android el 14 de diciembre de 2026. Las siete pruebas y las comprobaciones de compilación y empaquetado también finalizaron correctamente. Consulta docs/VALIDACION.md para distinguir las comprobaciones automáticas de las pruebas manuales reportadas por el usuario.
+Abre http://localhost:4200. Para Android, con Java 17, SDK, NativeScript CLI 8.8.2 y el emulador de 4 KB funcionando:
 
-La ejecución nativa en iOS permanece pendiente; se verificó su empaquetado AOT. El README conserva la configuración del emulador de 4 KB y el contexto del fallo previo en una imagen experimental de 16 KB.
+```bash
+ns doctor
+adb shell getconf PAGE_SIZE
+ns platform add android@8.8.6
+ns run android --emulator
+```
 
-Para la revisión por pares, valora cada requisito con evidencia concreta y añade observaciones sobre claridad, funcionamiento y comprensión del código.
+PAGE_SIZE debe ser 4096. platform add se ejecuta cuando esa carpeta no tiene todavía la plataforma Android. Se deben reinstalar y recompilar los cambios: una aplicación o un APK anteriores no incluyen los nuevos plugins.
+
+## Revisión final antes de enviar
+
+1. Ejecuta Android desde la copia actualizada.
+2. Sigue los diez pasos de DEMO.md: splash, búsqueda, detalle, actualización, categoría, toast, nota válida/inválida, pulsación prolongada y animación.
+3. Registra capturas o un video real si deseas complementar la entrega. No uses la versión web como evidencia de controles nativos.
+4. Comprueba que los pares pueden abrir el repositorio y leer la tabla del README.
+5. Pega la URL en la plataforma del curso.
+
+No se necesitan videos didácticos, inscripciones ni certificados de cursos para cumplir esta consigna. El contenido ya incluye explicaciones, ejemplos y actividades.
+
+## Explicación breve del trabajo
+
+“El catálogo y el detalle comparten un servicio Angular. El listado móvil usa ListView con FlexboxLayout y abre el curso mediante RouterExtensions.navigate. Al deslizar hacia abajo, el plugin agrega un taller local aleatorio. El diálogo action actualiza la categoría del objeto. Los favoritos muestran un toast y una animación, y también responden a una pulsación prolongada. En el detalle, una directiva registrada en NG_VALIDATORS valida la nota enlazada con ngModel. Finalmente, Android tiene un splash con el libro y los colores de Aula Móvil.”
+
+## Alcance de la comprobación
+
+El código tiene comprobaciones automáticas; el registro está en VALIDACION.md. La confirmación anterior de funcionamiento web y Android correspondía a la versión previa. **Esta nueva versión requiere repetir la demostración nativa en tu emulador o teléfono**, especialmente para plugins, gesto, animación y splash. No se promete una calificación: depende del funcionamiento observado y de la evaluación por pares.

@@ -1,37 +1,42 @@
-# Validación efectuada
+# Validación de la actividad de interacciones
 
-Fecha de actualización: 14 de diciembre de 2026.
+Actualizado: 14 de diciembre de 2026. Esta revisión agrega listas nativas, formularios, plugins, gestos, animaciones y splash al proyecto anterior.
 
-Esta revisión incluye el contenido de los seis cursos y las nuevas pantallas de lectura.
+## Resultados automáticos
 
 | Comprobación | Resultado | Alcance |
 |---|---|---|
-| `npm test` | 7 pruebas aprobadas, 0 fallidas | Búsqueda, IDs, favoritos, observadores, persistencia, datos corruptos y singleton por DI |
-| `npm run check:mobile` | Correcto, sin errores | TypeScript y plantillas Angular móviles con strictTemplates |
-| `npm run build:web` | Correcto | Compilación de producción; feature Cursos emitido en chunk lazy |
-| `npm run bundle:android` | Correcto, Webpack 5.94.0 | Empaquetado JS/CSS/AOT, sin compilar APK |
-| `npm run bundle:ios` | Correcto, Webpack 5.94.0 | Empaquetado JS/CSS/AOT, sin compilar app iOS |
-| CSS Android | Confirmado en resolución y bundle | courses.css → courses.android.css; radio 6 y estilos comunes incluidos |
-| CSS iOS | Confirmado en resolución y bundle | courses.css → courses.ios.css; radio 18 y estilos comunes incluidos |
-| Referencias a plantillas y estilos | Correctas | Existen los archivos referenciados por los componentes |
-| Contenido didáctico | Comprobado | 6 cursos, 18 lecciones y campos de objetivo, explicación, ejemplo y actividad completos |
-| Recursos propios | Presentes | PNG en cinco densidades Android y tres escalas iOS, con imageset y referencias res:// |
-| `git diff --check` | Correcto | Sin problemas de espacios en los cambios |
-| Funcionamiento web | Confirmado por el usuario el 14/12/2026 | Prueba manual en su navegador, reportada en la conversación |
-| Funcionamiento Android | Confirmado por el usuario el 14/12/2026 | Prueba manual móvil, reportada tras las instrucciones de ejecución en emulador |
+| npm test | 11 pruebas aprobadas, 0 fallidas | Búsqueda, IDs, favoritos, observadores, persistencia, almacenamiento corrupto, DI, talleres aleatorios, edición de categoría, notas y directiva sobre FormControl |
+| npm run check:mobile | Correcto | TypeScript y plantillas Angular con strictTemplates; incluye ListView, formulario y directiva |
+| npm run build:web | Correcto | Compilación de producción de Angular, con el feature Cursos lazy |
+| npm run bundle:android | Correcto | JavaScript/CSS/AOT y resolución de plugins; no compila recursos Android ni APK |
+| npm run bundle:ios | Correcto | JavaScript/CSS/AOT; no compila ni ejecuta la app iOS |
+| Recursos XML nuevos | Bien formados | Vector del libro, splash, colores y tema Android 12+; esta comprobación sintáctica no sustituye AAPT ni el inicio nativo |
+| git diff --check | Correcto | Sin errores de espacios en los cambios |
 
-La versión web actualizada produjo 297.98 kB iniciales sin comprimir (82.64 kB estimados en transferencia) y un chunk lazy de 30.02 kB. Estos tamaños describen esta compilación y pueden variar con otras herramientas.
+El entorno de revisión utiliza Node.js 24; el proyecto recomienda Node.js 22 y el workflow conserva Node.js 22. Las dependencias quedan fijadas en package-lock.json.
 
-## Comprobación manual y alcance
+## Qué no se ha comprobado en esta revisión
 
-El usuario confirmó el funcionamiento de la versión web y, posteriormente, de la versión móvil Android el 14 de diciembre de 2026. Estos resultados proceden de sus pruebas manuales y su confirmación en la conversación; las comprobaciones de la tabla anterior identifican por separado el trabajo automático.
+No hay Android SDK, adb ni emulador configurados en este entorno. No se ha construido un APK ni ejecutado el nuevo listado nativo. Debe seguirse DEMO.md en un emulador/teléfono para confirmar:
 
-En la prueba Android anterior se había registrado un cierre al cargar libNativeScript.so en el emulador experimental sdk_gphone16k_x86_64, con páginas de 16384 bytes y UnsatisfiedLinkError. Se documentó la prueba con una imagen estándar de 4 KB (4096 bytes). La confirmación funcional posterior permite cerrar la comprobación manual de Android, sin acreditar compatibilidad de esta base 8.8 con dispositivos de 16 KB.
+- Deslizar para actualizar con el plugin, incluyendo una búsqueda vacía o sin resultados.
+- Apertura del curso correcto al tocar una fila filtrada.
+- Diálogo action, cancelación y actualización visible de la categoría.
+- Toast, longPress y animación sin apertura accidental del detalle.
+- Escritura, error y guardado de la nota con el teclado nativo.
+- Splash personalizado mediante un inicio en frío, especialmente en Android 12+.
 
-El guion de DEMO.md permite repetir la revisión de catálogo, contenido, búsqueda, menú lateral y favoritos, así como registrar capturas o video reales para la evaluación por pares.
+La compilación de la web pasó; no se completó su prueba interactiva local. El Chromium de este entorno no tiene su binario y la descarga del navegador fue bloqueada por la red. Por ello no se incluyen capturas ni se acredita una prueba visual de esta versión.
 
-## Ejecución pendiente en iOS
+La ejecución iOS requiere macOS y Xcode y también queda pendiente.
 
-Se validaron las plantillas y el empaquetado AOT de iOS, pero la ejecución nativa requiere una Mac con Xcode y un simulador o dispositivo. Esa ejecución y la comparación visual en iOS permanecen pendientes.
+## Confirmación anterior
 
-Repositorio público de entrega: https://github.com/jezmishph-design/aula-movil-angular. Las comprobaciones de compilación indicadas arriba corresponden al entorno local; el workflow de GitHub Actions permite repetirlas en el repositorio.
+El usuario había confirmado el funcionamiento web y Android de la versión anterior el 14/12/2026. Esa confirmación corresponde a las pantallas previas, sin estos nuevos plugins ni interacciones; no se reutiliza como evidencia de ejecución de esta entrega.
+
+La base conserva NativeScript Android 8.8.6. Para la demostración se mantiene el emulador estándar de 4 KB (adb shell getconf PAGE_SIZE → 4096) descrito en README. La imagen experimental de 16 KB del registro previo no está acreditada como compatible.
+
+## Evidencias para evaluación por pares
+
+La tabla del README enlaza cada requisito con su implementación. DEMO.md indica la acción y el resultado esperado para que el evaluador compruebe el comportamiento en Android. ENTREGA_FINAL.md contiene la URL, el texto de presentación y cómo actualizar una copia anterior.

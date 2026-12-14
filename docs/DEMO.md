@@ -1,14 +1,33 @@
-# Guion de revisión por pares (4–6 minutos)
+# Demostración de la actividad (5–7 minutos)
 
-1. Mostrar README y la tabla de los diez requisitos. Abrir docs/template-base y contrastar app-routing.module.ts y app.component.html con la aplicación actual.
-2. Usar un emulador estándar de 4 KB (comprobar adb shell getconf PAGE_SIZE → 4096), con la configuración explicada en README. Ejecutar en Android. Desde el menú existente abrir Mis cursos. Mostrar la etiqueta Experiencia para Android y señalar en TypeScript la asignación protegida por isAndroid.
-3. Buscar `navegacion`: debe quedar el curso Navegación modular. Limpiar la búsqueda: vuelven los seis cursos. Buscar un texto inexistente: aparece un mensaje.
-4. Abrir un curso: mostrar título, descripción, nivel, duración sugerida, objetivo y temario. Leer una explicación, su ejemplo y la actividad. Identificar los ngFor del temario y de las lecciones. En web, pulsar una entrada del temario para ir a su sección.
-5. Guardar un favorito. Abrir Mis favoritos desde el drawer. Confirmar que aparece el mismo curso; abrirlo y quitarlo. Comprobar el estado vacío.
-6. Guardar otro curso, cerrar y reabrir la app para verificar ApplicationSettings. La persistencia es local a esa instalación.
-7. Mostrar CursosModule, su import de CursosRoutingModule y loadChildren en el router raíz. Señalar que CatalogService no se registra en el feature y que los componentes lo reciben por constructor.
-8. Abrir courses.android.css y courses.ios.css: mismos selectores, distintos colores y radios. Si hay equipo iOS, comparar el resultado real. Mostrar el ícono en el drawer y ambos App_Resources.
-9. Ejecutar la versión web. Repetir búsqueda, detalle y favoritos. Explicar que usa el mismo servicio y modelos, con plantillas y adaptador propios.
-10. Ejecutar npm test y mostrar las siete pruebas. Aclarar qué se verificó de forma automática y qué se probó en dispositivos.
+Usa Android con esta versión instalada. La tabla del README permite mostrar después el código que respalda cada paso.
 
-Registrar capturas o video reales al realizar la demostración. No presentar capturas del navegador como ejecución nativa. Para la entrega en la plataforma, pegar la URL del repositorio accesible para los pares.
+| Paso | Qué hacer | Resultado esperado | Requisitos |
+|---|---|---|---|
+| 1 | Cerrar completamente y abrir desde el ícono | Splash azul con libro blanco/dorado y después bienvenida Aula Móvil | 10, imágenes y bienvenida |
+| 2 | Pulsar Abrir catálogo; buscar navegacion, limpiar y buscar una palabra inexistente | Un curso coincidente; luego todos; después mensaje sin resultados. Mostrar ListView/ng-template/FlexboxLayout en el código | 1 y 6 |
+| 3 | Limpiar y tocar el título o área libre de Navegación modular | Abre el detalle del curso seleccionado. Mostrar RouterExtensions.navigate | 2 |
+| 4 | Volver al listado, situarse arriba y deslizar hacia abajo | Indicador nativo, un taller nuevo al principio y toast de confirmación. Repetir: otro ID y número de práctica | 3 y 5 |
+| 5 | Pulsar Cambiar categoría; seleccionar Desarrollo móvil | La categoría se modifica en el listado; abrir detalle para verla. Probar Cancelar: no cambia | 4 |
+| 6 | Pulsar Guardar en favoritos | Mensaje toast y giro del botón. Abrir Mis favoritos para comprobar el curso | 5 y 9 |
+| 7 | Volver; mantener pulsada la estrella del curso | Cambia el favorito, gira la estrella y aparece toast, sin abrir accidentalmente el detalle | 8 y 9 |
+| 8 | Abrir detalle; escribir cuatro letras o solamente espacios en la nota | Mensaje de validación y Guardar nota desactivado | 6 y 7 |
+| 9 | Escribir una frase de 5–160 caracteres y Guardar nota | Botón habilitado, nota guardada y toast. Salir y volver: nota conservada durante la sesión. Probar 161 caracteres: vuelve a ser inválida | 5, 6 y 7 |
+| 10 | Mostrar README, módulo del plugin, directiva y resultados de validación | Cada requisito tiene archivo y comportamiento identificables | Evidencias de aprendizaje |
+
+Si hay una búsqueda activa, actualizar la limpia para que el nuevo taller sea visible. Los talleres pueden repetir tema, con IDs distintos. Las categorías y notas duran durante la sesión.
+
+Para comprobar persistencia, guarda uno de los seis cursos iniciales, cierra y abre la aplicación y revisa Mis favoritos. Los talleres generados no se conservan después de reiniciar.
+
+## Evidencias opcionales
+
+- Captura del splash real y de la bienvenida.
+- Video de deslizar para actualizar, elegir categoría y mantener pulsada la estrella.
+- Capturas del formulario inválido y válido.
+- Captura del detalle y favoritos.
+
+Estos archivos se deben obtener al ejecutar la versión actual; no se incluyen evidencias nativas simuladas.
+
+## Evaluar a un compañero
+
+Comprueba cada punto en su código y en su aplicación. Para cada requisito registra si funciona, si es parcial o si falta, con una observación concreta. Considera también si la persona explica sus decisiones y puede relacionarlas con el contenido del módulo.

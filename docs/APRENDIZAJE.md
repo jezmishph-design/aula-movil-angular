@@ -2,7 +2,7 @@
 
 ## Qué procede de la plantilla
 
-El shell utiliza RadSideDrawer, las directivas tkDrawerContent y tkMainContent, RouterExtensions y page-router-outlet. Se mantienen los cinco módulos de funcionalidades y sus rutas de carga diferida. Los originales de los cuatro archivos principales están en template-base para compararlos con src/app.
+El shell utiliza RadSideDrawer, las directivas tkDrawerContent y tkMainContent, RouterExtensions y page-router-outlet. Se conservan los módulos de la plantilla; la ruta Search redirige ahora a la búsqueda de cursos. Los originales de los cuatro archivos principales están en template-base para compararlos con src/app.
 
 ## Qué se elaboró para la actividad
 
@@ -11,7 +11,7 @@ El shell utiliza RadSideDrawer, las directivas tkDrawerContent y tkMainContent, 
 3. Se añadieron entradas al drawer existente, sin crear otro menú móvil. El detalle de un curso mantiene seleccionada la entrada Mis cursos.
 4. CatalogService concentra datos, búsqueda y favoritos. Se usa providedIn root y no se vuelve a registrar en los módulos lazy. Así, todos los componentes de la misma aplicación comparten una instancia.
 5. Los favoritos se exponen mediante BehaviorSubject y una interfaz de almacenamiento. El inyector raíz suministra un adaptador nativo o uno web; el servicio no importa controles nativos ni objetos del navegador.
-6. Las vistas usan ngFor para cursos y lecciones. La lista incluye trackById para identificar cada curso de forma estable.
+6. Las vistas de favoritos y lecciones usan ngFor. El catálogo móvil usa ahora ListView con una plantilla FlexboxLayout para cumplir la nueva consigna; la lista web conserva ngFor y trackById.
 7. Se añadieron variantes CSS con el mismo nombre base, cursos.android.css y cursos.ios.css, conservando la referencia courses.css. El archivo común evita duplicar el diseño compartido. La configuración de Webpack procesa sus imports.
 8. Se dibujó catalog_icon, un libro claro con fondo verde y círculo dorado. Está rasterizado para densidades Android y escalas 1x, 2x y 3x de iOS. Se muestra con res://catalog_icon. No sustituye el ícono de lanzamiento original.
 9. CourseListComponent asigna el texto Android solamente dentro de if(isAndroid). La vista muestra el mensaje para que sea verificable; en iOS conserva el valor inicial.
@@ -38,3 +38,15 @@ El modelo CourseLesson organiza título, explicación, ejemplo y actividad. Cour
 Las dos pantallas de detalle leen el mismo catálogo compartido. El temario y los bloques de lectura utilizan ngFor. Web añade enlaces internos mediante RouterLink y fragmentos, con desplazamiento a anclas configurado en el router raíz; móvil utiliza ScrollView. Los ejemplos se enlazan como texto para que el código del contenido sea visible sin ejecutarse como plantilla.
 
 Los tiempos se presentan como sugeridos porque incluyen práctica autónoma. Las actividades sirven para comprobar los conceptos en el proyecto y no se registran como progreso. El catálogo permite leer el contenido sin una cuenta ni servicios externos.
+
+
+## Interacciones del nuevo módulo
+
+- **Lista y búsqueda:** ListView recicla filas. Se mantiene una colección filtrada estable y se utiliza su índice para navegar al ID correcto. FlexboxLayout organiza imagen, categoría y estrella en la fila.
+- **Actualización real del modelo:** PullToRefresh es un plugin instalado y registrado con registerElement. El handler espera brevemente para mostrar el indicador, agrega un taller local aleatorio, actualiza resultados y siempre finaliza refreshing en finally. No se presenta como una descarga de un servicio.
+- **Edición mediante action:** el resultado se comprueba contra las categorías permitidas. Cancelar no tiene efectos. Se modifica course.category en la instancia del servicio, por lo que detalle y favoritos muestran el mismo valor.
+- **Validador propio:** LearningNoteDirective implementa Validator y se registra como multi provider de NG_VALIDATORS. La longitud se calcula después de trim, con límites inclusivos de 5 y 160. required cubre el vacío; la directiva rechaza espacios y longitudes incorrectas. La regla también se comprueba al guardar, aunque alguien invoque el método directamente.
+- **Gestos y respuesta visible:** la estrella tiene longPress; un botón ofrece la misma acción. Se bloquea brevemente el itemTap posterior para evitar una navegación accidental después de la pulsación prolongada. Toasty confirma la operación y View.animate gira el control; un WeakSet evita superponer animaciones en la misma vista y finally restablece su rotación.
+- **Identidad visual:** el splash usa un vector propio de libro y fondo azul, con un tema específico para Android 12+. El ícono y la bienvenida son pantallas/recursos distintos del splash nativo.
+- **Estado:** favoritos de los cursos iniciales persistentes; prácticas, categorías y notas en memoria durante la sesión. No existe backend ni sincronización entre web y móvil.
+- **Pruebas:** se conservan las pruebas previas y se añaden casos de IDs de talleres, cambio de categorías, asociación de notas y límites de la directiva sobre FormControl.

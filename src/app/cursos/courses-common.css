@@ -16,3 +16,9 @@
 .lesson-caption { color: #176b5a; font-size: 14; font-weight: bold; margin-top: 12; margin-bottom: 8; }
 .lesson-example { background-color: #eef3f8; color: #243e60; font-size: 13; padding: 12; border-radius: 6; }
 .lesson-activity { background-color: #edf5ef; color: #244e3e; font-size: 15; padding: 12; border-radius: 6; }
+
+.list-card { margin: 8 16; }
+.favorite-star { font-size: 34; color: #176b5a; text-align: center; vertical-align: middle; }
+.note-input { background-color: #eef3f8; color: #132744; padding: 12; border-radius: 6; }
+.validation-error { color: #b42318; font-size: 14; margin-top: 8; }
+.saved-note { color: #176b5a; font-size: 15; margin-top: 8; }

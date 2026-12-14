@@ -11,4 +11,5 @@
 
     <!-- this is unused in the default themes, so we might want to remove it? -->
     <!-- <color name="ns_blue">#272734</color> -->
+    <color name="aula_splash_background">#132744</color>
 </resources>

@@ -2,13 +2,38 @@ import { Inject, Injectable, InjectionToken, Optional } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 import { CatalogStorage, Course } from './course.model';
 import { COURSES } from './courses.data';
+import { PRACTICE_COURSES } from './practice-courses.data';
+import { learningNoteErrors } from './learning-note.validator';
 
 export const CATALOG_STORAGE = new InjectionToken<CatalogStorage>('CATALOG_STORAGE');
 
 // Un único servicio por aplicación, incluso cuando se cargan features lazy.
 @Injectable({ providedIn: 'root' })
 export class CatalogService {
-  readonly courses: readonly Course[] = COURSES;
+  // Copias propias: editar una categoría no modifica los datos originales ni otra instancia.
+  private courseItems: Course[] = COURSES.map(course => ({ ...course }));
+  private readonly notes = new Map<number, string>();
+  get courses(): readonly Course[] { return this.courseItems; }
+
+  addRandomCourse(): Course {
+    const template = PRACTICE_COURSES[Math.floor(Math.random() * PRACTICE_COURSES.length)];
+    const id = Math.max(...this.courseItems.map(course => course.id)) + 1;
+    const course: Course = { ...template, id, title: `${template.title} · práctica ${id - COURSES.length}` };
+    this.courseItems = [course, ...this.courseItems];
+    return course;
+  }
+  updateCategory(id: number, category: string): boolean {
+    const course = this.find(id);
+    if (!course || !['Angular', 'NativeScript', 'TypeScript', 'Desarrollo móvil'].includes(category)) return false;
+    course.category = category;
+    return true;
+  }
+  noteFor(id: number): string { return this.notes.get(id) ?? ''; }
+  saveNote(id: number, text: string): boolean {
+    if (!this.find(id) || !text.trim() || learningNoteErrors(text)) return false;
+    this.notes.set(id, text.trim());
+    return true;
+  }
   private readonly favoritesSubject: BehaviorSubject<readonly number[]>;
   readonly favorites$;
 

@@ -7,7 +7,7 @@ export interface CourseLesson {
 export interface Course {
   readonly id: number;
   readonly title: string;
-  readonly category: string;
+  category: string;
   readonly level: string;
   /** Tiempo orientativo de lectura y práctica; no representa progreso registrado. */
   readonly minutes: number;

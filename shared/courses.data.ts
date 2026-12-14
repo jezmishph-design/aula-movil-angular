@@ -19,9 +19,9 @@ export const COURSES: readonly Course[] = [
       },
       {
         "title": "Directivas ngIf y ngFor",
-        "body": "ngIf permite mostrar un bloque según una condición. ngFor repite un bloque para cada elemento de una colección. En este proyecto, las tarjetas se generan con ngFor y el mensaje de búsqueda vacía se muestra con ngIf. En una plantilla móvil se usan controles como Label; en web se usan elementos HTML.",
+        "body": "ngIf permite mostrar un bloque según una condición. ngFor repite un bloque para cada elemento de una colección. En este proyecto, las lecciones y los favoritos se generan con ngFor; el catálogo móvil utiliza una plantilla de ListView y el mensaje de búsqueda vacía se muestra con ngIf. En una plantilla móvil se usan controles como Label; en web se usan elementos HTML.",
         "example": "<!-- Fragmento de plantilla móvil -->\n<Label *ngFor=\"let course of courses\" [text]=\"course.title\"></Label>\n<Label *ngIf=\"courses.length === 0\" text=\"Sin resultados\"></Label>",
-        "activity": "Busca una palabra que no exista y comprueba el estado vacío. Luego limpia la búsqueda e identifica en la plantilla el ngFor que vuelve a mostrar los cursos."
+        "activity": "Busca una palabra que no exista y comprueba el estado vacío. Luego limpia la búsqueda y compara la plantilla de ListView del catálogo móvil con el ngFor de Mis favoritos."
       },
       {
         "title": "Comunicación entre componentes",

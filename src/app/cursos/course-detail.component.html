@@ -9,7 +9,13 @@
     <Label [text]="item.title" textWrap="true" class="course-title"></Label>
     <Label [text]="item.category + ' · ' + item.level + ' · ' + item.minutes + ' min sugeridos'" textWrap="true" class="course-category"></Label>
     <Label [text]="item.description" textWrap="true" class="course-description"></Label>
-    <Button [text]="catalog.isFavorite(item.id) ? 'Quitar de favoritos' : 'Guardar en favoritos'" (tap)="catalog.toggleFavorite(item.id)" class="primary-button"></Button>
+    <Button [text]="catalog.isFavorite(item.id) ? 'Quitar de favoritos' : 'Guardar en favoritos'" (tap)="feedback.toggleFavorite(item.id, $event)" class="primary-button"></Button>
+    <Label text="Mi nota de aprendizaje" class="section-title"></Label>
+    <Label text="Escribe entre 5 y 160 caracteres. Los espacios de los extremos no cuentan. Las notas se conservan durante esta sesión." textWrap="true" class="course-category"></Label>
+    <TextView [(ngModel)]="note" name="learningNote" #noteControl="ngModel" appLearningNote required hint="¿Qué quieres poner en práctica?" height="100" class="note-input"></TextView>
+    <Label *ngIf="noteControl.invalid &amp;&amp; (noteControl.dirty || noteControl.touched)" text="Escribe una nota de 5 a 160 caracteres con contenido." textWrap="true" class="validation-error"></Label>
+    <Button text="Guardar nota" [isEnabled]="noteControl.valid === true" (tap)="saveNote()" class="primary-button"></Button>
+    <Label *ngIf="savedNote" [text]="'Nota guardada: ' + savedNote" textWrap="true" class="saved-note"></Label>
     <Label text="Objetivo del curso" class="section-title"></Label>
     <Label [text]="item.objective" textWrap="true" class="course-description"></Label>
     <Label text="Temario" class="section-title"></Label>

@@ -1,108 +1,70 @@
-# Aula Móvil — Angular + NativeScript
+# Aula Móvil — Aprende, explora y guarda
 
-Proyecto académico: catálogo de seis cursos con búsqueda, objetivo de aprendizaje, temario, 18 lecciones breves y favoritos. Conviven una aplicación móvil nativa para Android/iOS y una aplicación web Angular. Comparten modelos, catálogo y servicio de negocio; cada plataforma mantiene sus propios controles y plantillas.
+Aplicación académica con Angular y NativeScript: catálogo de cursos con búsqueda, detalle, favoritos, talleres aleatorios y notas de aprendizaje. La versión móvil implementa formularios, listas interactivas, gestos, animaciones, imágenes y un splash Android propio.
 
-## Entrega
+**URL del repositorio para entregar:** https://github.com/jezmishph-design/aula-movil-angular
 
-**URL del repositorio para entregar:** [https://github.com/jezmishph-design/aula-movil-angular](https://github.com/jezmishph-design/aula-movil-angular).
+El repositorio es público. [Guía de entrega y actualización en Windows](docs/ENTREGA_FINAL.md) · [Demostración de los diez puntos](docs/DEMO.md) · [Validación real y pruebas pendientes](docs/VALIDACION.md).
 
-El código es público para la revisión por pares. La tabla siguiente relaciona los diez requisitos con sus archivos. El ZIP y una URL de una página web no sustituyen la dirección del repositorio.
+## Los diez requisitos de esta actividad
 
-## Origen de la plantilla
+La evidencia principal se encuentra en la aplicación **NativeScript para Android**. La web es una aplicación complementaria; sus botones y HTML no sustituyen los controles nativos pedidos por la consigna.
 
-La consigna referencia [template-drawer-navigation-ng](https://github.com/NativeScript/template-drawer-navigation-ng). Este proyecto parte de su plantilla oficial distribuida como **@nativescript/template-drawer-navigation-ng 8.8.0**, cuyo `package.json` identifica el repositorio [NativeScript/nativescript-app-templates](https://github.com/NativeScript/nativescript-app-templates).
-
-Se importaron el drawer `RadSideDrawer`, `page-router-outlet`, los cinco features originales (`home`, `browse`, `search`, `featured`, `settings`), sus módulos y sus módulos de rutas. El drawer se amplió con **Mis cursos** y **Mis favoritos**. Los features originales de demostración se conservan para comprobar la procedencia; la funcionalidad nueva está en `cursos`.
-
-- [Origen, versión y huellas de los archivos originales](docs/template-origin.json).
-- [Archivos principales sin modificar de la plantilla](docs/template-base/).
-- [Cambios y decisiones](docs/APRENDIZAJE.md).
-- [Guía de la entrega final y actualización de tu copia](docs/ENTREGA_FINAL.md).
-
-Se usa Angular 18.0.7 y NativeScript Core 8.8.6 para mantener la generación de módulos de la plantilla 8.8.0. Las versiones y dependencias transitivas quedan fijadas en `package-lock.json`. Es una base académica; no se afirma que sean las últimas versiones del ecosistema.
-
-## Comprobar los diez requisitos
-
-| N.º | Requisito | Evidencia principal |
+| N.º | Requisito | Implementación y archivo |
 |---|---|---|
-| 1 | Basado en la plantilla drawer con features modularizados | [`src/app/app-routing.module.ts`](src/app/app-routing.module.ts), [`app.module.ts`](src/app/app.module.ts), `docs/template-base/` y `docs/template-origin.json` |
-| 2 | Al menos dos componentes nuevos | [`course-list.component.ts`](src/app/cursos/course-list.component.ts), [`course-detail.component.ts`](src/app/cursos/course-detail.component.ts) y [`favorites.component.ts`](src/app/cursos/favorites.component.ts) |
-| 3 | Nuevo módulo de funcionalidad | [`CursosModule`](src/app/cursos/cursos.module.ts), cargado con `loadChildren` |
-| 4 | Submódulo específico de rutas | [`CursosRoutingModule`](src/app/cursos/cursos-routing.module.ts), con rutas `''`, `favoritos` y `:id` |
-| 5 | Navegación integrada al drawer existente | [`src/app/app.component.html`](src/app/app.component.html), entradas Mis cursos y Mis favoritos |
-| 6 | Servicio Angular global mediante DI | [`CatalogService`](shared/catalog.service.ts), `@Injectable({ providedIn: 'root' })`, inyectado por constructor en los tres componentes |
-| 7 | Vista que usa `*ngFor` | [`course-list.component.html`](src/app/cursos/course-list.component.html), tarjetas de cursos; también lecciones y favoritos |
-| 8 | Sobrecarga de nombres CSS Android/iOS | [`courses.android.css`](src/app/cursos/courses.android.css) y [`courses.ios.css`](src/app/cursos/courses.ios.css), referenciados como `courses.css` |
-| 9 | Ícono personalizado en App_Resources | [`catalog_icon.png` Android](App_Resources/Android/src/main/res/drawable-xhdpi/catalog_icon.png), [imageset iOS](App_Resources/iOS/Assets.xcassets/catalog_icon.imageset/Contents.json); uso real `res://catalog_icon` en drawer, inicio y detalle |
-| 10 | Asignación de variable solo en Android | [`CourseListComponent.ngOnInit`](src/app/cursos/course-list.component.ts): `if (isAndroid) { this.deviceMessage = 'Experiencia para Android'; }` |
+| 1 | Búsqueda con ListView y plantilla anidada con FlexboxLayout | [course-list.component.html](src/app/cursos/course-list.component.html): SearchBar y ListView con ng-template; cada fila tiene un FlexboxLayout vertical y otro horizontal |
+| 2 | Tap en un elemento que navegue al detalle con RouterExtensions.navigate | [course-list.component.ts](src/app/cursos/course-list.component.ts): itemTap → onItemTap → open → router.navigate(['/cursos', id]); utiliza el índice de la colección filtrada |
+| 3 | Plugin pull to refresh y nuevos elementos aleatorios | [cursos.module.ts](src/app/cursos/cursos.module.ts) registra PullToRefresh de @nativescript-community/ui-pulltorefresh; [refresh](src/app/cursos/course-list.component.ts) agrega un taller y finaliza el indicador en finally; [banco de prácticas](shared/practice-courses.data.ts) |
+| 4 | Diálogo action que modifica un atributo del objeto | Botón Cambiar categoría → chooseCategory → action; [CatalogService.updateCategory](shared/catalog.service.ts) modifica course.category y actualiza los resultados visibles. Cancelar no modifica el curso |
+| 5 | Toast informativo | [CourseFeedbackService](src/app/cursos/course-feedback.service.ts) usa Toasty para confirmar favoritos, actualización, categoría y notas |
+| 6 | Two way binding [()] | SearchBar con [(ngModel)]="query" y TextView del detalle con [(ngModel)]="note" |
+| 7 | Validador personalizado mediante directiva Angular | [LearningNoteDirective](shared/learning-note.directive.ts), registrada en NG_VALIDATORS con multi:true; valida de 5 a 160 caracteres después de trim. El detalle muestra errores y desactiva Guardar |
+| 8 | Botón o ícono con detección de gestos | Estrella del listado con (longPress)="favorite(course, $event)". Hay también un botón de favorito como alternativa |
+| 9 | Animación en un ícono o botón | [CourseFeedbackService](src/app/cursos/course-feedback.service.ts): view.animate con rotate:360 y duration:400; restaura la rotación al terminar o cancelar |
+| 10 | Splash Android personalizado | [splash_screen.xml](App_Resources/Android/src/main/res/drawable-nodpi/splash_screen.xml), [libro vectorial propio](App_Resources/Android/src/main/res/drawable/aula_splash_logo.xml), fondo azul y [tema Android 12+](App_Resources/Android/src/main/res/values-v31/styles.xml) |
 
-La coexistencia web/móvil se configura con `angular.json`, `web/tsconfig.app.json`, `nativescript.config.ts`, `tsconfig.json` y `webpack.config.js`. El alias `@shared/*` apunta al mismo código en las dos compilaciones.
+Imágenes: el ícono catalog_icon se muestra en bienvenida, drawer, listado y detalle. El splash es la pantalla de arranque nativa; Home es una pantalla de bienvenida posterior.
 
-## Instalar y ejecutar web
+## Ejecutar Android
 
-Requisito recomendado: Node.js 22 y npm. Con nvm puedes usar `nvm use`.
+Base conservada: Angular 18.0.7, NativeScript Core/Android 8.8.6, NativeScript CLI 8.8.2. Requiere Node.js 22, npm, Java 17, Android SDK y un dispositivo/emulador. Consulta la [configuración oficial](https://docs.nativescript.org/setup/).
+
+```bash
+npm ci
+npm install -g nativescript@8.8.2
+ns doctor
+ns platform add android@8.8.6
+ns run android --emulator
+```
+
+El comando platform add se necesita cuando la copia todavía no tiene plataforma Android. Los plugins están fijados en package.json y package-lock.json: no se requiere instalarlos por separado.
+
+Para esta base 8.8 utiliza un emulador estándar de **4 KB**, por ejemplo API 35 con Google APIs, x86_64. Evita la imagen denominada Experimental 16 KB Page Size para esta prueba. Con el emulador de prueba conectado:
+
+```bash
+adb shell getconf PAGE_SIZE
+```
+
+Debe devolver `4096`. El entorno anterior sdk_gphone16k_x86_64 de `16384` había fallado al cargar libNativeScript.so. Esta entrega no acredita compatibilidad con páginas de 16 KB; [NativeScript incorporó ese soporte en 8.9](https://blog.nativescript.org/nativescript-8-9-announcement/).
+
+Desde la bienvenida pulsa **Abrir catálogo**. Toca el texto o el área libre de un curso para abrir su detalle; los botones de la fila realizan sus propias acciones. Para comprobar el splash cierra completamente la aplicación y vuelve a abrirla desde su ícono: la recarga de desarrollo no reproduce un inicio en frío.
+
+## Ejecutar web
 
 ```bash
 npm ci
 npm run start:web
 ```
 
-Abrir `http://localhost:4200`. La aplicación redirige a `/cursos`.
+Abrir http://localhost:4200. La web comparte catálogo, búsqueda, notas, categorías y favoritos. Incluye un botón para agregar talleres y un selector de categorías; no se presenta como prueba del plugin nativo, de longPress ni del splash Android.
 
 ```bash
 npm run build:web
 ```
 
-Salida: `dist/web/browser`. Un servidor de producción debe devolver `index.html` para rutas de la aplicación, por ejemplo `/cursos/2`, para permitir recargas directas.
+Salida: dist/web/browser. El servidor debe devolver index.html para las rutas de la aplicación, como /cursos/2.
 
-## Ejecutar móvil
-
-Además de Node, se requieren NativeScript CLI y el entorno nativo. Sigue la [configuración oficial](https://docs.nativescript.org/setup/).
-
-```bash
-npm install -g nativescript@8.8.2
-ns doctor
-```
-
-**Android:** Java/JDK y Android SDK, más un emulador o dispositivo conectado.
-
-```bash
-ns platform add android@8.8.6
-npm run android
-```
-
-### Emulador Android para esta base 8.8
-
-Para probar el runtime `@nativescript/android@8.8.6`, crea un dispositivo virtual con una imagen estándar de **4 KB** (por ejemplo, Android 15/API 35, Google APIs, x86_64). Las imágenes cuyo nombre contiene **Experimental 16 KB Page Size** corresponden a otra configuración de memoria.
-
-Con solo el emulador de prueba conectado, comprueba:
-
-```bash
-adb shell getconf PAGE_SIZE
-```
-
-El resultado esperado para esta prueba es `4096`. `16384` identifica un entorno de 16 KB. El [soporte de páginas de 16 KB se incorporó en el motor Android de NativeScript 8.9](https://blog.nativescript.org/nativescript-8-9-announcement/); esta base conserva la generación 8.8 de la plantilla.
-
-En un registro del emulador experimental `sdk_gphone16k_x86_64` se observó un cierre de esta aplicación con `UnsatisfiedLinkError` al cargar `libNativeScript.so` y el mensaje `empty/missing DT_HASH/DT_GNU_HASH`. El entorno de 16 KB es la causa probable a comprobar primero cambiando a una imagen de 4 KB. El 14 de diciembre de 2026, el usuario confirmó posteriormente el funcionamiento correcto de la versión web y de Android. Esta confirmación manual se registra en [VALIDACION.md](docs/VALIDACION.md); el empaquetado AOT y la ejecución se documentan por separado.
-
-Pasos: detén el emulador de 16 KB, crea e inicia el estándar desde **Virtual Device Manager**, comprueba el tamaño de página y ejecuta desde la carpeta del proyecto:
-
-```bash
-ns run android --emulator
-```
-
-Consulta la [gestión de dispositivos virtuales](https://developer.android.com/studio/run/managing-avds) y la [documentación de tamaños de página de Android](https://developer.android.com/guide/practices/page-sizes). Para distribuir en dispositivos de 16 KB se requiere una migración y validación del runtime y de todas las bibliotecas nativas.
-
-**iOS:** macOS, Xcode, sus herramientas de línea de comandos y un simulador o dispositivo configurado.
-
-```bash
-ns platform add ios@8.8.2
-npm run ios
-```
-
-En el inicio, pulsa **Abrir catálogo**, o abre el menú y selecciona **Mis cursos**. El módulo se carga bajo demanda. Desde un curso puedes guardar un favorito y verlo en **Mis favoritos** sin perderlo al cambiar de pantalla.
-
-## Validar
+## Comprobar el código
 
 ```bash
 npm test
@@ -112,29 +74,35 @@ npm run bundle:android
 npm run bundle:ios
 ```
 
-- Las pruebas cubren búsqueda, identificadores, estado observable, persistencia, datos corruptos, errores de almacenamiento y reutilización de instancia mediante DI.
-- `check:mobile` valida TypeScript y plantillas Angular.
-- `bundle:android` y `bundle:ios` empaquetan JavaScript/CSS con AOT y comprueban la resolución de archivos por plataforma. No compilan, firman ni ejecutan los binarios nativos.
-- El estado de validación real y las comprobaciones manuales pendientes se encuentran en [VALIDACION.md](docs/VALIDACION.md).
-- [Guion breve para evaluación por pares](docs/DEMO.md).
-- [Fuentes del contenido didáctico](docs/FUENTES_CONTENIDO.md).
+Las pruebas verifican búsqueda, favoritos y persistencia, nuevos IDs, cambios de categoría, notas y validez de un FormControl con la directiva personalizada. check:mobile usa strictTemplates. Los comandos bundle empaquetan JavaScript/CSS con AOT; **no compilan APK, no ejecutan controles nativos y no reemplazan una prueba en dispositivo**. Los resultados y su alcance están en [VALIDACION.md](docs/VALIDACION.md).
 
-## Organización
+Para iOS se requiere macOS y Xcode: ns platform add ios@8.8.2 y npm run ios. La ejecución iOS no forma parte de la verificación de esta entrega.
 
-| Carpeta/archivo | Responsabilidad |
+## Datos y comportamiento
+
+- Seis cursos iniciales, con objetivo y tres lecciones cada uno; 18 explicaciones con ejemplo y actividad.
+- Cada actualización elige al azar uno de tres talleres locales, le asigna un ID único y lo agrega al principio. Los talleres pueden repetir tema con distinto número de práctica. No requiere servicio externo ni conexión.
+- La actualización limpia el filtro para mostrar el taller agregado; una búsqueda sin coincidencias muestra un mensaje.
+- La categoría cambia en el objeto compartido y se ve al abrir detalle o favoritos. Si deja de coincidir con la búsqueda, desaparece del resultado filtrado.
+- Las notas, categorías editadas y talleres generados duran durante la sesión. No se presentan como datos sincronizados ni persistentes.
+- Los favoritos de los seis cursos iniciales persisten en ApplicationSettings (móvil) o localStorage (web). Los favoritos de talleres generados duran durante esa sesión; se descartan al reiniciar, porque esos talleres ya no existen.
+- Los ejemplos de las lecciones son texto didáctico. No hay videos, pagos, inscripción ni seguimiento de progreso.
+
+## Organización y elaboración
+
+| Ubicación | Responsabilidad |
 |---|---|
-| `src/` | Aplicación NativeScript Angular basada en drawer |
-| `src/app/cursos/` | Nuevo feature móvil y su ruteo |
-| `web/src/` | Entrada, shell y vistas Angular para navegador |
-| `shared/` | Modelos, datos y servicio compartidos |
-| `App_Resources/` | Recursos y configuración nativa Android/iOS |
-| `tests/` | Pruebas del servicio |
-| `docs/` | Procedencia, evidencias, guion y publicación |
+| src/app/cursos/ | Lista nativa, detalle, favoritos, feedback, módulo y rutas |
+| shared/ | Modelo, datos, servicio y directiva de validación compartidos |
+| web/src/ | Angular para navegador, con sus propios controles HTML |
+| App_Resources/ | Recursos Android/iOS y personalización del splash Android |
+| tests/ | Pruebas de comportamiento del catálogo y validación |
+| docs/ | Entrega, demostración, fuentes y decisiones |
 
-## Alcance
+El shell procede de **@nativescript/template-drawer-navigation-ng 8.8.0** del [repositorio oficial de plantillas](https://github.com/NativeScript/nativescript-app-templates), relacionado con [template-drawer-navigation-ng](https://github.com/NativeScript/template-drawer-navigation-ng). Se conservan el drawer, los módulos y archivos originales en docs/template-base, con sus huellas en [template-origin.json](docs/template-origin.json). La entrada Search ahora redirige a la búsqueda funcional de cursos.
 
-El catálogo incluye seis cursos de demostración. Cada uno presenta título, descripción, nivel, duración orientativa, objetivo y un temario de tres lecciones. Las 18 lecciones incluyen explicación, ejemplo y una actividad para realizar en el propio proyecto. Los ejemplos se muestran como texto; no se ejecutan desde la pantalla del curso. Los favoritos se guardan en `localStorage` en web y `ApplicationSettings` en móvil mediante el token `CATALOG_STORAGE`. El mismo código del servicio se reutiliza, pero cada instalación conserva sus propios datos: no existe sincronización entre dispositivos, backend, videos ni inscripción.
+Se mantiene el trabajo del módulo anterior: CursosModule lazy, CursosRoutingModule, tres componentes propios, servicio global mediante DI, ngFor en favoritos/lecciones, CSS Android/iOS por nombre, catalog_icon y asignación protegida por isAndroid. Las nuevas interacciones y sus decisiones se explican en [APRENDIZAJE.md](docs/APRENDIZAJE.md).
 
-Los estilos comunes se importan desde `courses-common.css`. La variante Android aplica botones verdes y esquinas de 6 unidades; iOS aplica botones azules y esquinas de 18 unidades. El empaquetador elige la variante por nombre, manteniendo `styleUrls: ['./courses.css']` en el componente.
+Fuentes primarias: [plugin PullToRefresh](https://github.com/nativescript-community/ui-pulltorefresh), [Toasty](https://github.com/triniwiz/plugins/tree/master/packages/nativescript-toasty), [ListView](https://docs.nativescript.org/ui/list-view), [diálogos](https://docs.nativescript.org/ui/dialogs), [validación Angular](https://angular.dev/guide/forms/form-validation), [splash Android](https://developer.android.com/develop/ui/views/launch/splash-screen). [Fuentes del contenido didáctico](docs/FUENTES_CONTENIDO.md).
 
-Licencia: Apache-2.0. Consulta `LICENSE` y `NOTICE`.
+Licencia Apache-2.0. Consulta LICENSE y NOTICE.

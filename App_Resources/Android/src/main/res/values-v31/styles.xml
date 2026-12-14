@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:android="http://schemas.android.com/apk/res/android">
+  <!-- Android 12+ dibuja el splash del sistema con estos recursos de marca. -->
+  <style name="LaunchScreenTheme" parent="LaunchScreenThemeBase">
+    <item name="android:windowSplashScreenBackground">@color/aula_splash_background</item>
+    <item name="android:windowSplashScreenAnimatedIcon">@drawable/aula_splash_logo</item>
+    <item name="android:windowSplashScreenIconBackgroundColor">@color/aula_splash_background</item>
+  </style>
+</resources>
