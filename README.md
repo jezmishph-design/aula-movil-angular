@@ -70,6 +70,28 @@ ns platform add android@8.8.6
 npm run android
 ```
 
+### Emulador Android para esta base 8.8
+
+Para probar el runtime `@nativescript/android@8.8.6`, crea un dispositivo virtual con una imagen estándar de **4 KB** (por ejemplo, Android 15/API 35, Google APIs, x86_64). Las imágenes cuyo nombre contiene **Experimental 16 KB Page Size** corresponden a otra configuración de memoria.
+
+Con solo el emulador de prueba conectado, comprueba:
+
+```bash
+adb shell getconf PAGE_SIZE
+```
+
+El resultado esperado para esta prueba es `4096`. `16384` identifica un entorno de 16 KB. El [soporte de páginas de 16 KB se incorporó en el motor Android de NativeScript 8.9](https://blog.nativescript.org/nativescript-8-9-announcement/); esta base conserva la generación 8.8 de la plantilla.
+
+En un registro del emulador experimental `sdk_gphone16k_x86_64` se observó un cierre de esta aplicación con `UnsatisfiedLinkError` al cargar `libNativeScript.so` y el mensaje `empty/missing DT_HASH/DT_GNU_HASH`. El entorno de 16 KB es la causa probable a comprobar primero cambiando a una imagen de 4 KB. La ejecución satisfactoria en el nuevo emulador debe verificarse; el empaquetado AOT por sí solo no la confirma.
+
+Pasos: detén el emulador de 16 KB, crea e inicia el estándar desde **Virtual Device Manager**, comprueba el tamaño de página y ejecuta desde la carpeta del proyecto:
+
+```bash
+ns run android --emulator
+```
+
+Consulta la [gestión de dispositivos virtuales](https://developer.android.com/studio/run/managing-avds) y la [documentación de tamaños de página de Android](https://developer.android.com/guide/practices/page-sizes). Para distribuir en dispositivos de 16 KB se requiere una migración y validación del runtime y de todas las bibliotecas nativas.
+
 **iOS:** macOS, Xcode, sus herramientas de línea de comandos y un simulador o dispositivo configurado.
 
 ```bash
