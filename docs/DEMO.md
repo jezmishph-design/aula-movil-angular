@@ -1,9 +1,9 @@
 # Guion de revisión por pares (4–6 minutos)
 
 1. Mostrar README y la tabla de los diez requisitos. Abrir docs/template-base y contrastar app-routing.module.ts y app.component.html con la aplicación actual.
-2. Ejecutar en Android. Desde el menú existente abrir Mis cursos. Mostrar la etiqueta Experiencia para Android y señalar en TypeScript la asignación protegida por isAndroid.
+2. Usar un emulador estándar de 4 KB (comprobar adb shell getconf PAGE_SIZE → 4096), con la configuración explicada en README. Ejecutar en Android. Desde el menú existente abrir Mis cursos. Mostrar la etiqueta Experiencia para Android y señalar en TypeScript la asignación protegida por isAndroid.
 3. Buscar `navegacion`: debe quedar el curso Navegación modular. Limpiar la búsqueda: vuelven los seis cursos. Buscar un texto inexistente: aparece un mensaje.
-4. Abrir un curso: mostrar título, duración y lecciones. Identificar el ngFor en la plantilla.
+4. Abrir un curso: mostrar título, descripción, nivel, duración sugerida, objetivo y temario. Leer una explicación, su ejemplo y la actividad. Identificar los ngFor del temario y de las lecciones. En web, pulsar una entrada del temario para ir a su sección.
 5. Guardar un favorito. Abrir Mis favoritos desde el drawer. Confirmar que aparece el mismo curso; abrirlo y quitarlo. Comprobar el estado vacío.
 6. Guardar otro curso, cerrar y reabrir la app para verificar ApplicationSettings. La persistencia es local a esa instalación.
 7. Mostrar CursosModule, su import de CursosRoutingModule y loadChildren en el router raíz. Señalar que CatalogService no se registra en el feature y que los componentes lo reciben por constructor.

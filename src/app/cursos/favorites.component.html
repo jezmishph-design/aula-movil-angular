@@ -8,6 +8,9 @@
   <Button text="Explorar catálogo" (tap)="browse()"></Button>
   <StackLayout *ngFor="let course of catalog.favorites" class="course-card">
     <Label [text]="course.title" textWrap="true" class="course-title"></Label>
+    <Label [text]="course.category + ' · ' + course.level" textWrap="true" class="course-category"></Label>
+    <Label [text]="course.description" textWrap="true" class="course-description"></Label>
+    <Label [text]="course.lessons.length + ' lecciones · ' + course.minutes + ' min sugeridos'" textWrap="true" class="course-category"></Label>
     <Button text="Ver curso" (tap)="open(course.id)" class="primary-button"></Button>
     <Button text="Quitar de favoritos" (tap)="catalog.toggleFavorite(course.id)"></Button>
   </StackLayout>

@@ -1,6 +1,8 @@
 # Validación efectuada
 
-Fecha: 13 de diciembre de 2026.
+Fecha de actualización: 14 de diciembre de 2026.
+
+Esta revisión incluye el contenido de los seis cursos y las nuevas pantallas de lectura.
 
 | Comprobación | Resultado | Alcance |
 |---|---|---|
@@ -12,14 +14,17 @@ Fecha: 13 de diciembre de 2026.
 | CSS Android | Confirmado en resolución y bundle | courses.css → courses.android.css; radio 6 y estilos comunes incluidos |
 | CSS iOS | Confirmado en resolución y bundle | courses.css → courses.ios.css; radio 18 y estilos comunes incluidos |
 | Referencias a plantillas y estilos | Correctas | Existen los archivos referenciados por los componentes |
+| Contenido didáctico | Comprobado | 6 cursos, 18 lecciones y campos de objetivo, explicación, ejemplo y actividad completos |
 | Recursos propios | Presentes | PNG en cinco densidades Android y tres escalas iOS, con imageset y referencias res:// |
 | `git diff --check` | Correcto | Sin problemas de espacios en los cambios |
 
-La versión web produjo 283.27 kB iniciales sin comprimir (78.10 kB estimados en transferencia) y un chunk lazy de 28.86 kB. Estos tamaños describen esta compilación y pueden variar con otras herramientas.
+La versión web actualizada produjo 297.98 kB iniciales sin comprimir (82.64 kB estimados en transferencia) y un chunk lazy de 30.02 kB. Estos tamaños describen esta compilación y pueden variar con otras herramientas.
 
 ## Comprobaciones pendientes
 
-No se dispuso de Android SDK, Xcode, emuladores ni dispositivos para compilar y ejecutar una aplicación nativa. El empaquetado y el chequeo Angular no prueban la ejecución de RadSideDrawer, la carga visual del ícono, los controles nativos ni la persistencia en un dispositivo real.
+En el entorno de validación automática se comprobaron las plantillas y se empaquetó el código de las dos plataformas; no se ejecutó un emulador ni se generó una aplicación iOS. El empaquetado y el chequeo Angular no prueban la ejecución de RadSideDrawer, la carga visual del ícono, los controles nativos ni la persistencia en un dispositivo real.
+
+En una prueba local del usuario, la versión anterior llegó a instalarse en el emulador experimental sdk_gphone16k_x86_64 y falló al cargar libNativeScript.so. El registro mostraba páginas de 16384 bytes y UnsatisfiedLinkError. Se documentó la prueba con una imagen estándar de 4 KB (4096 bytes). Su ejecución y el recorrido completo de esta versión con contenido siguen pendientes de confirmación.
 
 La revisión visual e interacción en navegador no pudo completarse en este entorno. La compilación web pasó, pero no se presenta como prueba de navegación en pantalla.
 

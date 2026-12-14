@@ -30,3 +30,11 @@ Una búsqueda vacía devuelve todos los cursos; una búsqueda sin coincidencias 
 - Documentación de NativeScript Angular: https://docs.nativescript.org/guide/angular/
 
 La procedencia efectiva se respalda con el paquete descargado y sus huellas en template-origin.json. Los enlaces históricos pueden cambiar; el código base guardado permite revisar las decisiones sin depender de esos enlaces.
+
+## Contenido de la entrega final
+
+El modelo CourseLesson organiza título, explicación, ejemplo y actividad. Course incorpora un objetivo y una colección tipada de lecciones. Se desarrollaron tres lecciones para cada uno de los seis cursos. Los identificadores de curso se mantienen, por lo que el servicio puede seguir utilizando los mismos IDs para favoritos.
+
+Las dos pantallas de detalle leen el mismo catálogo compartido. El temario y los bloques de lectura utilizan ngFor. Web añade enlaces internos mediante RouterLink y fragmentos, con desplazamiento a anclas configurado en el router raíz; móvil utiliza ScrollView. Los ejemplos se enlazan como texto para que el código del contenido sea visible sin ejecutarse como plantilla.
+
+Los tiempos se presentan como sugeridos porque incluyen práctica autónoma. Las actividades sirven para comprobar los conceptos en el proyecto y no se registran como progreso. El catálogo permite leer el contenido sin una cuenta ni servicios externos.

@@ -7,3 +7,12 @@
 .platform-note { color: #48607c; font-size: 12; margin: 8 20; }
 .lesson { color: #243e60; font-size: 16; padding: 8 0; }
 .primary-button { color: white; font-weight: bold; margin-top: 12; }
+
+.section-title { color: #132744; font-size: 20; font-weight: bold; margin-top: 24; margin-bottom: 12; }
+.lesson-index { color: #365873; font-size: 15; padding: 6 0; }
+.lesson-block { border-top-width: 1; border-top-color: #dce3ed; margin-top: 12; padding-top: 20; padding-bottom: 18; }
+.lesson-heading { color: #132744; font-size: 20; font-weight: bold; margin-bottom: 12; }
+.lesson-body { color: #46566d; font-size: 16; margin-bottom: 12; }
+.lesson-caption { color: #176b5a; font-size: 14; font-weight: bold; margin-top: 12; margin-bottom: 8; }
+.lesson-example { background-color: #eef3f8; color: #243e60; font-size: 13; padding: 12; border-radius: 6; }
+.lesson-activity { background-color: #edf5ef; color: #244e3e; font-size: 15; padding: 12; border-radius: 6; }

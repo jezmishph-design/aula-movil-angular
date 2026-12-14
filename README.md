@@ -1,6 +1,6 @@
 # Aula Móvil — Angular + NativeScript
 
-Proyecto académico: catálogo de cursos con búsqueda, detalle y favoritos. Conviven una aplicación móvil nativa para Android/iOS y una aplicación web Angular. Comparten modelos, catálogo y servicio de negocio; cada plataforma mantiene sus propios controles y plantillas.
+Proyecto académico: catálogo de seis cursos con búsqueda, objetivo de aprendizaje, temario, 18 lecciones breves y favoritos. Conviven una aplicación móvil nativa para Android/iOS y una aplicación web Angular. Comparten modelos, catálogo y servicio de negocio; cada plataforma mantiene sus propios controles y plantillas.
 
 ## Entrega
 
@@ -17,6 +17,7 @@ Se importaron el drawer `RadSideDrawer`, `page-router-outlet`, los cinco feature
 - [Origen, versión y huellas de los archivos originales](docs/template-origin.json).
 - [Archivos principales sin modificar de la plantilla](docs/template-base/).
 - [Cambios y decisiones](docs/APRENDIZAJE.md).
+- [Guía de la entrega final y actualización de tu copia](docs/ENTREGA_FINAL.md).
 
 Se usa Angular 18.0.7 y NativeScript Core 8.8.6 para mantener la generación de módulos de la plantilla 8.8.0. Las versiones y dependencias transitivas quedan fijadas en `package-lock.json`. Es una base académica; no se afirma que sean las últimas versiones del ecosistema.
 
@@ -116,6 +117,7 @@ npm run bundle:ios
 - `bundle:android` y `bundle:ios` empaquetan JavaScript/CSS con AOT y comprueban la resolución de archivos por plataforma. No compilan, firman ni ejecutan los binarios nativos.
 - El estado de validación real y las comprobaciones manuales pendientes se encuentran en [VALIDACION.md](docs/VALIDACION.md).
 - [Guion breve para evaluación por pares](docs/DEMO.md).
+- [Fuentes del contenido didáctico](docs/FUENTES_CONTENIDO.md).
 
 ## Organización
 
@@ -131,7 +133,7 @@ npm run bundle:ios
 
 ## Alcance
 
-El catálogo incluye seis cursos de demostración con su temario. Los favoritos se guardan en `localStorage` en web y `ApplicationSettings` en móvil mediante el token `CATALOG_STORAGE`. El mismo código del servicio se reutiliza, pero cada instalación conserva sus propios datos: no existe sincronización entre dispositivos, backend, videos ni inscripción.
+El catálogo incluye seis cursos de demostración. Cada uno presenta título, descripción, nivel, duración orientativa, objetivo y un temario de tres lecciones. Las 18 lecciones incluyen explicación, ejemplo y una actividad para realizar en el propio proyecto. Los ejemplos se muestran como texto; no se ejecutan desde la pantalla del curso. Los favoritos se guardan en `localStorage` en web y `ApplicationSettings` en móvil mediante el token `CATALOG_STORAGE`. El mismo código del servicio se reutiliza, pero cada instalación conserva sus propios datos: no existe sincronización entre dispositivos, backend, videos ni inscripción.
 
 Los estilos comunes se importan desde `courses-common.css`. La variante Android aplica botones verdes y esquinas de 6 unidades; iOS aplica botones azules y esquinas de 18 unidades. El empaquetador elige la variante por nombre, manteniendo `styleUrls: ['./courses.css']` en el componente.
 

@@ -7,11 +7,24 @@
   <StackLayout *ngIf="course as item; else missing" class="course-card">
     <Image src="res://catalog_icon" width="52" height="52"></Image>
     <Label [text]="item.title" textWrap="true" class="course-title"></Label>
-    <Label [text]="item.category + ' · ' + item.level + ' · ' + item.minutes + ' min'" textWrap="true" class="course-category"></Label>
+    <Label [text]="item.category + ' · ' + item.level + ' · ' + item.minutes + ' min sugeridos'" textWrap="true" class="course-category"></Label>
     <Label [text]="item.description" textWrap="true" class="course-description"></Label>
-    <Label text="Lo que aprenderás" class="course-title"></Label>
-    <Label *ngFor="let lesson of item.lessons; let i = index" [text]="(i + 1) + '. ' + lesson" textWrap="true" class="lesson"></Label>
     <Button [text]="catalog.isFavorite(item.id) ? 'Quitar de favoritos' : 'Guardar en favoritos'" (tap)="catalog.toggleFavorite(item.id)" class="primary-button"></Button>
+    <Label text="Objetivo del curso" class="section-title"></Label>
+    <Label [text]="item.objective" textWrap="true" class="course-description"></Label>
+    <Label text="Temario" class="section-title"></Label>
+    <Label *ngFor="let lesson of item.lessons; let i = index" [text]="(i + 1) + '. ' + lesson.title" textWrap="true" class="lesson-index"></Label>
+    <Label text="Contenido y práctica" class="section-title"></Label>
+    <StackLayout *ngFor="let lesson of item.lessons; let i = index" class="lesson-block">
+      <Label [text]="(i + 1) + '. ' + lesson.title" textWrap="true" class="lesson-heading"></Label>
+      <Label [text]="lesson.body" textWrap="true" class="lesson-body"></Label>
+      <Label text="Ejemplo breve" class="lesson-caption"></Label>
+      <Label [text]="lesson.example" textWrap="true" class="lesson-example"></Label>
+      <Label text="Ponlo en práctica" class="lesson-caption"></Label>
+      <Label [text]="lesson.activity" textWrap="true" class="lesson-activity"></Label>
+    </StackLayout>
+    <Label text="Lecturas y ejercicios de demostración. Los tiempos son orientativos. Los ejemplos son fragmentos para analizar; no se ejecutan desde esta pantalla." textWrap="true" class="course-category"></Label>
+    <Button text="Volver al catálogo" (tap)="back()"></Button>
   </StackLayout>
   <ng-template #missing><Label text="Este curso no existe. Regresa al catálogo." textWrap="true"></Label></ng-template>
 </StackLayout></ScrollView>

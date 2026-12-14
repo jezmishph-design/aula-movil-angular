@@ -1,1 +1,26 @@
-<a routerLink="/cursos" class="back-link">← Volver al catálogo</a><section *ngIf="course as item; else missing" class="detail-panel"><p class="eyebrow">{{item.category}} · {{item.level}}</p><h1>{{item.title}}</h1><p class="detail-intro">{{item.description}}</p><p class="detail-meta">◷ {{item.minutes}} minutos <span>· {{item.lessons.length}} lecciones</span></p><button class="primary" [attr.aria-pressed]="catalog.isFavorite(item.id)" (click)="catalog.toggleFavorite(item.id)">{{catalog.isFavorite(item.id) ? '♥ Quitar de favoritos' : '♡ Guardar en favoritos'}}</button><div class="lesson-panel"><h2>Lo que aprenderás</h2><ol><li *ngFor="let lesson of item.lessons">{{lesson}}</li></ol></div><p class="demo-note">Catálogo de demostración: presenta el temario de cada curso, sin videos ni inscripción.</p></section><ng-template #missing><div class="empty-state"><h1>Este curso no existe</h1><p>Regresa al catálogo para elegir otro aprendizaje.</p><a routerLink="/cursos" class="primary">Explorar cursos</a></div></ng-template>
+<a routerLink="/cursos" class="back-link">← Volver al catálogo</a>
+<section *ngIf="course as item; else missing" class="detail-panel">
+  <p class="eyebrow">{{item.category}} · {{item.level}}</p>
+  <h1>{{item.title}}</h1>
+  <p class="detail-intro">{{item.description}}</p>
+  <p class="detail-meta">◷ {{item.minutes}} minutos sugeridos <span>· {{item.lessons.length}} lecciones</span></p>
+  <button class="primary" [attr.aria-pressed]="catalog.isFavorite(item.id)" (click)="catalog.toggleFavorite(item.id)">{{catalog.isFavorite(item.id) ? '♥ Quitar de favoritos' : '♡ Guardar en favoritos'}}</button>
+  <section class="course-objective"><h2>Objetivo del curso</h2><p>{{item.objective}}</p></section>
+  <nav class="lesson-panel" aria-label="Temario del curso">
+    <h2>Temario</h2>
+    <ol><li *ngFor="let lesson of item.lessons; let i = index"><a [routerLink]="['/cursos', item.id]" [fragment]="'leccion-' + (i + 1)">{{lesson.title}}</a></li></ol>
+  </nav>
+  <section class="course-content" aria-label="Contenido y práctica">
+    <article *ngFor="let lesson of item.lessons; let i = index" [id]="'leccion-' + (i + 1)" class="lesson-content">
+      <p class="eyebrow">LECCIÓN {{i + 1}} DE {{item.lessons.length}}</p>
+      <h2>{{lesson.title}}</h2>
+      <p class="lesson-body">{{lesson.body}}</p>
+      <h3>Ejemplo breve</h3>
+      <pre class="lesson-example"><code>{{lesson.example}}</code></pre>
+      <div class="practice-box"><h3>Ponlo en práctica</h3><p>{{lesson.activity}}</p></div>
+    </article>
+  </section>
+  <p class="demo-note">Lecturas y ejercicios de demostración. Los tiempos son orientativos. Los ejemplos son fragmentos para analizar; no se ejecutan desde esta pantalla.</p>
+  <a routerLink="/cursos" class="back-link">← Volver al catálogo</a>
+</section>
+<ng-template #missing><div class="empty-state"><h1>Este curso no existe</h1><p>Regresa al catálogo para elegir otro aprendizaje.</p><a routerLink="/cursos" class="primary">Explorar cursos</a></div></ng-template>

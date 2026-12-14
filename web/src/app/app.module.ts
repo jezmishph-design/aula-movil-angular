@@ -16,7 +16,7 @@ export function webStorageFactory(): CatalogStorage {
   };
 }
 @NgModule({
-  imports: [BrowserModule, RouterModule.forRoot(routes)],
+  imports: [BrowserModule, RouterModule.forRoot(routes, { anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' })],
   declarations: [AppComponent], bootstrap: [AppComponent],
   providers: [{ provide: CATALOG_STORAGE, useFactory: webStorageFactory }]
 })

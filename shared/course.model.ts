@@ -1,11 +1,19 @@
+export interface CourseLesson {
+  readonly title: string;
+  readonly body: string;
+  readonly example: string;
+  readonly activity: string;
+}
 export interface Course {
   readonly id: number;
   readonly title: string;
   readonly category: string;
   readonly level: string;
+  /** Tiempo orientativo de lectura y práctica; no representa progreso registrado. */
   readonly minutes: number;
   readonly description: string;
-  readonly lessons: readonly string[];
+  readonly objective: string;
+  readonly lessons: readonly CourseLesson[];
 }
 export interface CatalogStorage {
   read(): string | null;
