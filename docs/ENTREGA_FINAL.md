@@ -36,6 +36,8 @@ El contenido está planteado como una demostración educativa con lectura y prá
 
 ## Validación y límites
 
-Consulta docs/VALIDACION.md para distinguir las pruebas y compilaciones realizadas de la ejecución manual pendiente. La ejecución previa en una imagen experimental de 16 KB falló al cargar libNativeScript.so; el README explica la prueba con una imagen de 4 KB. Hasta confirmar el arranque y el recorrido en ese entorno, la ejecución nativa se mantiene pendiente.
+El usuario confirmó el funcionamiento de web y Android el 14 de diciembre de 2026. Las siete pruebas y las comprobaciones de compilación y empaquetado también finalizaron correctamente. Consulta docs/VALIDACION.md para distinguir las comprobaciones automáticas de las pruebas manuales reportadas por el usuario.
+
+La ejecución nativa en iOS permanece pendiente; se verificó su empaquetado AOT. El README conserva la configuración del emulador de 4 KB y el contexto del fallo previo en una imagen experimental de 16 KB.
 
 Para la revisión por pares, valora cada requisito con evidencia concreta y añade observaciones sobre claridad, funcionamiento y comprensión del código.

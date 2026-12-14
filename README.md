@@ -83,7 +83,7 @@ adb shell getconf PAGE_SIZE
 
 El resultado esperado para esta prueba es `4096`. `16384` identifica un entorno de 16 KB. El [soporte de páginas de 16 KB se incorporó en el motor Android de NativeScript 8.9](https://blog.nativescript.org/nativescript-8-9-announcement/); esta base conserva la generación 8.8 de la plantilla.
 
-En un registro del emulador experimental `sdk_gphone16k_x86_64` se observó un cierre de esta aplicación con `UnsatisfiedLinkError` al cargar `libNativeScript.so` y el mensaje `empty/missing DT_HASH/DT_GNU_HASH`. El entorno de 16 KB es la causa probable a comprobar primero cambiando a una imagen de 4 KB. La ejecución satisfactoria en el nuevo emulador debe verificarse; el empaquetado AOT por sí solo no la confirma.
+En un registro del emulador experimental `sdk_gphone16k_x86_64` se observó un cierre de esta aplicación con `UnsatisfiedLinkError` al cargar `libNativeScript.so` y el mensaje `empty/missing DT_HASH/DT_GNU_HASH`. El entorno de 16 KB es la causa probable a comprobar primero cambiando a una imagen de 4 KB. El 14 de diciembre de 2026, el usuario confirmó posteriormente el funcionamiento correcto de la versión web y de Android. Esta confirmación manual se registra en [VALIDACION.md](docs/VALIDACION.md); el empaquetado AOT y la ejecución se documentan por separado.
 
 Pasos: detén el emulador de 16 KB, crea e inicia el estándar desde **Virtual Device Manager**, comprueba el tamaño de página y ejecuta desde la carpeta del proyecto:
 
