@@ -1,58 +1,75 @@
-# Entrega final — Aula Móvil
+# Entrega del último proyecto — Aula Móvil
 
-## Dirección que debes entregar
+## Título
+
+**Aula Móvil: aplicación educativa con API Express, SQLite y estado reactivo con Redux.**
+
+## Descripción breve
+
+Aplicación Angular y NativeScript que consulta cursos mediante un servicio HTTP conectado a Express, filtra resultados por querystring y guarda datos en SQLite. Incluye configuración persistente del usuario, favoritos y un listado de «Leer ahora» que se actualiza mediante acciones, reducer y selectores de NgRx Store.
+
+## URL que debes entregar
 
 https://github.com/jezmishph-design/aula-movil-angular
 
-Es la URL del repositorio de código público. La consigna pide esta dirección; el enlace de una página web y un ZIP no la sustituyen.
+Es el repositorio público de código solicitado por la consigna. Su README relaciona los diez criterios con archivos concretos.
 
-## Título y descripción sugeridos
+## Actualizar e instalar en Windows
 
-**Aula Móvil: catálogo interactivo de cursos con Angular y NativeScript.**
+Descarga Code → Download ZIP desde GitHub y extrae en una carpeta nueva para conservar cualquier modificación de tu copia anterior. Si usas Git, revisa tus cambios locales antes de git pull --ff-only. En la carpeta que contiene package.json abre cmd.
 
-Aplicación educativa que permite buscar cursos, consultar su contenido, guardar favoritos y escribir notas de aprendizaje. Integra actualización del listado mediante pull to refresh, selección de categorías con un diálogo action, notificaciones toast, validación personalizada, gestos, animaciones y una pantalla de inicio Android personalizada.
-
-## Actualizar tu copia en Windows
-
-Si descargaste un ZIP antes, descarga nuevamente **Code → Download ZIP** desde el repositorio y extrae en una carpeta nueva. Eso conserva cualquier cambio particular de tu copia anterior. En la carpeta que contiene package.json, escribe cmd en la barra de dirección del Explorador y pulsa Enter.
-
-Si trabajas con Git y tu copia no tiene modificaciones locales pendientes, puedes actualizarla con git pull --ff-only. Si tienes cambios locales, revísalos antes para no perderlos.
+Verifica Node.js 22.13 o superior e instala:
 
 ```bash
+node --version
 npm ci
 ```
 
-Para web:
+### Terminal 1: API y base de datos
+
+```bash
+npm run start:api
+```
+
+Abre http://localhost:3000/api/health. La base SQLite y sus tablas se crean automáticamente. Deja la terminal abierta.
+
+### Terminal 2: web
 
 ```bash
 npm run start:web
 ```
 
-Abre http://localhost:4200. Para Android, con Java 17, SDK, NativeScript CLI 8.8.2 y el emulador de 4 KB funcionando:
+Abre http://localhost:4200. Settings usa por defecto http://localhost:3000. Ahora la búsqueda depende de la API: tener solo la web abierta no permite consultar el catálogo.
+
+### Android
+
+Con Java 17, NativeScript CLI 8.8.2, Android SDK y el emulador estándar de 4 KB:
 
 ```bash
-ns doctor
+ns doctor android
 adb shell getconf PAGE_SIZE
 ns platform add android@8.8.6
 ns run android --emulator
 ```
 
-PAGE_SIZE debe ser 4096. platform add se ejecuta cuando esa carpeta no tiene todavía la plataforma Android. Se deben reinstalar y recompilar los cambios: una aplicación o un APK anteriores no incluyen los nuevos plugins.
+PAGE_SIZE debe devolver 4096. platform add se necesita en una copia sin plataforma Android. La URL predeterminada para el emulador es http://10.0.2.2:3000. La API debe seguir activa en la computadora.
 
-## Revisión final antes de enviar
+### Túnel ngrok para la consigna
 
-1. Ejecuta Android desde la copia actualizada.
-2. Sigue los diez pasos de DEMO.md: splash, búsqueda, detalle, actualización, categoría, toast, nota válida/inválida, pulsación prolongada y animación.
-3. Registra capturas o un video real si deseas complementar la entrega. No uses la versión web como evidencia de controles nativos.
-4. Comprueba que los pares pueden abrir el repositorio y leer la tabla del README.
-5. Pega la URL en la plataforma del curso.
+Sigue NGROK.md. Configura tu authtoken en tu computadora, ejecuta ngrok http 3000, copia la URL HTTPS y guárdala en Settings de la app nativa. El proyecto incluye la variable de configuración y el servicio; el túnel real necesita tu cuenta y una API en ejecución.
 
-No se necesitan videos didácticos, inscripciones ni certificados de cursos para cumplir esta consigna. El contenido ya incluye explicaciones, ejemplos y actividades.
+## Recorrido antes de entregar
 
-## Explicación breve del trabajo
+1. Settings → Editar nombre → Guardar. Cierra y abre la app: el nombre se conserva.
+2. Busca Angular mediante el botón y muestra la petición a la API.
+3. Guarda un curso como favorito y abre Mis favoritos.
+4. Pulsa Leer ahora y vuelve a Inicio: aparece en la lista. Repite: no se duplica.
+5. Quita la lectura de Inicio y observa que la lista cambia.
+6. Agrega un taller. Reinicia la API: el registro continúa en SQLite.
+7. Sigue DEMO.md para revisar los diez criterios y el registro de VALIDACION.md.
 
-“El catálogo y el detalle comparten un servicio Angular. El listado móvil usa ListView con FlexboxLayout y abre el curso mediante RouterExtensions.navigate. Al deslizar hacia abajo, el plugin agrega un taller local aleatorio. El diálogo action actualiza la categoría del objeto. Los favoritos muestran un toast y una animación, y también responden a una pulsación prolongada. En el detalle, una directiva registrada en NG_VALIDATORS valida la nota enlazada con ngModel. Finalmente, Android tiene un splash con el libro y los colores de Aula Móvil.”
+Para la evaluación por pares, complementa el código con un video real de Android y del tráfico de ngrok. Las capturas del navegador acreditan únicamente la web. La comprobación nativa y el túnel de tu cuenta permanecen por realizar antes de presentar esas evidencias.
 
-## Alcance de la comprobación
+## Explicación para presentar
 
-El código tiene comprobaciones automáticas; el registro está en VALIDACION.md. La confirmación anterior de funcionamiento web y Android correspondía a la versión previa. **Esta nueva versión requiere repetir la demostración nativa en tu emulador o teléfono**, especialmente para plugins, gesto, animación y splash. No se promete una calificación: depende del funcionamiento observado y de la evaluación por pares.
+“El componente de búsqueda recoge el texto y lo envía a CourseApiService. El servicio usa HttpClient y la URL de Settings para llamar a Express con un parámetro q. Express consulta SQLite y devuelve el catálogo filtrado. El nombre del usuario se guarda localmente mediante un adaptador, con ApplicationSettings en móvil y localStorage en web. Desde favoritos, Leer ahora despacha un action de NgRx. Un reducer puro actualiza el estado y la pantalla Inicio observa el selector mediante Store.select y AsyncPipe, por lo que el listado cambia de forma reactiva.”

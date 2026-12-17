@@ -1,10 +1,22 @@
-<ActionBar title="Aula Móvil" class="action-bar">
+<ActionBar title="Aula Móvil · Inicio" class="action-bar">
   <NavigationButton visibility="hidden"></NavigationButton>
   <ActionItem ios.position="left" android.position="actionBar" (tap)="onDrawerButtonTap()"><Label text="&#xf0c9;" class="fas"></Label></ActionItem>
 </ActionBar>
-<StackLayout class="p-20">
+<ScrollView><StackLayout class="p-20">
   <Image src="res://catalog_icon" width="80" height="80" marginBottom="20"></Image>
+  <Label [text]="'Hola, ' + (settings.username$ | async)" fontSize="22" textWrap="true"></Label>
   <Label text="Aprende algo nuevo hoy" fontSize="26" textWrap="true"></Label>
-  <Label text="Explora cursos de Angular, NativeScript y TypeScript. Busca, guarda favoritos y agrega talleres deslizando el catálogo hacia abajo." textWrap="true" class="p-t-20"></Label>
+  <Label text="Busca cursos, guarda favoritos y elige cuáles quieres leer ahora." textWrap="true" class="p-t-20"></Label>
   <Button text="Abrir catálogo" (tap)="openCatalog()"></Button>
-</StackLayout>
+  <Button text="Mis favoritos" (tap)="favorites()"></Button>
+  <Label text="Leer ahora" fontSize="24" marginTop="24"></Label>
+  <StackLayout *ngIf="reading$ | async as courses">
+    <Label *ngIf="courses.length === 0" text="Desde Mis favoritos, pulsa Leer ahora para añadir un curso aquí." textWrap="true" marginTop="12"></Label>
+    <StackLayout *ngFor="let course of courses" padding="16" marginTop="12" backgroundColor="#edf5ef">
+      <Label [text]="course.title" fontSize="20" textWrap="true"></Label>
+      <Label [text]="course.description" textWrap="true" marginTop="8"></Label>
+      <Button text="Abrir lectura" (tap)="open(course)"></Button>
+      <Button text="Quitar de Leer ahora" (tap)="remove(course.id)"></Button>
+    </StackLayout>
+  </StackLayout>
+</StackLayout></ScrollView>

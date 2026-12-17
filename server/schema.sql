@@ -1,0 +1,11 @@
+CREATE TABLE IF NOT EXISTS courses (
+  id INTEGER PRIMARY KEY,
+  payload TEXT NOT NULL,
+  search_text TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS search_history (
+  id INTEGER PRIMARY KEY,
+  query TEXT NOT NULL,
+  result_count INTEGER NOT NULL,
+  searched_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

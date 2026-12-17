@@ -20,3 +20,14 @@ button:disabled { opacity:.5; cursor:not-allowed; }
 @keyframes favorite-pulse { 0%,100% {transform:scale(1)} 50% {transform:scale(1.2)} }
 .favorite-button.saved { animation:favorite-turn 1s ease, favorite-pulse .5s ease 1s; }
 @media(prefers-reduced-motion:reduce) { .favorite-button.saved { animation:none; } }
+
+.search-form { display:flex; align-items:center; gap:8px; max-width:100%; }
+.connection-error { background:#fff2ee; padding:16px; border:1px solid #e9b7a9; color:#8a301e; border-radius:8px; margin:16px 0; }
+.connection-error a { text-decoration:underline; font-weight:700; }
+.settings-panel h2 { margin-top:30px; }
+.settings-panel p { line-height:1.7; color:#51647b; }
+.settings-panel label { display:block; margin-top:20px; margin-bottom:10px; }
+.settings-panel input { display:block; width:100%; padding:12px; margin-bottom:16px; border:1px solid #b6c6d6; border-radius:6px; }
+.secondary { border:1px solid #b6c6d6; background:white; color:#245e4a; border-radius:8px; padding:10px; margin-top:10px; }
+.course-card > .primary { margin-bottom:12px; text-align:center; }
+@media(max-width:520px) { .search-form { width:100%; } .search-form .search { flex:1; min-width:0; } .search-form .primary { padding:12px; } }

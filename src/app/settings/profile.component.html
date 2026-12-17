@@ -1,0 +1,9 @@
+<ActionBar title="Editar nombre de usuario"></ActionBar>
+<StackLayout class="p-20">
+  <Label text="¿Cómo quieres que te llamemos?" fontSize="24" textWrap="true"></Label>
+  <TextField [(ngModel)]="username" hint="Tu nombre" maxLength="40" accessibilityLabel="Nombre de usuario"></TextField>
+  <Label text="Entre 2 y 40 caracteres. Se guarda en este dispositivo." textWrap="true"></Label>
+  <Button text="Guardar nombre" (tap)="save()"></Button>
+  <Label [text]="message" textWrap="true" marginTop="12"></Label>
+  <Button text="Volver a Settings" (tap)="back()"></Button>
+</StackLayout>

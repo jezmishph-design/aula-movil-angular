@@ -1,33 +1,32 @@
-# Demostración de la actividad (5–7 minutos)
+# Guion de demostración del proyecto final (6–8 minutos)
 
-Usa Android con esta versión instalada. La tabla del README permite mostrar después el código que respalda cada paso.
+Inicia API, ngrok y Android desde la copia actualizada. El README contiene los enlaces al código. NgRx Store se utiliza para aplicar el patrón Redux en Angular.
 
-| Paso | Qué hacer | Resultado esperado | Requisitos |
+| Paso | Acción y evidencia | Resultado esperado | Criterios |
 |---|---|---|---|
-| 1 | Cerrar completamente y abrir desde el ícono | Splash azul con libro blanco/dorado y después bienvenida Aula Móvil | 10, imágenes y bienvenida |
-| 2 | Pulsar Abrir catálogo; buscar navegacion, limpiar y buscar una palabra inexistente | Un curso coincidente; luego todos; después mensaje sin resultados. Mostrar ListView/ng-template/FlexboxLayout en el código | 1 y 6 |
-| 3 | Limpiar y tocar el título o área libre de Navegación modular | Abre el detalle del curso seleccionado. Mostrar RouterExtensions.navigate | 2 |
-| 4 | Volver al listado, situarse arriba y deslizar hacia abajo | Indicador nativo, un taller nuevo al principio y toast de confirmación. Repetir: otro ID y número de práctica | 3 y 5 |
-| 5 | Pulsar Cambiar categoría; seleccionar Desarrollo móvil | La categoría se modifica en el listado; abrir detalle para verla. Probar Cancelar: no cambia | 4 |
-| 6 | Pulsar Guardar en favoritos | Mensaje toast, giro de 1 segundo y pulso de 0.5 segundos: el botón crece un 20 % y vuelve a su tamaño. Abrir Mis favoritos para comprobar el curso | 5 y 9 |
-| 7 | Volver; mantener pulsada la estrella del curso | Cambia el favorito, la estrella gira y después aumenta/reduce su tamaño; aparece toast, sin abrir accidentalmente el detalle | 8 y 9 |
-| 8 | Abrir detalle; escribir cuatro letras o solamente espacios en la nota | Mensaje de validación y Guardar nota desactivado | 6 y 7 |
-| 9 | Escribir una frase de 5–160 caracteres y Guardar nota | Botón habilitado, nota guardada y toast. Salir y volver: nota conservada durante la sesión. Probar 161 caracteres: vuelve a ser inválida | 5, 6 y 7 |
-| 10 | Mostrar README, módulo del plugin, directiva y resultados de validación | Cada requisito tiene archivo y comportamiento identificables | Evidencias de aprendizaje |
+| 1 | Mostrar server/app.mjs y abrir /api/courses?q=angular | JSON con los tres cursos de Angular iniciales; el handler lee req.query.q y consulta SQLite | 1 |
+| 2 | En el listado nativo, escribir navegacion sin pulsar Buscar; después pulsarlo | Escribir no cambia los resultados; Buscar envía HTTP y devuelve Navegación modular. Probar texto inexistente y búsqueda vacía | 2 |
+| 3 | Mostrar API_CONFIG.ngrokUrl y Settings con la URL HTTPS de tu túnel | La configuración es editable y persistente | 3 |
+| 4 | Buscar desde Android y mostrar el inspector de ngrok | GET /api/courses?q=... desde la app; mostrar que CourseApiService contiene HttpClient y el componente lo invoca | 3 y 4 |
+| 5 | Abrir Settings | Se muestra el nombre de usuario leído por SettingsService mediante ApplicationSettings | 5 |
+| 6 | Entrar a Editar nombre, cambiarlo y Guardar; cerrar/reabrir la app | El nombre permanece en Settings y el saludo de Inicio | 6 |
+| 7 | Buscar un curso y usar la estrella/botón de favorito | El ícono cambia y aparece confirmación | 7 |
+| 8 | Abrir Mis favoritos | Se muestra el mismo curso; quitarlo actualiza la lista; restaurar otro favorito para continuar | 8 |
+| 9 | Pulsar Leer ahora y mostrar el método read | Ejecuta store.dispatch(readNow(...)); el reducer agrega la lectura sin duplicados | 9 |
+| 10 | Ir a Inicio; repetir Leer ahora con otro favorito y volver | El listado se alimenta de store.select(selectReadingCourses) + AsyncPipe y muestra los elementos elegidos. Quitar también actualiza la vista | 10 |
 
-Si hay una búsqueda activa, actualizar la limpia para que el nuevo taller sea visible. Los talleres pueden repetir tema, con IDs distintos. Las categorías y notas duran durante la sesión.
+## Base de datos
 
-Para comprobar persistencia, guarda uno de los seis cursos iniciales, cierra y abre la aplicación y revisa Mis favoritos. Los talleres generados no se conservan después de reiniciar.
+En web, Agregar taller aleatorio, o en Android, deslizar para actualizar, ejecuta POST /api/courses/practice. Muestra el nuevo curso, detén y reinicia solo la API y vuelve a buscarlo: debe seguir allí. /api/stats permite observar cantidades de cursos y búsquedas. El archivo es server/data/catalog.sqlite y el esquema se encuentra en server/schema.sql.
 
-## Evidencias opcionales
+## Estado y persistencia
 
-- Captura del splash real y de la bienvenida.
-- Video de deslizar para actualizar, elegir categoría y mantener pulsada la estrella.
-- Capturas del formulario inválido y válido.
-- Captura del detalle y favoritos.
-
-Estos archivos se deben obtener al ejecutar la versión actual; no se incluyen evidencias nativas simuladas.
+- El nombre, URL y favoritos deben sobrevivir al cierre.
+- Los cursos/talleres y el historial sobreviven al reinicio de la API porque están en SQLite.
+- Leer ahora es estado en memoria del Store; se reinicia al cerrar o recargar la app. Esta persistencia no se exige en la consigna.
+- Agregar dos veces la misma lectura no la duplica.
+- Si detienes la API y buscas, debe aparecer el error de conexión. No se debe mostrar una búsqueda local como si proviniera del servidor.
 
 ## Evaluar a un compañero
 
-Comprueba cada punto en su código y en su aplicación. Para cada requisito registra si funciona, si es parcial o si falta, con una observación concreta. Considera también si la persona explica sus decisiones y puede relacionarlas con el contenido del módulo.
+Comprueba funcionamiento y código por cada criterio, indicando si cumple, es parcial o falta, y registra una observación concreta. Para evidencias de aprendizaje pide que explique la separación componente/servicio/API/SQLite y el flujo action → reducer → Store → select → vista.

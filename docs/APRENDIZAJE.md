@@ -50,3 +50,21 @@ Los tiempos se presentan como sugeridos porque incluyen práctica autónoma. Las
 - **Identidad visual:** el splash usa un vector propio de libro y fondo azul, con un tema específico para Android 12+. El ícono y la bienvenida son pantallas/recursos distintos del splash nativo.
 - **Estado:** favoritos de los cursos iniciales persistentes; prácticas, categorías y notas en memoria durante la sesión. No existe backend ni sincronización entre web y móvil.
 - **Pruebas:** se conservan las pruebas previas y se añaden casos de IDs de talleres, cambio de categorías, asociación de notas y límites de la directiva sobre FormControl.
+
+
+## Proyecto final: HTTP, SQLite y Redux con NgRx
+
+La nueva consigna se implementa sobre el mismo catálogo. La actividad de interacciones queda identificada en MODULO_INTERACCIONES.md y su commit inmutable.
+
+1. Express recibe GET /api/courses?q=... y filtra en SQLite con INSTR y parámetros enlazados. La normalización ignora mayúsculas y acentos. Se validan consultas repetidas y longitud, y se contemplan búsquedas vacías y sin coincidencias.
+2. Los componentes muestran un campo y un botón, pero no llaman a HttpClient. CourseApiService concentra la URL, HttpParams, encabezado para ngrok, timeout y validación de la respuesta. Cancelar la suscripción evita que una búsqueda anterior sobrescriba otra más reciente. Un error HTTP se hace visible y no se disfraza con resultados locales.
+3. SettingsService abstrae la persistencia con APP_SETTINGS: ApplicationSettings en NativeScript y localStorage en web. La pantalla de Settings lee el nombre, otra pantalla permite editarlo y el saludo observa username$. La URL se puede modificar sin recompilar.
+4. La validación de la URL es portable y no depende del objeto URL del navegador, que NativeScript 8 no garantiza. Android permite HTTP para los hosts locales de prueba y utiliza HTTPS con ngrok.
+5. NgRx Store aplica Redux mediante acciones, reducer puro y selectores. FavoritesComponent despacha readNow. HomeComponent usa Store.select con AsyncPipe, que administra su suscripción. El reducer evita duplicados y no modifica el estado anterior.
+6. Se copian los cursos antes de enviarlos al Store para que sus comprobaciones de inmutabilidad no congelen los objetos del catálogo que admiten edición de categoría.
+7. Los favoritos se persisten como snapshots versionados, para conservar cursos recuperados por la API incluso antes de una nueva conexión. Se mantiene lectura del formato anterior basado en IDs.
+8. La base SQLite guarda cursos e historial de búsquedas. El taller aleatorio se crea en el servidor, se escribe en la base y se recupera por HTTP. Los datos y las tablas se crean automáticamente; no hace falta instalar SQLite por separado.
+9. La información tiene una ubicación definida: nombre/URL/favoritos locales; cursos/historial en servidor; lecturas en Store durante la sesión; notas y cambios locales de categoría en memoria. No se anuncia sincronización entre dispositivos.
+10. Se verifican por separado la lógica del cliente, la API y persistencia de SQLite, el funcionamiento real de la web y el empaquetado móvil. El túnel personal de ngrok y la ejecución nativa requieren la comprobación del usuario.
+
+Fuentes del módulo final: https://ngrx.io/guide/store, https://expressjs.com/, https://nodejs.org/api/sqlite.html y https://ngrok.com/docs/start.

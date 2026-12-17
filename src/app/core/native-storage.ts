@@ -6,3 +6,11 @@ export function nativeStorageFactory(): CatalogStorage {
     write: value => ApplicationSettings.setString('aula-favorites', value)
   };
 }
+
+import { KeyValueStorage } from '@shared/settings.service';
+export function nativeSettingsFactory(): KeyValueStorage {
+  return {
+    get: key => ApplicationSettings.hasKey(key) ? ApplicationSettings.getString(key) : null,
+    set: (key, value) => ApplicationSettings.setString(key, value)
+  };
+}

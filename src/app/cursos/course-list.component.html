@@ -2,14 +2,20 @@
   <NavigationButton visibility="hidden"></NavigationButton>
   <ActionItem ios.position="left" android.position="actionBar" (tap)="openDrawer()"><Label text="&#xf0c9;" class="fas"></Label></ActionItem>
 </ActionBar>
-<GridLayout rows="auto, auto, auto, *" class="courses-page">
-  <SearchBar row="0" hint="Buscar curso o tecnología" [(ngModel)]="query"></SearchBar>
-  <Label row="1" [text]="deviceMessage + ' · ' + courses.length + ' resultados'" class="platform-note"></Label>
+<GridLayout rows="auto, auto, auto, auto, *" class="courses-page">
+  <GridLayout row="0" columns="*, auto" padding="8 16">
+    <TextField col="0" hint="Buscar curso o tecnología" [(ngModel)]="query" maxLength="100" returnKeyType="search" (returnPress)="search()" accessibilityLabel="Texto de búsqueda"></TextField>
+    <Button col="1" text="Buscar" [isEnabled]="!loading &amp;&amp; !refreshing" (tap)="search()"></Button>
+  </GridLayout>
+  <Label row="1" [text]="deviceMessage + ' · ' + total + ' resultados'" class="platform-note"></Label>
   <StackLayout row="2" padding="0 16 8">
+    <Label *ngIf="error" [text]="error" textWrap="true" class="validation-error"></Label>
+    <Button *ngIf="error" text="Abrir Settings" (tap)="settings()"></Button>
     <Label text="Desliza hacia abajo para agregar un taller. Toca un curso para abrirlo." textWrap="true" class="course-category"></Label>
-    <Label *ngIf="courses.length === 0" text="Sin resultados. Limpia la búsqueda o desliza para actualizar." textWrap="true"></Label>
+    <Label *ngIf="!loading &amp;&amp; !error &amp;&amp; courses.length === 0" text="Sin resultados. Limpia la búsqueda o desliza para actualizar." textWrap="true"></Label>
   </StackLayout>
-  <PullToRefresh row="3" (refresh)="refresh($event)" indicatorColor="#176b5a">
+  <ActivityIndicator row="3" [busy]="loading" [visibility]="loading ? 'visible' : 'collapsed'"></ActivityIndicator>
+  <PullToRefresh row="4" (refresh)="refresh($event)" indicatorColor="#176b5a">
     <ListView #courseList [items]="courses" (itemTap)="onItemTap($event)" separatorColor="transparent">
       <ng-template let-course="item">
         <FlexboxLayout flexDirection="column" class="course-card list-card">
@@ -23,7 +29,7 @@
           <Label [text]="course.description" textWrap="true" class="course-description"></Label>
           <Label [text]="course.level + ' · ' + course.lessons.length + ' lecciones · ' + course.minutes + ' min'" textWrap="true" class="course-category"></Label>
           <Button text="Cambiar categoría" (tap)="chooseCategory(course)"></Button>
-          <Button [text]="catalog.isFavorite(course.id) ? 'Quitar de favoritos' : 'Guardar en favoritos'" (tap)="favorite(course, $event)" class="primary-button"></Button>
+          <Button [text]="catalog.isFavorite(course.id) ? '★ Quitar de favoritos' : '☆ Guardar en favoritos'" (tap)="favorite(course, $event)" class="primary-button"></Button>
           <Label text="También puedes mantener pulsada la estrella." textWrap="true" class="course-category"></Label>
         </FlexboxLayout>
       </ng-template>

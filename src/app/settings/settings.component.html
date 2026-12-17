@@ -1,13 +1,14 @@
-<ActionBar class="action-bar">
+<ActionBar title="Settings" class="action-bar">
   <NavigationButton visibility="hidden"></NavigationButton>
-  <GridLayout columns="50, *">
-    <Label class="action-bar-title" text="Settings" colSpan="2"></Label>
-
-    <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
-  </GridLayout>
+  <ActionItem ios.position="left" android.position="actionBar" (tap)="onDrawerButtonTap()"><Label text="&#xf0c9;" class="fas"></Label></ActionItem>
 </ActionBar>
-
-<GridLayout class="page__content">
-  <Label class="page__content-icon fas" text="&#xf013;"></Label>
-  <Label class="page__content-placeholder" text="<!-- Page content goes here -->"></Label>
-</GridLayout>
+<ScrollView><StackLayout class="p-20">
+  <Label text="Tu perfil" fontSize="26"></Label>
+  <Label [text]="'Nombre de usuario: ' + settings.username" textWrap="true" marginTop="16"></Label>
+  <Button text="Editar nombre de usuario" (tap)="edit()"></Button>
+  <Label text="Conexión con el catálogo" fontSize="22" marginTop="24"></Label>
+  <Label text="Dirección de la API o URL HTTPS de ngrok. Escribe solo la dirección base, sin /api/courses." textWrap="true" marginTop="12"></Label>
+  <TextField [(ngModel)]="apiUrl" hint="https://tu-direccion.ngrok-free.app" autocorrect="false" autocapitalizationType="none" keyboardType="url"></TextField>
+  <Button text="Guardar dirección" (tap)="saveUrl()"></Button>
+  <Label [text]="message" textWrap="true" marginTop="12"></Label>
+</StackLayout></ScrollView>

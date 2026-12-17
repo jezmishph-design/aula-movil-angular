@@ -5,12 +5,14 @@
 <ScrollView class="courses-page"><StackLayout class="course-list">
   <Label text="Tus próximos aprendizajes" class="course-title" textWrap="true"></Label>
   <Label *ngIf="catalog.favorites.length === 0" text="Todavía no guardas cursos. Añade uno desde el catálogo." textWrap="true"></Label>
+  <Button text="Ir a Inicio · Leer ahora" (tap)="home()"></Button>
   <Button text="Explorar catálogo" (tap)="browse()"></Button>
   <StackLayout *ngFor="let course of catalog.favorites" class="course-card">
     <Label [text]="course.title" textWrap="true" class="course-title"></Label>
     <Label [text]="course.category + ' · ' + course.level" textWrap="true" class="course-category"></Label>
     <Label [text]="course.description" textWrap="true" class="course-description"></Label>
     <Label [text]="course.lessons.length + ' lecciones · ' + course.minutes + ' min sugeridos'" textWrap="true" class="course-category"></Label>
+    <Button text="Leer ahora" (tap)="read(course)" class="primary-button"></Button>
     <Button text="Ver curso" (tap)="open(course.id)" class="primary-button"></Button>
     <Button text="Quitar de favoritos" (tap)="feedback.toggleFavorite(course.id, $event)"></Button>
   </StackLayout>

@@ -7,3 +7,6 @@ dist/
 .check-mobile/
 *.log
 .DS_Store
+
+server/data/
+.env

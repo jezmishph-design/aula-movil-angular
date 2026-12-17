@@ -1,70 +1,95 @@
-# Aula Móvil — Aprende, explora y guarda
+# Aula Móvil — Proyecto final: datos y estado reactivo
 
-Aplicación académica con Angular y NativeScript: catálogo de cursos con búsqueda, detalle, favoritos, talleres aleatorios y notas de aprendizaje. La versión móvil implementa formularios, listas interactivas, gestos, animaciones, imágenes y un splash Android propio.
+Aplicación educativa con **Angular + NativeScript, Express, SQLite y Redux mediante NgRx Store**. Busca cursos en una API por HTTP, guarda el nombre del usuario y la URL del catálogo, conserva favoritos y actualiza reactivamente una lista de «Leer ahora» en Inicio.
 
-**URL del repositorio para entregar:** https://github.com/jezmishph-design/aula-movil-angular
+**URL pública del repositorio para entregar:** https://github.com/jezmishph-design/aula-movil-angular
 
-El repositorio es público. [Guía de entrega y actualización en Windows](docs/ENTREGA_FINAL.md) · [Demostración de los diez puntos](docs/DEMO.md) · [Validación real y pruebas pendientes](docs/VALIDACION.md).
+[Instalación y entrega paso a paso](docs/ENTREGA_FINAL.md) · [Configurar ngrok](docs/NGROK.md) · [Demostración de los diez criterios](docs/DEMO.md) · [Validación y límites](docs/VALIDACION.md).
 
-## Los diez requisitos de esta actividad
+## Evidencias de los diez requisitos
 
-La evidencia principal se encuentra en la aplicación **NativeScript para Android**. La web es una aplicación complementaria; sus botones y HTML no sustituyen los controles nativos pedidos por la consigna.
-
-| N.º | Requisito | Implementación y archivo |
+| N.º | Consigna | Implementación verificable |
 |---|---|---|
-| 1 | Búsqueda con ListView y plantilla anidada con FlexboxLayout | [course-list.component.html](src/app/cursos/course-list.component.html): SearchBar y ListView con ng-template; cada fila tiene un FlexboxLayout vertical y otro horizontal |
-| 2 | Tap en un elemento que navegue al detalle con RouterExtensions.navigate | [course-list.component.ts](src/app/cursos/course-list.component.ts): itemTap → onItemTap → open → router.navigate(['/cursos', id]); utiliza el índice de la colección filtrada |
-| 3 | Plugin pull to refresh y nuevos elementos aleatorios | [cursos.module.ts](src/app/cursos/cursos.module.ts) registra PullToRefresh de @nativescript-community/ui-pulltorefresh; [refresh](src/app/cursos/course-list.component.ts) agrega un taller y finaliza el indicador en finally; [banco de prácticas](shared/practice-courses.data.ts) |
-| 4 | Diálogo action que modifica un atributo del objeto | Botón Cambiar categoría → chooseCategory → action; [CatalogService.updateCategory](shared/catalog.service.ts) modifica course.category y actualiza los resultados visibles. Cancelar no modifica el curso |
-| 5 | Toast informativo | [CourseFeedbackService](src/app/cursos/course-feedback.service.ts) usa Toasty para confirmar favoritos, actualización, categoría y notas |
-| 6 | Two way binding [()] | SearchBar con [(ngModel)]="query" y TextView del detalle con [(ngModel)]="note" |
-| 7 | Validador personalizado mediante directiva Angular | [LearningNoteDirective](shared/learning-note.directive.ts), registrada en NG_VALIDATORS con multi:true; valida de 5 a 160 caracteres después de trim. El detalle muestra errores y desactiva Guardar |
-| 8 | Botón o ícono con detección de gestos | Estrella del listado con (longPress)="favorite(course, $event)". Hay también un botón de favorito como alternativa |
-| 9 | Animaciones en un ícono o botón | [CourseFeedbackService](src/app/cursos/course-feedback.service.ts): giro de 360° durante 1 segundo y luego pulso de escala 1 → 1.2 → 1 durante 0.5 segundos; restaura rotación y escala al terminar o cancelar. La web reproduce ambos efectos al agregar un favorito y respeta reducir movimiento |
-| 10 | Splash Android personalizado | [splash_screen.xml](App_Resources/Android/src/main/res/drawable-nodpi/splash_screen.xml), [libro vectorial propio](App_Resources/Android/src/main/res/drawable/aula_splash_logo.xml), fondo azul y [tema Android 12+](App_Resources/Android/src/main/res/values-v31/styles.xml) |
+| 1 | Express con GET y filtro por querystring | [server/app.mjs](server/app.mjs): GET /api/courses?q=angular consulta SQLite con SQL parametrizado. También valida el tipo y longitud de q |
+| 2 | Listado con caja de texto y botón Buscar que filtre | [lista Android](src/app/cursos/course-list.component.html) y [lista web](web/src/app/cursos/course-list.component.html). Escribir no filtra ni consulta: Buscar/Enter envía el texto al servidor y muestra sus resultados |
+| 3 | Variable de URL ngrok y conexión HTTP desde la app nativa | [API_CONFIG.ngrokUrl](shared/api.config.ts), editable también desde Settings. El servicio usa esa URL; Android tiene NativeScriptHttpClientModule y permiso INTERNET |
+| 4 | Servicio Angular responsable de HTTP | [CourseApiService](shared/course-api.service.ts), providedIn root, usa HttpClient, HttpParams, encabezado de ngrok, timeout y validación de respuesta. Los componentes no llaman a HttpClient ni a fetch |
+| 5 | Settings lee nombre persistente | [SettingsService](shared/settings.service.ts) lee aula-username. [adaptador móvil](src/app/core/native-storage.ts) usa ApplicationSettings; [adaptador web](web/src/app/app.module.ts) usa localStorage |
+| 6 | Pantalla para editar y persistir el nombre | [perfil Android](src/app/settings/profile.component.ts) y [perfil web](web/src/app/settings/profile.component.ts). Validan 2–40 caracteres, guardan y confirman; Inicio observa username$ |
+| 7 | Ícono para guardar favorito desde los resultados | Estrella del listado nativo y corazón del listado web; CatalogService guarda la selección y el snapshot del curso |
+| 8 | Favoritos en su sección | [FavoritesComponent Android](src/app/cursos/favorites.component.ts) y [web](web/src/app/cursos/favorites.component.ts) muestran catalog.favorites, con estados vacíos |
+| 9 | Leer ahora despacha action a Redux | En ambos FavoritesComponent, read(course) ejecuta store.dispatch(readNow({ course: copyCourse(course) })). [Acciones y reducer](shared/reading.store.ts) |
+| 10 | Inicio lista reactivamente lo enviado mediante Store.select | [Home Android](src/app/home/home.component.ts) y [Home web](web/src/app/home/home.component.ts): store.select(selectReadingCourses), renderizado con AsyncPipe y ngFor. El reducer evita duplicados; quitar también es un action |
 
-Imágenes: el ícono catalog_icon se muestra en bienvenida, drawer, listado y detalle. El splash es la pantalla de arranque nativa; Home es una pantalla de bienvenida posterior.
+NgRx Store aplica el patrón Redux para Angular: acciones explícitas, reducer puro, estado inmutable y selectores. StoreModule.forRoot se registra una sola vez en cada aplicación. El listado «Leer ahora» depende del Store, sin recargas periódicas ni copias manuales del array en los componentes.
 
-## Ejecutar Android
+## Base de datos real
 
-Base conservada: Angular 18.0.7, NativeScript Core/Android 8.8.6, NativeScript CLI 8.8.2. Requiere Node.js 22, npm, Java 17, Android SDK y un dispositivo/emulador. Consulta la [configuración oficial](https://docs.nativescript.org/setup/).
+La API abre **server/data/catalog.sqlite**, crea las tablas de [schema.sql](server/schema.sql) y carga seis cursos iniciales desde catalog.seed.json. GET consulta la tabla courses; cada búsqueda registra query, cantidad y fecha en search_history. POST /api/courses/practice crea un taller aleatorio del banco y lo guarda en SQLite. El archivo permanece al reiniciar la API.
+
+SQLite se ejecuta en el servidor. La app nativa accede por HTTP. El nombre, URL y favoritos se guardan localmente mediante adaptadores de almacenamiento; «Leer ahora» se mantiene en memoria en el Store durante la sesión.
+
+Se usa node:sqlite, incluido en Node.js **22.13 o superior**. Se recomienda Node 22 LTS actualizado para mantener la base Angular/NativeScript del curso. No se requiere instalar un motor de base de datos externo. El archivo SQLite se crea al ejecutar la API y se excluye de Git.
+
+## Ejecutar la API
+
+Desde la carpeta de package.json:
 
 ```bash
 npm ci
-npm install -g nativescript@8.8.2
-ns doctor
+npm run start:api
+```
+
+Mantén esa terminal abierta. Comprueba en un navegador:
+
+- http://localhost:3000/api/health → estado de la API y SQLite.
+- http://localhost:3000/api/courses?q=angular → resultados filtrados.
+- http://localhost:3000/api/stats → cantidad de cursos y búsquedas persistidas.
+
+La búsqueda ignora mayúsculas y acentos, contempla título y categoría y acepta q de hasta 100 caracteres. Una q vacía devuelve todos los cursos. No hay un catálogo local simulado como sustituto silencioso cuando falla HTTP: se muestra un error de conexión.
+
+## Ejecutar web
+
+Con la API activa, abre otra terminal en la misma carpeta:
+
+```bash
+npm run start:web
+```
+
+Abre http://localhost:4200. Inicio muestra la bienvenida y «Leer ahora». En Explorar cursos escribe y pulsa Buscar; guarda un favorito, entra a Mis favoritos, pulsa Leer ahora y vuelve a Inicio. En Settings puedes editar el nombre y la dirección de la API.
+
+La URL predeterminada web es http://localhost:3000. Para usar ngrok, pega la dirección HTTPS base en Settings → Guardar dirección. Las URL web y móvil se almacenan por separado en cada instalación.
+
+## Ejecutar Android
+
+Se conserva NativeScript CLI 8.8.2, Core/Android 8.8.6 y Angular 18.0.7. Requiere Java 17, Android SDK y un emulador estándar de 4 KB, como el que funcionó en la actividad anterior.
+
+```bash
+ns doctor android
 ns platform add android@8.8.6
 ns run android --emulator
 ```
 
-El comando platform add se necesita cuando la copia todavía no tiene plataforma Android. Los plugins están fijados en package.json y package-lock.json: no se requiere instalarlos por separado.
+platform add se necesita en una copia que todavía no tiene la plataforma. La API debe seguir funcionando en otra terminal. Para el emulador Android, el valor predeterminado http://10.0.2.2:3000 apunta al equipo anfitrión. Para un teléfono real utiliza la URL HTTPS de ngrok según [esta guía](docs/NGROK.md).
 
-Para esta base 8.8 utiliza un emulador estándar de **4 KB**, por ejemplo API 35 con Google APIs, x86_64. Evita la imagen denominada Experimental 16 KB Page Size para esta prueba. Con el emulador de prueba conectado:
+Comprueba adb shell getconf PAGE_SIZE → 4096. Esta base 8.8 no está acreditada para páginas de 16 KB. El archivo network_security_config.xml permite HTTP únicamente para 10.0.2.2, localhost y 127.0.0.1; la conexión de ngrok debe ser HTTPS.
 
-```bash
-adb shell getconf PAGE_SIZE
-```
+## Qué se conserva y qué persiste
 
-Debe devolver `4096`. El entorno anterior sdk_gphone16k_x86_64 de `16384` había fallado al cargar libNativeScript.so. Esta entrega no acredita compatibilidad con páginas de 16 KB; [NativeScript incorporó ese soporte en 8.9](https://blog.nativescript.org/nativescript-8-9-announcement/).
+| Dato o función | Ubicación y duración |
+|---|---|
+| Nombre y URL de API | ApplicationSettings en nativo / localStorage en web; sobreviven al cierre |
+| Favoritos, incluidos cursos recuperados por HTTP | Snapshot local persistente; admite migración del formato anterior de IDs |
+| Cursos y nuevos talleres | SQLite de la API; sobreviven al reinicio del servidor |
+| Historial de búsquedas | Tabla search_history de SQLite |
+| Leer ahora | NgRx Store en memoria; se reinicia al cerrar/recargar la aplicación |
+| Notas y categorías editadas | En memoria durante la sesión; una nueva consulta recupera la categoría del servidor |
+| Animaciones | Giro de 1 s y pulso de 0.5 s en favoritos; web respeta reducir movimiento |
+| Splash y bienvenida Android | Splash con libro y fondo azul; después Inicio con saludo y lecturas |
 
-Desde la bienvenida pulsa **Abrir catálogo**. Toca el texto o el área libre de un curso para abrir su detalle; los botones de la fila realizan sus propias acciones. Para comprobar el splash cierra completamente la aplicación y vuelve a abrirla desde su ícono: la recarga de desarrollo no reproduce un inicio en frío.
+El pull to refresh y el botón Agregar taller ahora crean el registro en la API, en vez de agregarlo solamente al array local. Los tiempos de cursos son orientativos; el contenido es texto didáctico, no una plataforma de inscripción, videos ni certificación.
 
-## Ejecutar web
-
-```bash
-npm ci
-npm run start:web
-```
-
-Abrir http://localhost:4200. La web comparte catálogo, búsqueda, notas, categorías y favoritos. Incluye un botón para agregar talleres y un selector de categorías; no se presenta como prueba del plugin nativo, de longPress ni del splash Android.
-
-```bash
-npm run build:web
-```
-
-Salida: dist/web/browser. El servidor debe devolver index.html para las rutas de la aplicación, como /cursos/2.
-
-## Comprobar el código
+## Verificar
 
 ```bash
 npm test
@@ -74,35 +99,21 @@ npm run bundle:android
 npm run bundle:ios
 ```
 
-Las pruebas verifican búsqueda, favoritos y persistencia, nuevos IDs, cambios de categoría, notas y validez de un FormControl con la directiva personalizada. check:mobile usa strictTemplates. Los comandos bundle empaquetan JavaScript/CSS con AOT; **no compilan APK, no ejecutan controles nativos y no reemplazan una prueba en dispositivo**. Los resultados y su alcance están en [VALIDACION.md](docs/VALIDACION.md).
+npm test incluye pruebas de cliente y de API/SQLite. Los bundles comprueban JS/CSS/AOT; no construyen APK ni ejecutan controles nativos. [VALIDACION.md](docs/VALIDACION.md) detalla qué se comprobó realmente y qué debe probarse en el emulador y con ngrok.
 
-Para iOS se requiere macOS y Xcode: ns platform add ios@8.8.2 y npm run ios. La ejecución iOS no forma parte de la verificación de esta entrega.
+CORS permite por defecto http://localhost:4200 y http://127.0.0.1:4200. AULA_WEB_ORIGIN admite una lista de orígenes separada por comas si necesitas servir la web en otro dominio. PORT cambia el puerto de la API; AULA_DB_PATH cambia la ruta de SQLite. Ninguna credencial de ngrok se coloca en el código.
 
-## Datos y comportamiento
+## Archivos y procedencia
 
-- Seis cursos iniciales, con objetivo y tres lecciones cada uno; 18 explicaciones con ejemplo y actividad.
-- Cada actualización elige al azar uno de tres talleres locales, le asigna un ID único y lo agrega al principio. Los talleres pueden repetir tema con distinto número de práctica. No requiere servicio externo ni conexión.
-- La actualización limpia el filtro para mostrar el taller agregado; una búsqueda sin coincidencias muestra un mensaje.
-- La categoría cambia en el objeto compartido y se ve al abrir detalle o favoritos. Si deja de coincidir con la búsqueda, desaparece del resultado filtrado.
-- Las notas, categorías editadas y talleres generados duran durante la sesión. No se presentan como datos sincronizados ni persistentes.
-- Los favoritos de los seis cursos iniciales persisten en ApplicationSettings (móvil) o localStorage (web). Los favoritos de talleres generados duran durante esa sesión; se descartan al reiniciar, porque esos talleres ya no existen.
-- Los ejemplos de las lecciones son texto didáctico. No hay videos, pagos, inscripción ni seguimiento de progreso.
+- server/: API Express, esquema y semilla SQLite.
+- shared/: servicio HTTP, Settings, modelo, catálogo y acciones/reducer/selectores.
+- src/app/: NativeScript Angular, módulos, drawer, Home, Settings y cursos.
+- web/src/: versión web Angular con plantillas HTML propias.
+- tests/: pruebas de negocio, configuración, HTTP, NgRx y API/SQLite.
+- docs/: instalación, demostración, validación y evolución del aprendizaje.
 
-## Organización y elaboración
+El proyecto amplía la plantilla oficial @nativescript/template-drawer-navigation-ng 8.8.0. Su procedencia y huellas se mantienen en [template-origin.json](docs/template-origin.json). La [actividad anterior de interacciones](docs/MODULO_INTERACCIONES.md) y su [versión inmutable](https://github.com/jezmishph-design/aula-movil-angular/tree/d26e240af03c27ef9f17af4ab52fbc1d83b08953) quedan identificadas para distinguir las consignas.
 
-| Ubicación | Responsabilidad |
-|---|---|
-| src/app/cursos/ | Lista nativa, detalle, favoritos, feedback, módulo y rutas |
-| shared/ | Modelo, datos, servicio y directiva de validación compartidos |
-| web/src/ | Angular para navegador, con sus propios controles HTML |
-| App_Resources/ | Recursos Android/iOS y personalización del splash Android |
-| tests/ | Pruebas de comportamiento del catálogo y validación |
-| docs/ | Entrega, demostración, fuentes y decisiones |
-
-El shell procede de **@nativescript/template-drawer-navigation-ng 8.8.0** del [repositorio oficial de plantillas](https://github.com/NativeScript/nativescript-app-templates), relacionado con [template-drawer-navigation-ng](https://github.com/NativeScript/template-drawer-navigation-ng). Se conservan el drawer, los módulos y archivos originales en docs/template-base, con sus huellas en [template-origin.json](docs/template-origin.json). La entrada Search ahora redirige a la búsqueda funcional de cursos.
-
-Se mantiene el trabajo del módulo anterior: CursosModule lazy, CursosRoutingModule, tres componentes propios, servicio global mediante DI, ngFor en favoritos/lecciones, CSS Android/iOS por nombre, catalog_icon y asignación protegida por isAndroid. Las nuevas interacciones y sus decisiones se explican en [APRENDIZAJE.md](docs/APRENDIZAJE.md).
-
-Fuentes primarias: [plugin PullToRefresh](https://github.com/nativescript-community/ui-pulltorefresh), [Toasty](https://github.com/triniwiz/plugins/tree/master/packages/nativescript-toasty), [ListView](https://docs.nativescript.org/ui/list-view), [diálogos](https://docs.nativescript.org/ui/dialogs), [validación Angular](https://angular.dev/guide/forms/form-validation), [splash Android](https://developer.android.com/develop/ui/views/launch/splash-screen). [Fuentes del contenido didáctico](docs/FUENTES_CONTENIDO.md).
+Fuentes: [NgRx Store](https://ngrx.io/guide/store), [Express](https://expressjs.com/), [SQLite en Node.js](https://nodejs.org/api/sqlite.html), [ngrok](https://ngrok.com/docs/start), [NativeScript](https://docs.nativescript.org/), [contenido didáctico](docs/FUENTES_CONTENIDO.md).
 
 Licencia Apache-2.0. Consulta LICENSE y NOTICE.

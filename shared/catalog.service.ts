@@ -4,6 +4,7 @@ import { CatalogStorage, Course } from './course.model';
 import { COURSES } from './courses.data';
 import { PRACTICE_COURSES } from './practice-courses.data';
 import { learningNoteErrors } from './learning-note.validator';
+import { copyCourse, isCourse } from './course.validation';
 
 export const CATALOG_STORAGE = new InjectionToken<CatalogStorage>('CATALOG_STORAGE');
 
@@ -13,6 +14,11 @@ export class CatalogService {
   // Copias propias: editar una categoría no modifica los datos originales ni otra instancia.
   private courseItems: Course[] = COURSES.map(course => ({ ...course }));
   private readonly notes = new Map<number, string>();
+  cacheCourses(courses: readonly Course[]): void {
+    const records = new Map(this.courseItems.map(course => [course.id, course]));
+    for (const course of courses) records.set(course.id, copyCourse(course));
+    this.courseItems = [...records.values()];
+  }
   get courses(): readonly Course[] { return this.courseItems; }
 
   addRandomCourse(): Course {
@@ -44,6 +50,10 @@ export class CatalogService {
       if (Array.isArray(saved)) {
         ids = [...new Set(saved.filter((id): id is number =>
           typeof id === 'number' && this.courses.some(course => course.id === id)))];
+      } else if (saved && typeof saved === 'object' && 'favorites' in saved && Array.isArray(saved.favorites)) {
+        const courses = saved.favorites.filter(isCourse);
+        this.cacheCourses(courses);
+        ids = [...new Set(courses.map(course => course.id))];
       }
     } catch { /* Un almacenamiento no disponible o corrupto no bloquea la app. */ }
     this.favoritesSubject = new BehaviorSubject<readonly number[]>(ids);
@@ -65,7 +75,7 @@ export class CatalogService {
       ? this.favoritesSubject.value.filter(item => item !== id)
       : [...this.favoritesSubject.value, id];
     this.favoritesSubject.next(next);
-    try { this.storage?.write(JSON.stringify(next)); } catch { /* Conserva estado en memoria. */ }
+    try { this.storage?.write(JSON.stringify({ version: 2, favorites: this.courses.filter(course => next.includes(course.id)) })); } catch { /* Conserva estado en memoria. */ }
   }
   get favorites(): readonly Course[] {
     return this.courses.filter(course => this.isFavorite(course.id));
