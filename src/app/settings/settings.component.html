@@ -8,7 +8,13 @@
   <Button text="Editar nombre de usuario" (tap)="edit()"></Button>
   <Label text="Conexión con el catálogo" fontSize="22" marginTop="24"></Label>
   <Label text="Dirección de la API o URL HTTPS de ngrok. Escribe solo la dirección base, sin /api/courses." textWrap="true" marginTop="12"></Label>
-  <TextField [(ngModel)]="apiUrl" hint="https://tu-direccion.ngrok-free.app" autocorrect="false" autocapitalizationType="none" keyboardType="url"></TextField>
+  <TextField [(ngModel)]="apiUrl" (ngModelChange)="resetTest()" hint="https://tu-direccion.ngrok-free.app" autocorrect="false" autocapitalizationType="none" keyboardType="url"></TextField>
+  <Button [text]="testing ? 'Probando…' : 'Probar conexión'" [isEnabled]="!testing" (tap)="testConnection()"></Button>
+  <Label [text]="connectionMessage" textWrap="true"></Label>
   <Button text="Guardar dirección" (tap)="saveUrl()"></Button>
+  <Label text="Creación de talleres por ngrok" fontSize="22" marginTop="24"></Label>
+  <Label text="Solo para crear talleres fuera de tu computadora: usa la clave configurada en la API. La búsqueda no requiere clave." textWrap="true"></Label>
+  <TextField [(ngModel)]="token" secure="true" hint="Clave para crear talleres (opcional)" autocorrect="false" autocapitalizationType="none"></TextField>
+  <Button text="Guardar clave" (tap)="saveToken()"></Button>
   <Label [text]="message" textWrap="true" marginTop="12"></Label>
 </StackLayout></ScrollView>

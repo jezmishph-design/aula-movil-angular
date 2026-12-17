@@ -45,10 +45,10 @@ test('CourseApiService usa HttpClient, q codificado y la URL configurada; no fil
   assert.equal(request.request.method, 'GET');
   assert.equal(request.request.params.get('q'), 'Angular & formularios');
   assert.equal(request.request.headers.get('ngrok-skip-browser-warning'), 'true');
-  request.flush({items:[],total:0,query:'Angular & formularios'}); assert.equal(result.total,0);
+  request.flush({items:[],total:0,page:1,pageSize:12,query:'Angular & formularios'}); assert.equal(result.total,0);
   settings.saveApiUrl('https://demo.ngrok-free.app');
   api.search('Angular').subscribe();
-  http.expectOne(req=>req.url==='https://demo.ngrok-free.app/api/courses').flush({items:[],total:0,query:'Angular'});
+  http.expectOne(req=>req.url==='https://demo.ngrok-free.app/api/courses').flush({items:[],total:0,page:1,pageSize:12,query:'Angular'});
   http.verify();injector.destroy();
 });
 test('el servicio HTTP propaga errores y rechaza respuestas HTML o JSON sin formato de catálogo', () => {

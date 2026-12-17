@@ -1,9 +1,10 @@
 import { Inject, Injectable, InjectionToken, Optional } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
-import { CatalogStorage, Course } from './course.model';
+import { CatalogStorage, Course, FavoriteResult } from './course.model';
 import { COURSES } from './courses.data';
 import { PRACTICE_COURSES } from './practice-courses.data';
 import { learningNoteErrors } from './learning-note.validator';
+import { APP_SETTINGS, KeyValueStorage } from './settings.service';
 import { copyCourse, isCourse } from './course.validation';
 
 export const CATALOG_STORAGE = new InjectionToken<CatalogStorage>('CATALOG_STORAGE');
@@ -13,10 +14,12 @@ export const CATALOG_STORAGE = new InjectionToken<CatalogStorage>('CATALOG_STORA
 export class CatalogService {
   // Copias propias: editar una categoría no modifica los datos originales ni otra instancia.
   private courseItems: Course[] = COURSES.map(course => ({ ...course }));
+  private readonly remoteIds = new Set<number>();
+  hasCached(id: number): boolean { return this.remoteIds.has(id); }
   private readonly notes = new Map<number, string>();
   cacheCourses(courses: readonly Course[]): void {
     const records = new Map(this.courseItems.map(course => [course.id, course]));
-    for (const course of courses) records.set(course.id, copyCourse(course));
+    for (const course of courses) { records.set(course.id, copyCourse(course)); this.remoteIds.add(course.id); }
     this.courseItems = [...records.values()];
   }
   get courses(): readonly Course[] { return this.courseItems; }
@@ -37,13 +40,26 @@ export class CatalogService {
   noteFor(id: number): string { return this.notes.get(id) ?? ''; }
   saveNote(id: number, text: string): boolean {
     if (!this.find(id) || !text.trim() || learningNoteErrors(text)) return false;
-    this.notes.set(id, text.trim());
+    const value = text.trim();
+    const next = Object.fromEntries([...this.notes, [id, value]]);
+    try { this.preferences?.set('aula-notes-v1', JSON.stringify({ version: 1, notes: next })); } catch { return false; }
+    this.notes.set(id, value);
     return true;
   }
   private readonly favoritesSubject: BehaviorSubject<readonly number[]>;
   readonly favorites$;
 
-  constructor(@Optional() @Inject(CATALOG_STORAGE) private readonly storage: CatalogStorage | null) {
+  constructor(@Optional() @Inject(CATALOG_STORAGE) private readonly storage: CatalogStorage | null,
+    @Optional() @Inject(APP_SETTINGS) private readonly preferences: KeyValueStorage | null = null) {
+    try {
+      const data = JSON.parse(preferences?.get('aula-notes-v1') ?? '{}');
+      if (data.version === 1 && data.notes && typeof data.notes === 'object') {
+        for (const [key, value] of Object.entries(data.notes)) {
+          const id = Number(key);
+          if (Number.isSafeInteger(id) && id > 0 && typeof value === 'string' && value.trim() && !learningNoteErrors(value)) this.notes.set(id, value.trim());
+        }
+      }
+    } catch { /* Una nota dañada no impide abrir el catálogo. */ }
     let ids: number[] = [];
     try {
       const saved: unknown = JSON.parse(storage?.read() ?? '[]');
@@ -69,13 +85,14 @@ export class CatalogService {
     return this.courses.filter(course => normalize(course.title + ' ' + course.category).includes(term));
   }
   isFavorite(id: number): boolean { return this.favoritesSubject.value.includes(id); }
-  toggleFavorite(id: number): void {
-    if (!this.find(id)) return;
-    const next = this.isFavorite(id)
-      ? this.favoritesSubject.value.filter(item => item !== id)
-      : [...this.favoritesSubject.value, id];
+  toggleFavorite(id: number): FavoriteResult {
+    if (!this.find(id)) return { ok: false, persisted: false, message: 'No se encontró el curso. Vuelve a abrir su detalle.' };
+    const next = this.isFavorite(id) ? this.favoritesSubject.value.filter(item => item !== id) : [...this.favoritesSubject.value, id];
+    try { this.storage?.write(JSON.stringify({ version: 2, favorites: this.courses.filter(course => next.includes(course.id)) })); }
+    catch { return { ok: false, persisted: false, message: 'No se pudo guardar el cambio de favorito. Intenta de nuevo.' }; }
     this.favoritesSubject.next(next);
-    try { this.storage?.write(JSON.stringify({ version: 2, favorites: this.courses.filter(course => next.includes(course.id)) })); } catch { /* Conserva estado en memoria. */ }
+    const message = next.includes(id) ? 'Curso guardado en favoritos' : 'Curso eliminado de favoritos';
+    return { ok: true, persisted: !!this.storage, message: this.storage ? message : 'Favorito actualizado solo durante esta sesión' };
   }
   get favorites(): readonly Course[] {
     return this.courses.filter(course => this.isFavorite(course.id));

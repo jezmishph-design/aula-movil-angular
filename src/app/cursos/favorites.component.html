@@ -14,6 +14,6 @@
     <Label [text]="course.lessons.length + ' lecciones · ' + course.minutes + ' min sugeridos'" textWrap="true" class="course-category"></Label>
     <Button text="Leer ahora" (tap)="read(course)" class="primary-button"></Button>
     <Button text="Ver curso" (tap)="open(course.id)" class="primary-button"></Button>
-    <Button text="Quitar de favoritos" (tap)="feedback.toggleFavorite(course.id, $event)"></Button>
+    <Button text="Quitar de favoritos" [isEnabled]="!feedback.isBusy(course.id)" (tap)="feedback.toggleFavorite(course.id, $event)"></Button>
   </StackLayout>
 </StackLayout></ScrollView>

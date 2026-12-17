@@ -1,6 +1,6 @@
 {
   "name": "aula-movil-angular",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "description": "Aula Móvil: Express, SQLite, HTTP, configuración persistente y Redux con NgRx",
   "license": "Apache-2.0",
@@ -16,7 +16,7 @@
     "bundle:ios": "webpack --env ios --env production --env nativescriptLibPath",
     "start:api": "node server/index.mjs",
     "test:api": "node --test tests/api.test.mjs",
-    "test:client": "tsc -p tsconfig.tests.json && node scripts/prepare-tests.mjs && node --test tests/catalog.service.test.mjs tests/final-project.test.mjs",
+    "test:client": "tsc -p tsconfig.tests.json && node scripts/prepare-tests.mjs && node --test tests/catalog.service.test.mjs tests/final-project.test.mjs tests/improvements.test.mjs",
     "seed:api": "tsc -p tsconfig.tests.json && node scripts/prepare-tests.mjs && node scripts/seed-api.mjs"
   },
   "dependencies": {

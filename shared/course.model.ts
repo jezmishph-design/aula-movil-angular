@@ -19,3 +19,14 @@ export interface CatalogStorage {
   read(): string | null;
   write(value: string): void;
 }
+
+export interface CourseSummary {
+  readonly id: number;
+  readonly title: string;
+  category: string;
+  readonly level: string;
+  readonly minutes: number;
+  readonly description: string;
+  readonly lessonCount: number;
+}
+export interface FavoriteResult { readonly ok: boolean; readonly persisted: boolean; readonly message: string; }

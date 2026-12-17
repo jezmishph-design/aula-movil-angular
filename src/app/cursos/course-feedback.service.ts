@@ -1,16 +1,25 @@
 import { Injectable } from '@angular/core';
 import { EventData, View } from '@nativescript/core';
 import { Toasty } from '@triniwiz/nativescript-toasty';
-import { CatalogService } from '@shared/catalog.service';
+import { FavoriteCommandsService } from '@shared/favorite-commands.service';
 
 @Injectable({ providedIn: 'root' })
 export class CourseFeedbackService {
   private readonly animating = new WeakSet<View>();
-  constructor(private readonly catalog: CatalogService) {}
+  private readonly busy = new Set<number>();
+  constructor(private readonly favorites: FavoriteCommandsService) {}
+  isBusy(id: number): boolean { return this.busy.has(id); }
   notify(text: string): void { new Toasty({ text }).show(); }
   toggleFavorite(id: number, event?: unknown): void {
-    this.catalog.toggleFavorite(id);
-    this.notify(this.catalog.isFavorite(id) ? 'Curso guardado en favoritos' : 'Curso eliminado de favoritos');
+    if (this.busy.has(id)) return;
+    this.busy.add(id);
+    this.favorites.toggle(id).subscribe(result => {
+      this.busy.delete(id);
+      this.notify(result.message);
+      if (result.ok) this.animate(event);
+    });
+  }
+  private animate(event?: unknown): void {
     const view = (event as EventData | undefined)?.object;
     if (!(view instanceof View) || this.animating.has(view)) return;
     this.animating.add(view);

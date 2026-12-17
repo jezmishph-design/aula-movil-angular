@@ -31,3 +31,7 @@ button:disabled { opacity:.5; cursor:not-allowed; }
 .secondary { border:1px solid #b6c6d6; background:white; color:#245e4a; border-radius:8px; padding:10px; margin-top:10px; }
 .course-card > .primary { margin-bottom:12px; text-align:center; }
 @media(max-width:520px) { .search-form { width:100%; } .search-form .search { flex:1; min-width:0; } .search-form .primary { padding:12px; } }
+
+.reading-status { font-size:13px; font-weight:700; color:#176b5a; padding:8px 10px; background:#edf5ef; border-radius:6px; }
+.pagination { display:flex; align-items:center; justify-content:flex-end; gap:16px; margin:12px 0 20px; }
+.connection-error .primary { margin:8px; }

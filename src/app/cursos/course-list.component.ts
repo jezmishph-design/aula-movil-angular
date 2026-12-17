@@ -5,14 +5,18 @@ import { PullToRefresh } from '@nativescript-community/ui-pulltorefresh';
 import { firstValueFrom, finalize, Subscription } from 'rxjs';
 import { CatalogService } from '@shared/catalog.service';
 import { CourseApiService } from '@shared/course-api.service';
-import { Course } from '@shared/course.model';
+import { apiErrorMessage } from '@shared/api-error';
+import { CourseSummary } from '@shared/course.model';
 import { CourseFeedbackService } from './course-feedback.service';
 import { openDrawer } from './drawer';
 @Component({ selector: 'ns-course-list', templateUrl: './course-list.component.html', styleUrls: ['./courses.css'] })
 export class CourseListComponent implements OnInit, OnDestroy {
   query = '';
-  courses: Course[] = [];
+  courses: CourseSummary[] = [];
   total = 0;
+  page = 1;
+  pageSize = 12;
+  private appliedQuery = '';
   loading = false;
   error = '';
   deviceMessage = 'Experiencia para iOS';
@@ -27,20 +31,24 @@ export class CourseListComponent implements OnInit, OnDestroy {
     if (isAndroid) this.deviceMessage = 'Experiencia para Android';
     this.search();
   }
-  search(): void {
+  changePage(page: number): void { this.search(page, false); }
+  search(page = 1, applyQuery = true): void {
+    if (applyQuery) this.appliedQuery = this.query;
+    this.page = page;
     this.request?.unsubscribe();
     this.error = '';
     this.courses = [];
     this.total = 0;
-    if (this.query.trim().length > 100) { this.error = 'La búsqueda admite hasta 100 caracteres.'; return; }
+    if (this.appliedQuery.trim().length > 100) { this.error = 'La búsqueda admite hasta 100 caracteres.'; return; }
     this.loading = true;
-    this.request = this.api.search(this.query).pipe(finalize(() => { this.loading = false; })).subscribe({
+    this.request = this.api.search(this.appliedQuery, page).pipe(finalize(() => { this.loading = false; })).subscribe({
       next: result => {
-        this.catalog.cacheCourses(result.items);
-        this.courses = result.items.map(course => this.catalog.find(course.id)!);
+        this.courses = result.items;
+        this.page = result.page;
+        this.pageSize = result.pageSize;
         this.total = result.total;
       },
-      error: () => { this.error = 'No se pudo conectar al catálogo. Inicia la API y revisa la dirección en Settings.'; }
+      error: error => { this.error = apiErrorMessage(error); }
     });
   }
   settings(): void { void this.router.navigate(['/settings']); }
@@ -50,16 +58,18 @@ export class CourseListComponent implements OnInit, OnDestroy {
     if (course) this.open(course.id);
   }
   open(id: number): void { void this.router.navigate(['/cursos', id]); }
-  async chooseCategory(course: Course): Promise<void> {
+  async chooseCategory(course: CourseSummary): Promise<void> {
     this.suppressItemTapUntil = Date.now() + 600;
     const selected = await action({ title: 'Categoría del curso', message: course.title,
       cancelButtonText: 'Cancelar', actions: ['Angular', 'NativeScript', 'TypeScript', 'Desarrollo móvil'] });
-    if (this.catalog.updateCategory(course.id, selected)) {
+    if (['Angular','NativeScript','TypeScript','Desarrollo móvil'].includes(selected)) {
+      course.category = selected;
+      this.catalog.updateCategory(course.id, selected);
       this.list?.nativeElement.refresh();
       this.feedback.notify('Categoría actualizada para esta sesión: ' + selected);
     }
   }
-  favorite(course: Course, event: unknown): void {
+  favorite(course: CourseSummary, event: unknown): void {
     this.suppressItemTapUntil = Date.now() + 600;
     this.feedback.toggleFavorite(course.id, event);
   }
@@ -72,7 +82,7 @@ export class CourseListComponent implements OnInit, OnDestroy {
       this.query = '';
       this.search();
       this.feedback.notify('Nuevo taller guardado en la base de datos');
-    } catch { this.feedback.notify('No se pudo agregar el taller. Revisa la conexión con la API.'); }
+    } catch (error) { this.feedback.notify(apiErrorMessage(error)); }
     finally { control.refreshing = false; this.refreshing = false; }
   }
   ngOnDestroy(): void { this.request?.unsubscribe(); }

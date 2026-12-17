@@ -63,3 +63,36 @@ La configuración Android permite HTTP para esas direcciones locales; usa HTTPS 
 Si aparece el error de conexión: revisa que ambas terminales sigan abiertas, que el puerto sea 3000, que la URL guardada coincida con Forwarding y que /api/health responda a través de esa dirección. El cliente espera hasta 10 segundos y muestra el error; no sustituye los resultados por una búsqueda local.
 
 Fuente: https://ngrok.com/docs/start.
+
+
+## Crear talleres por ngrok de forma protegida
+
+Buscar y abrir cursos no requiere una clave de la API. Para crear talleres desde el túnel, configura una clave independiente del authtoken de ngrok:
+
+1. En una terminal genera una clave nueva:
+
+```bash
+node -e "console.log(require('node:crypto').randomBytes(24).toString('hex'))"
+```
+
+2. Copia ese resultado y, en **cmd de Windows**, inicia la API con la variable de entorno. Sustituye el texto de ejemplo por tu resultado:
+
+```bat
+set AULA_WRITE_TOKEN=PEGA_AQUI_LA_CLAVE_GENERADA
+npm run start:api
+```
+
+Si la API ya estaba funcionando, detenla con Ctrl+C y vuelve a iniciarla en esa terminal. No compartas el valor ni lo añadas a GitHub.
+
+3. En la aplicación guarda primero la URL HTTPS de ngrok. Después pega la clave en Settings → Clave para crear talleres → Guardar clave.
+4. Vuelve al catálogo y usa Agregar taller o pull to refresh. El cliente envía Authorization: Bearer en ese POST. Los GET de búsqueda, detalle y prueba de conexión no llevan la clave.
+
+La clave queda asociada al origen guardado en ese dispositivo. Si cambias la URL de ngrok, la nueva dirección no hereda automáticamente la clave; vuelve a asociarla desde Settings. Se guarda en el almacenamiento local de la aplicación, separado del código del proyecto, y se muestra en un campo oculto.
+
+Sin AULA_WRITE_TOKEN, la API permite la creación solo desde una conexión local directa (sin cabeceras de proxy ni orígenes web desconocidos). Puedes desactivar también ese modo con AULA_ALLOW_LOCAL_WRITES=false. Cuando AULA_WRITE_TOKEN está configurada, incluso los POST locales requieren la clave. La lectura permanece disponible sin ella.
+
+Hay un límite de 5 creaciones por minuto/IP y de 200 cursos en el catálogo. Un 401/403 indica clave ausente/incorrecta; un 429 pide esperar; un 409 indica el límite del catálogo. La clave es un mecanismo de demostración, no un sistema de usuarios o roles.
+
+## Probar antes de guardar la dirección
+
+Settings → Probar conexión comprueba que la dirección escrita responda con el estado de Express y SQLite. No guarda la URL automáticamente. Pulsa Guardar dirección para adoptarla. Una dirección del sitio web (puerto 4200) no sustituye la dirección de la API (puerto 3000).

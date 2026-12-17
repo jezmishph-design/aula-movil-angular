@@ -26,12 +26,21 @@ export class SettingsService {
     @Inject(DEFAULT_API_URL) defaultUrl: string) {
     const read = (key: string) => { try { return storage.get(key); } catch { return null; } };
     const storedName = read('aula-username')?.trim();
-    this.userSubject = new BehaviorSubject(storedName && storedName.length <= 40 ? storedName : 'Estudiante');
+    this.userSubject = new BehaviorSubject(storedName && storedName.length >= 2 && storedName.length <= 40 ? storedName : 'Estudiante');
     this.username$ = this.userSubject.asObservable();
     this.baseUrl = normalizeApiUrl(read('aula-api-url') ?? '') ?? normalizeApiUrl(API_CONFIG.ngrokUrl) ?? defaultUrl;
   }
   get username(): string { return this.userSubject.value; }
   get apiBaseUrl(): string { return this.baseUrl; }
+  get writeToken(): string {
+    try { return this.storage.get('aula-write-token:' + this.baseUrl) ?? ''; } catch { return ''; }
+  }
+  saveWriteToken(value: string): string | null {
+    const token = value.trim();
+    if (token && (token.length < 16 || token.length > 256 || /\s/.test(token))) return 'La clave debe tener de 16 a 256 caracteres sin espacios.';
+    try { this.storage.set('aula-write-token:' + this.baseUrl, token); return null; }
+    catch { return 'No se pudo guardar la clave en este dispositivo.'; }
+  }
   saveUsername(value: string): string | null {
     const name = value.trim();
     if (name.length < 2 || name.length > 40) return 'Escribe un nombre de 2 a 40 caracteres.';

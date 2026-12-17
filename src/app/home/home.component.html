@@ -9,14 +9,19 @@
   <Label text="Busca cursos, guarda favoritos y elige cuáles quieres leer ahora." textWrap="true" class="p-t-20"></Label>
   <Button text="Abrir catálogo" (tap)="openCatalog()"></Button>
   <Button text="Mis favoritos" (tap)="favorites()"></Button>
+  <StackLayout *ngIf="persistence.warning$ | async as warning"><Label [text]="warning" textWrap="true" color="#b42318"></Label><Button text="Reintentar guardado" (tap)="persistence.retry()"></Button></StackLayout>
   <Label text="Leer ahora" fontSize="24" marginTop="24"></Label>
   <StackLayout *ngIf="reading$ | async as courses">
     <Label *ngIf="courses.length === 0" text="Desde Mis favoritos, pulsa Leer ahora para añadir un curso aquí." textWrap="true" marginTop="12"></Label>
-    <StackLayout *ngFor="let course of courses" padding="16" marginTop="12" backgroundColor="#edf5ef">
-      <Label [text]="course.title" fontSize="20" textWrap="true"></Label>
-      <Label [text]="course.description" textWrap="true" marginTop="8"></Label>
-      <Button text="Abrir lectura" (tap)="open(course)"></Button>
-      <Button text="Quitar de Leer ahora" (tap)="remove(course.id)"></Button>
+    <StackLayout *ngFor="let entry of courses" padding="16" marginTop="12" backgroundColor="#edf5ef">
+      <Label [text]="entry.course.title" fontSize="20" textWrap="true"></Label>
+      <Label [text]="entry.course.description" textWrap="true" marginTop="8"></Label>
+      <Label [text]="labels[entry.status]" fontWeight="bold" color="#176b5a" marginTop="12"></Label>
+      <Button *ngIf="entry.status === 'pending'" text="Comenzar lectura" (tap)="status(entry.course.id, 'reading')"></Button>
+      <Button *ngIf="entry.status === 'reading'" text="Marcar como finalizado" (tap)="status(entry.course.id, 'finished')"></Button>
+      <Button *ngIf="entry.status === 'finished'" text="Volver a pendiente" (tap)="status(entry.course.id, 'pending')"></Button>
+      <Button text="Abrir lectura" (tap)="open(entry.course)"></Button>
+      <Button text="Quitar de Leer ahora" (tap)="remove(entry.course.id)"></Button>
     </StackLayout>
   </StackLayout>
 </StackLayout></ScrollView>

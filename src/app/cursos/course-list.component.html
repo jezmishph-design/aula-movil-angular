@@ -10,8 +10,14 @@
   <Label row="1" [text]="deviceMessage + ' · ' + total + ' resultados'" class="platform-note"></Label>
   <StackLayout row="2" padding="0 16 8">
     <Label *ngIf="error" [text]="error" textWrap="true" class="validation-error"></Label>
+    <Button *ngIf="error" text="Reintentar" [isEnabled]="!loading" (tap)="search(page, false)"></Button>
     <Button *ngIf="error" text="Abrir Settings" (tap)="settings()"></Button>
     <Label text="Desliza hacia abajo para agregar un taller. Toca un curso para abrirlo." textWrap="true" class="course-category"></Label>
+    <GridLayout *ngIf="!error &amp;&amp; total > pageSize" columns="auto, *, auto">
+      <Button col="0" text="Anterior" [isEnabled]="page > 1 &amp;&amp; !loading" (tap)="changePage(page - 1)"></Button>
+      <Label col="1" [text]="'Página ' + page" verticalAlignment="middle" textAlignment="center"></Label>
+      <Button col="2" text="Siguiente" [isEnabled]="page * pageSize &lt; total &amp;&amp; !loading" (tap)="changePage(page + 1)"></Button>
+    </GridLayout>
     <Label *ngIf="!loading &amp;&amp; !error &amp;&amp; courses.length === 0" text="Sin resultados. Limpia la búsqueda o desliza para actualizar." textWrap="true"></Label>
   </StackLayout>
   <ActivityIndicator row="3" [busy]="loading" [visibility]="loading ? 'visible' : 'collapsed'"></ActivityIndicator>
@@ -27,9 +33,9 @@
           </FlexboxLayout>
           <Label [text]="course.title" textWrap="true" class="course-title"></Label>
           <Label [text]="course.description" textWrap="true" class="course-description"></Label>
-          <Label [text]="course.level + ' · ' + course.lessons.length + ' lecciones · ' + course.minutes + ' min'" textWrap="true" class="course-category"></Label>
+          <Label [text]="course.level + ' · ' + course.lessonCount + ' lecciones · ' + course.minutes + ' min'" textWrap="true" class="course-category"></Label>
           <Button text="Cambiar categoría" (tap)="chooseCategory(course)"></Button>
-          <Button [text]="catalog.isFavorite(course.id) ? '★ Quitar de favoritos' : '☆ Guardar en favoritos'" (tap)="favorite(course, $event)" class="primary-button"></Button>
+          <Button [text]="catalog.isFavorite(course.id) ? '★ Quitar de favoritos' : '☆ Guardar en favoritos'" [isEnabled]="!feedback.isBusy(course.id)" (tap)="favorite(course, $event)" class="primary-button"></Button>
           <Label text="También puedes mantener pulsada la estrella." textWrap="true" class="course-category"></Label>
         </FlexboxLayout>
       </ng-template>

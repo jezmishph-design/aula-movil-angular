@@ -1,18 +1,22 @@
 <a routerLink="/cursos" class="back-link">← Volver al catálogo</a>
+<p *ngIf="loading" role="status">Cargando el curso…</p>
+<div *ngIf="error" class="connection-error" role="alert">{{error}} <button class="primary" [disabled]="loading" (click)="load()">Reintentar</button></div>
 <section *ngIf="course as item; else missing" class="detail-panel">
   <p class="eyebrow">{{item.category}} · {{item.level}}</p>
   <h1>{{item.title}}</h1>
   <p class="detail-intro">{{item.description}}</p>
   <p class="detail-meta">◷ {{item.minutes}} minutos sugeridos <span>· {{item.lessons.length}} lecciones</span></p>
-  <button class="primary" [attr.aria-pressed]="catalog.isFavorite(item.id)" (click)="catalog.toggleFavorite(item.id)">{{catalog.isFavorite(item.id) ? '♥ Quitar de favoritos' : '♡ Guardar en favoritos'}}</button>
+  <button class="primary" [attr.aria-pressed]="catalog.isFavorite(item.id)" (click)="favorite()">{{catalog.isFavorite(item.id) ? '♥ Quitar de favoritos' : '♡ Guardar en favoritos'}}</button>
+  <p role="status" *ngIf="favoriteMessage">{{favoriteMessage}}</p>
   <section class="learning-note">
     <h2>Mi nota de aprendizaje</h2>
-    <p id="note-help">Entre 5 y 160 caracteres, sin contar espacios de los extremos. Se conserva durante esta sesión.</p>
+    <p id="note-help">Entre 5 y 160 caracteres, sin contar espacios de los extremos. Se conserva en este dispositivo.</p>
     <label for="learning-note">¿Qué quieres poner en práctica?</label>
     <textarea id="learning-note" [(ngModel)]="note" #noteControl="ngModel" appLearningNote required rows="3" aria-describedby="note-help note-error"></textarea>
     <p id="note-error" class="validation-error" *ngIf="noteControl.invalid && (noteControl.dirty || noteControl.touched)">Escribe una nota de 5 a 160 caracteres con contenido.</p>
     <button class="primary" [disabled]="noteControl.invalid" (click)="saveNote()">Guardar nota</button>
-    <p role="status" *ngIf="savedNote">Nota guardada: {{savedNote}}</p>
+    <p role="status">{{noteMessage}}</p>
+    <p *ngIf="savedNote">Nota guardada: {{savedNote}}</p>
   </section>
   <section class="course-objective"><h2>Objetivo del curso</h2><p>{{item.objective}}</p></section>
   <nav class="lesson-panel" aria-label="Temario del curso">
@@ -32,4 +36,4 @@
   <p class="demo-note">Lecturas y ejercicios de demostración. Los tiempos son orientativos. Los ejemplos son fragmentos para analizar; no se ejecutan desde esta pantalla.</p>
   <a routerLink="/cursos" class="back-link">← Volver al catálogo</a>
 </section>
-<ng-template #missing><div class="empty-state"><h1>Este curso no existe</h1><p>Regresa al catálogo para elegir otro aprendizaje.</p><a routerLink="/cursos" class="primary">Explorar cursos</a></div></ng-template>
+<ng-template #missing><div *ngIf="!loading && !error" class="empty-state"><h1>Este curso no existe</h1><p>Regresa al catálogo para elegir otro aprendizaje.</p><a routerLink="/cursos" class="primary">Explorar cursos</a></div></ng-template>

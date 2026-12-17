@@ -38,7 +38,7 @@ test('no agrega identificadores inexistentes', () => {
 test('tolera almacenamiento corrupto o bloqueado', () => {
   assert.deepEqual(service({read: () => '{bad', write() {}}).favorites, []);
   const catalog = service({read() {throw Error('blocked');}, write() {throw Error('quota');}});
-  catalog.toggleFavorite(1); assert.equal(catalog.isFavorite(1), true);
+  const result = catalog.toggleFavorite(1); assert.equal(result.ok, false); assert.equal(catalog.isFavorite(1), false);
 });
 test('el inyector raíz reutiliza una instancia desde features hijas', () => {
   // El servicio se registra explícitamente en el entorno aislado de la prueba.

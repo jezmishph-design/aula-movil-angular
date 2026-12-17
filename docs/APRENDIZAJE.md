@@ -68,3 +68,18 @@ La nueva consigna se implementa sobre el mismo catálogo. La actividad de intera
 10. Se verifican por separado la lógica del cliente, la API y persistencia de SQLite, el funcionamiento real de la web y el empaquetado móvil. El túnel personal de ngrok y la ejecución nativa requieren la comprobación del usuario.
 
 Fuentes del módulo final: https://ngrx.io/guide/store, https://expressjs.com/, https://nodejs.org/api/sqlite.html y https://ngrok.com/docs/start.
+
+
+## Revisión de ingeniería — versión 2.1
+
+Se aplicaron las recomendaciones al proyecto final conservando sus diez criterios:
+
+- CourseSummary separa los resultados de búsqueda del Course completo. La API usa COUNT y LIMIT/OFFSET con parámetros y el cliente mantiene la consulta aplicada separada del texto todavía no enviado.
+- CourseDetailsService recupera el curso por ID. Solamente un error de conexión admite una copia previamente obtenida o restaurada, con aviso visible; 404 no se oculta. No se depende de haber abierto antes el catálogo.
+- FavoriteCommandsService recupera el detalle al guardar desde un resumen y comparte peticiones concurrentes. CatalogService escribe antes de publicar el nuevo favorito; si falla, devuelve el resultado y mantiene la selección anterior. La interfaz confirma únicamente el resultado real.
+- La persistencia de notas es versionada y valida su contenido al restaurar. ReadingPersistenceService restaura y observa Store.select, dejando toda la E/S fuera del reducer. El Store incorpora acciones y estados de lectura. Un fallo de escritura informa que el cambio solo está en sesión y ofrece reintentar.
+- Settings prueba una dirección candidata sin guardarla, y los mensajes distinguen errores de conexión, respuesta, ausencia del recurso y límites.
+- El servidor acota el catálogo, historial y frecuencia de operaciones. Se confía en proxies de loopback para identificar IPs; la creación externa exige una clave y la búsqueda no. La clave se asocia al origen y no se envía en GET ni por HTTP a servidores externos.
+- Las comprobaciones nuevas cubren corrupción, bloqueo de almacenamiento, persistencia tras reiniciar, detalle remoto, caché explícita, paginación, autorización, límites y recuperación. El navegador comprueba el flujo real; los bundles nativos no se presentan como ejecución en teléfono.
+
+Fuentes para las decisiones: https://expressjs.com/guide/behind-proxies/ y https://ngrx.io/guide/store.

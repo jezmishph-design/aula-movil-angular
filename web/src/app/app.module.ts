@@ -1,7 +1,8 @@
-import { NgModule } from '@angular/core';
+import { APP_INITIALIZER, NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { HttpClientModule } from '@angular/common/http';
 import { StoreModule } from '@ngrx/store';
+import { initializeReading, ReadingPersistenceService } from '@shared/reading-persistence.service';
 import { readingReducer } from '@shared/reading.store';
 import { API_CONFIG } from '@shared/api.config';
 import { APP_SETTINGS, DEFAULT_API_URL, KeyValueStorage } from '@shared/settings.service';
@@ -33,7 +34,8 @@ export function webSettingsFactory(): KeyValueStorage {
 @NgModule({
   imports: [BrowserModule, FormsModule, HttpClientModule, StoreModule.forRoot({ reading: readingReducer }), RouterModule.forRoot(routes, { anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' })],
   declarations: [AppComponent, HomeComponent, SettingsComponent, ProfileComponent], bootstrap: [AppComponent],
-  providers: [{ provide: CATALOG_STORAGE, useFactory: webStorageFactory },
+  providers: [{ provide: APP_INITIALIZER, useFactory: initializeReading, deps: [ReadingPersistenceService], multi: true },
+    { provide: CATALOG_STORAGE, useFactory: webStorageFactory },
     { provide: APP_SETTINGS, useFactory: webSettingsFactory },
     { provide: DEFAULT_API_URL, useValue: API_CONFIG.webBaseUrl }]
 })
