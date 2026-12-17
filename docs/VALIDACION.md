@@ -45,13 +45,15 @@ Otra prueba de navegador utilizó una API con una clave de prueba: rechazo 401 v
 
 SQLite en disco, su reapertura y la permanencia de cursos/historial se verifican en las pruebas de API con archivos temporales.
 
-## Pendientes del entorno del usuario
+## Confirmación manual del usuario: web, Android y ngrok
 
-No hay Android SDK, adb ni emulador configurados aquí. No se construyó un APK ni se ejecutó esta revisión en Android. Debe seguirse DEMO.md para comprobar el adaptador HTTP, ApplicationSettings, navegación, gestos, animaciones y splash en el dispositivo.
+El usuario configuró su URL HTTPS de ngrok y reportó desde Settings el mensaje de conexión correcta con la API y SQLite. Después confirmó que la prueba web era correcta. Tras recibir los pasos para ejecutar y comprobar Android, confirmó también que las pruebas indicadas resultaron correctas.
 
-El usuario no ha proporcionado una URL/cuenta de ngrok. La variable, el cliente y la protección están implementados y probados localmente, pero no se ha ejecutado un túnel real ni tráfico nativo a través de esa cuenta. NGROK.md indica los pasos. El authtoken de ngrok y la clave de creación de la API son valores distintos y no se incluyen en GitHub.
+Esta confirmación corresponde al recorrido solicitado: búsqueda y apertura de cursos, favoritos, Leer ahora en Inicio, cambio de nombre, nota y estado de lectura, y conservación al cerrar/reabrir la aplicación. Se registra como una prueba manual reportada por el usuario en su equipo, separada de las pruebas automáticas y del navegador ejecutadas por el asistente.
 
-La ejecución iOS requiere macOS y Xcode y también queda pendiente. Ninguna confirmación de ejecución de la actividad anterior se reutiliza para acreditar estas funciones nuevas.
+El asistente no ejecutó Android desde este entorno ni utilizó las credenciales de la cuenta ngrok. No se incluyen authtokens, claves ni la dirección temporal del túnel en este registro. La creación protegida de talleres, los límites y los demás casos de error mantienen las comprobaciones automáticas/locales descritas arriba; la confirmación del usuario no se amplía a recorridos que no haya indicado.
+
+La ejecución iOS requiere macOS y Xcode y permanece pendiente. Para complementar la evaluación por pares pueden registrarse capturas o un video real del recorrido de DEMO.md.
 
 ## Persistencia y alcance
 

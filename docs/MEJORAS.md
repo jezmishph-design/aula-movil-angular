@@ -10,7 +10,7 @@
 | Listados livianos | Resúmenes paginados y detalle completo bajo demanda |
 | Control de creación y solicitudes | Clave para escrituras externas, HTTPS para enviar la clave fuera de local, límites por IP, catálogo e historial |
 | Tarjetas de lectura | Pendiente, En lectura y Finalizado mediante acciones Redux, con persistencia fuera del reducer |
-| Prueba real Android/ngrok | Código, pruebas y guía preparados; ejecución en dispositivo y túnel de la cuenta del usuario pendientes |
+| Prueba real Android/ngrok | Conexión ngrok y recorrido web/Android confirmados manualmente por el usuario; validación automática/local documentada por separado |
 
 No hay datos de perfil sincronizados entre dispositivos ni sistema de cuentas/roles. El almacenamiento local mantiene la experiencia de cada instalación y la API comparte el catálogo. La clave de creación es específica de esta demostración.
 
