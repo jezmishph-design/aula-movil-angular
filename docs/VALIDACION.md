@@ -40,3 +40,9 @@ La base conserva NativeScript Android 8.8.6. Para la demostración se mantiene e
 ## Evidencias para evaluación por pares
 
 La tabla del README enlaza cada requisito con su implementación. DEMO.md indica la acción y el resultado esperado para que el evaluador compruebe el comportamiento en Android. ENTREGA_FINAL.md contiene la URL, el texto de presentación y cómo actualizar una copia anterior.
+
+## Ajuste de animaciones — 17 de diciembre de 2026
+
+El giro se amplía de 400 a 1000 ms y se agrega un pulso de 500 ms: el control crece un 20 % y vuelve a su tamaño original. La secuencia completa dura 1.5 segundos. En Android se restablecen rotación y escala incluso si se cancela la secuencia; en web ambos efectos se activan al agregar un favorito y se desactivan con la preferencia de reducir movimiento.
+
+Se repitieron correctamente check:mobile, build:web, bundle:android y git diff --check. No se añadieron pruebas unitarias para este ajuste visual. La observación en navegador y emulador continúa pendiente; el guion de DEMO.md describe los dos efectos que deben verse.

@@ -17,5 +17,6 @@ button:disabled { opacity:.5; cursor:not-allowed; }
 .category-picker h2 { font-size:18px; margin-bottom:15px; }
 .category-picker button { margin:4px; }
 @keyframes favorite-turn { from {transform:rotate(0)} to {transform:rotate(360deg)} }
-.favorite-button.saved { animation:favorite-turn .4s ease; }
+@keyframes favorite-pulse { 0%,100% {transform:scale(1)} 50% {transform:scale(1.2)} }
+.favorite-button.saved { animation:favorite-turn 1s ease, favorite-pulse .5s ease 1s; }
 @media(prefers-reduced-motion:reduce) { .favorite-button.saved { animation:none; } }

@@ -9,8 +9,8 @@ Usa Android con esta versión instalada. La tabla del README permite mostrar des
 | 3 | Limpiar y tocar el título o área libre de Navegación modular | Abre el detalle del curso seleccionado. Mostrar RouterExtensions.navigate | 2 |
 | 4 | Volver al listado, situarse arriba y deslizar hacia abajo | Indicador nativo, un taller nuevo al principio y toast de confirmación. Repetir: otro ID y número de práctica | 3 y 5 |
 | 5 | Pulsar Cambiar categoría; seleccionar Desarrollo móvil | La categoría se modifica en el listado; abrir detalle para verla. Probar Cancelar: no cambia | 4 |
-| 6 | Pulsar Guardar en favoritos | Mensaje toast y giro del botón. Abrir Mis favoritos para comprobar el curso | 5 y 9 |
-| 7 | Volver; mantener pulsada la estrella del curso | Cambia el favorito, gira la estrella y aparece toast, sin abrir accidentalmente el detalle | 8 y 9 |
+| 6 | Pulsar Guardar en favoritos | Mensaje toast, giro de 1 segundo y pulso de 0.5 segundos: el botón crece un 20 % y vuelve a su tamaño. Abrir Mis favoritos para comprobar el curso | 5 y 9 |
+| 7 | Volver; mantener pulsada la estrella del curso | Cambia el favorito, la estrella gira y después aumenta/reduce su tamaño; aparece toast, sin abrir accidentalmente el detalle | 8 y 9 |
 | 8 | Abrir detalle; escribir cuatro letras o solamente espacios en la nota | Mensaje de validación y Guardar nota desactivado | 6 y 7 |
 | 9 | Escribir una frase de 5–160 caracteres y Guardar nota | Botón habilitado, nota guardada y toast. Salir y volver: nota conservada durante la sesión. Probar 161 caracteres: vuelve a ser inválida | 5, 6 y 7 |
 | 10 | Mostrar README, módulo del plugin, directiva y resultados de validación | Cada requisito tiene archivo y comportamiento identificables | Evidencias de aprendizaje |

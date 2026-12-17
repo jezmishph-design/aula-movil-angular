@@ -14,9 +14,15 @@ export class CourseFeedbackService {
     const view = (event as EventData | undefined)?.object;
     if (!(view instanceof View) || this.animating.has(view)) return;
     this.animating.add(view);
-    // La vista se restablece aunque se cancele la animación al salir de pantalla.
-    void view.animate({ rotate: 360, duration: 400 }).catch(() => {}).finally(() => {
+    // Giro de 1 s y pulso de 0.5 s: ampliar y volver al tamaño original.
+    // La vista se restablece aunque se cancele al salir de pantalla.
+    void view.animate({ rotate: 360, duration: 1000 }).then(() => {
       view.rotate = 0;
+      return view.animate({ scale: { x: 1.2, y: 1.2 }, duration: 250 });
+    }).then(() => view.animate({ scale: { x: 1, y: 1 }, duration: 250 })).catch(() => {}).finally(() => {
+      view.rotate = 0;
+      view.scaleX = 1;
+      view.scaleY = 1;
       this.animating.delete(view);
     });
   }

@@ -20,7 +20,7 @@ La evidencia principal se encuentra en la aplicación **NativeScript para Androi
 | 6 | Two way binding [()] | SearchBar con [(ngModel)]="query" y TextView del detalle con [(ngModel)]="note" |
 | 7 | Validador personalizado mediante directiva Angular | [LearningNoteDirective](shared/learning-note.directive.ts), registrada en NG_VALIDATORS con multi:true; valida de 5 a 160 caracteres después de trim. El detalle muestra errores y desactiva Guardar |
 | 8 | Botón o ícono con detección de gestos | Estrella del listado con (longPress)="favorite(course, $event)". Hay también un botón de favorito como alternativa |
-| 9 | Animación en un ícono o botón | [CourseFeedbackService](src/app/cursos/course-feedback.service.ts): view.animate con rotate:360 y duration:400; restaura la rotación al terminar o cancelar |
+| 9 | Animaciones en un ícono o botón | [CourseFeedbackService](src/app/cursos/course-feedback.service.ts): giro de 360° durante 1 segundo y luego pulso de escala 1 → 1.2 → 1 durante 0.5 segundos; restaura rotación y escala al terminar o cancelar. La web reproduce ambos efectos al agregar un favorito y respeta reducir movimiento |
 | 10 | Splash Android personalizado | [splash_screen.xml](App_Resources/Android/src/main/res/drawable-nodpi/splash_screen.xml), [libro vectorial propio](App_Resources/Android/src/main/res/drawable/aula_splash_logo.xml), fondo azul y [tema Android 12+](App_Resources/Android/src/main/res/values-v31/styles.xml) |
 
 Imágenes: el ícono catalog_icon se muestra en bienvenida, drawer, listado y detalle. El splash es la pantalla de arranque nativa; Home es una pantalla de bienvenida posterior.
