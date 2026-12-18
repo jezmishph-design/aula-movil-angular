@@ -1,5 +1,6 @@
 import { Directive, forwardRef } from '@angular/core';
-import { AbstractControl, NG_VALIDATORS, ValidationErrors, Validator } from '@angular/forms';
+import { NG_VALIDATORS } from '@angular/forms';
+import type { AbstractControl, ValidationErrors, Validator } from '@angular/forms';
 import { validateLearningNote } from './learning-note.validator';
 
 @Directive({

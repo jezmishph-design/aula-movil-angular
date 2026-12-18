@@ -1,4 +1,5 @@
 {
   "androidMapsApiKey": "",
-  "firebaseAndroidFile": "config/google-services.json"
+  "firebaseAndroidFile": "config/google-services.json",
+  "signingCertificateSha1": ""
 }

@@ -1,8 +1,14 @@
 name: Validación académica
 on: [push, pull_request]
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+permissions:
+  contents: read
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -10,15 +16,83 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
+      - run: npm run security:secrets
+      - run: npm run security:audit
       - run: npm test
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+      - run: npm run check:mobile
+      - run: npm run bundle:android
+      - run: npm run bundle:ios
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: reportes-junit
-          path: reports/**/*.xml
-      - run: npm run check:mobile
-      - run: npm run build:web
-      - run: npm run bundle:android
-      - run: npm run bundle:ios
+          name: reportes-validacion
+          path: |
+            reports/**/*.xml
+            reports/security/npm-audit.json
+  android:
+    env:
+      AULA_ANDROID_SMOKE: '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools emulator
+      - run: sdkmanager 'platforms;android-34' 'build-tools;34.0.0'
+      - run: npm ci
+      - run: npm install --global nativescript@8.8.2
+      - uses: actions/cache/restore@v4
+        id: gradle-cache
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-ns8.8.6-${{ hashFiles('package-lock.json', 'App_Resources/Android/app.gradle') }}
+      - name: Limitar memoria de Gradle en CI
+        run: |
+          mkdir -p "$HOME/.gradle"
+          cat > "$HOME/.gradle/gradle.properties" <<'PROPERTIES'
+          org.gradle.jvmargs=-Xmx3072m -Dfile.encoding=UTF-8
+          org.gradle.workers.max=2
+          PROPERTIES
+      - run: npm run prepare:android:smoke
+      - run: ns build android --env.production --no-hmr
+      - name: Habilitar aceleración KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back emulated -camera-front emulated
+          script: python3 tests/android/smoke.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-smoke-evidencias
+          path: |
+            reports/android/
+            platforms/android/app/build/outputs/apk/debug/*.apk
+      - uses: actions/cache/save@v4
+        if: always() && steps.gradle-cache.outputs.cache-hit != 'true'
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-ns8.8.6-${{ hashFiles('package-lock.json', 'App_Resources/Android/app.gradle') }}

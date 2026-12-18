@@ -1,4 +1,30 @@
-# Validación — Aula Móvil 3.0
+# Validación — Aula Móvil 3.1
+
+Actualizado: 18 de diciembre de 2026. La entrega 3.0 comprobada por el usuario se conserva en la rama [entrega-verificada-3.0](https://github.com/jezmishph-design/aula-movil-angular/tree/entrega-verificada-3.0).
+
+| Comprobación de 3.1 | Resultado observado | Alcance |
+|---|---|---|
+| npm test | 91 aprobadas | 31 cliente, nueve API, cinco configuración y 46 Jasmine |
+| Jasmine/JUnit | XML generado y verificado | Controladores Firebase/cámara con puertos simulados, reducer/selectores, conservación y payloads; copia en docs/evidencias/karma-junit-3.1.xml |
+| Playwright | Ocho recorridos aprobados | Cuatro escenarios web en 1280 y 390 px con Express/SQLite real en memoria |
+| Plantillas estrictas | Correcto | Dispositivo con tarjetas, estados y etiquetas accesibles |
+| Build web | Correcto | Angular 18.2.14 con herramientas actualizadas |
+| Servidor dev | Correcto | Vite actualizado: respuestas 200 en /, /main.js y /cursos |
+| Bundle Android / iOS | Correcto | AOT y recursos; comprobación distinta de una APK ejecutada |
+| npm audit | 73 avisos; cero críticos | Quedan 20 altos, 46 moderados y siete bajos; informe e implicaciones en SEGURIDAD-DEPENDENCIAS.md |
+| Código público y claves | Correcto | Escaneo acotado sin detectar keys Google/configuraciones privadas en los archivos revisados |
+| Perfiles locales | Cinco tests aprobados | Desarrollo compatible con archivo anterior, release con huella, rechazos sin sobrescritura y salida sin claves |
+| APK + recorrido Android | Correcto en GitHub Actions | APK org.aulamovil.catalogo.smoke en emulador API 30; navegación, compartir texto e imagen, permiso denegado, cancelación, captura y compartir foto |
+
+La APK Android se compiló y el recorrido de controles nativos terminó correctamente en [GitHub Actions](https://github.com/jezmishph-design/aula-movil-angular/actions/runs/50412610224), sobre el commit 4701cce0c5e1e6cad139018d0bce3ae752db59d4. El job check también aprobó las 91 pruebas, los ocho recorridos web, la revisión de dependencias y los bundles. El artefacto android-smoke-evidencias contiene APK, screenshot, XML de la interfaz, logcat y reporte JUnit. El script valida que el APK tenga el package separado de smoke y que el destino sea un emulador antes de instalar o limpiar datos. El workflow usa credenciales sintéticas de un proyecto inexistente y desactiva Firebase remoto y Maps. No utiliza cuentas personales ni permite acreditar recepción real de Firebase o autorización de Maps a partir de ese smoke. La prueba de servicios remotos de 3.1 queda para la instalación personal del usuario después de actualizar.
+
+Los controladores comparten reglas verificables entre los adaptadores reales y los tests; Jasmine no sustituye los SDK por defecto en la app. Los originales Android preparados por la cámara y las copias de compartir se gestionan solo dentro del almacenamiento privado esperado. Las fotografías compartidas se conservan al menos durante el plazo configurado de 24 horas antes de intentar limpiarlas en usos posteriores; la caché puede ser limpiada por el propio sistema.
+
+No se ha publicado una APK release ni ejecutado la app iOS. Los informes de seguridad siguen señalando dependencias; la aprobación funcional no constituye una auditoría de seguridad completa. Véanse [MEJORAS-3.1.md](MEJORAS-3.1.md) y [SEGURIDAD-DEPENDENCIAS.md](SEGURIDAD-DEPENDENCIAS.md).
+
+---
+
+## Registro previo — Aula Móvil 3.0
 
 Actualizado: 18 de diciembre de 2026.
 

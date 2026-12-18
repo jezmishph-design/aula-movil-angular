@@ -8,6 +8,9 @@
   <p class="detail-meta">◷ {{item.minutes}} minutos sugeridos <span>· {{item.lessons.length}} lecciones</span></p>
   <button class="primary" [attr.aria-pressed]="catalog.isFavorite(item.id)" (click)="favorite()">{{catalog.isFavorite(item.id) ? '♥ Quitar de favoritos' : '♡ Guardar en favoritos'}}</button>
   <p role="status" *ngIf="favoriteMessage">{{favoriteMessage}}</p>
+  <button class="secondary" [disabled]="sharing" (click)="shareCourse()">Compartir este curso</button>
+  <p role="status">{{shareMessage}}</p>
+  <section *ngIf="sharePreview"><label for="share-preview">Recomendación del curso</label><textarea id="share-preview" readonly rows="4" [value]="sharePreview"></textarea></section>
   <section class="learning-note">
     <h2>Mi nota de aprendizaje</h2>
     <p id="note-help">Entre 5 y 160 caracteres, sin contar espacios de los extremos. Se conserva en este dispositivo.</p>

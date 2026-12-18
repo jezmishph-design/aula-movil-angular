@@ -12,6 +12,8 @@
     <Label [text]="item.category + ' · ' + item.level + ' · ' + item.minutes + ' min sugeridos'" textWrap="true" class="course-category"></Label>
     <Label [text]="item.description" textWrap="true" class="course-description"></Label>
     <Button [text]="catalog.isFavorite(item.id) ? 'Quitar de favoritos' : 'Guardar en favoritos'" [isEnabled]="!feedback.isBusy(item.id)" (tap)="feedback.toggleFavorite(item.id, $event)" class="primary-button"></Button>
+    <Button text="Compartir este curso" [isEnabled]="!sharing" (tap)="shareCourse()" class="primary-button" accessibilityLabel="Compartir título y descripción del curso" automationText="share-course"></Button>
+    <Label [text]="shareMessage" textWrap="true" accessibilityLiveRegion="polite"></Label>
     <Label text="Mi nota de aprendizaje" class="section-title"></Label>
     <Label text="Escribe entre 5 y 160 caracteres. Los espacios de los extremos no cuentan. Las notas se conservan en este dispositivo." textWrap="true" class="course-category"></Label>
     <TextView [(ngModel)]="note" name="learningNote" #noteControl="ngModel" appLearningNote required hint="¿Qué quieres poner en práctica?" height="100" class="note-input"></TextView>

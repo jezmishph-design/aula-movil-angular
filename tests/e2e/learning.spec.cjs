@@ -30,3 +30,32 @@ test('persiste el nombre y ofrece recuperación para búsqueda sin resultados', 
   await page.getByRole('button', { name: 'Ver todos los cursos' }).click();
   await expect(page.locator('.course-card').first()).toBeVisible();
 });
+
+test('comparte el curso elegido con título y descripción', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'share', { configurable: true, value: async data => { window.__sharedCourse = data; } });
+  });
+  await page.goto('/cursos');
+  const first = page.locator('.course-card').first();
+  await expect(first).toBeVisible();
+  const title = await first.locator('h3').innerText();
+  await first.getByRole('link', { name: 'Ver curso' }).click();
+  await page.getByRole('button', { name: 'Compartir este curso' }).click();
+  await expect(page.getByText('Recomendación compartida.', { exact: true })).toBeVisible();
+  const data = await page.evaluate(() => window.__sharedCourse);
+  expect(data.title).toBe(title);
+  expect(data.text).toContain(title);
+  expect(data.text).toContain('min sugeridos');
+  expect(data.text).not.toContain('localhost');
+});
+
+test('si no hay API de compartir ni portapapeles conserva una recomendación seleccionable', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'share', { configurable: true, value: undefined });
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async () => { throw new Error('denegado'); } } });
+  });
+  await page.goto('/cursos');
+  await page.locator('.course-card').first().getByRole('link', { name: 'Ver curso' }).click();
+  await page.getByRole('button', { name: 'Compartir este curso' }).click();
+  await expect(page.getByLabel('Recomendación del curso')).toHaveValue(/Te recomiendo/);
+});

@@ -1,0 +1,15 @@
+.device-page { background-color: #f2f5fa; }
+.device-content { padding: 20; }
+.eyebrow { color: #176b5a; font-size: 12; font-weight: bold; margin-bottom: 10; }
+.page-title { color: #132744; font-size: 28; font-weight: bold; margin-bottom: 12; }
+.intro { margin-bottom: 20; }
+.device-card { background-color: #ffffff; border-color: #dce3ed; border-width: 1; border-radius: 16; padding: 18; margin-bottom: 18; }
+.card-title { color: #132744; font-size: 22; font-weight: bold; margin-bottom: 10; }
+.body { color: #33465e; font-size: 16; margin-bottom: 10; }
+.small { color: #48607c; font-size: 14; margin-top: 6; margin-bottom: 8; }
+.status { color: #176b5a; font-size: 15; margin-top: 8; margin-bottom: 8; }
+.primary { background-color: #176b5a; color: #ffffff; border-radius: 10; font-size: 15; font-weight: bold; min-height: 48; margin: 8 0; padding: 10; }
+.secondary { background-color: #edf3f1; color: #164b40; border-radius: 10; font-size: 15; min-height: 48; margin: 8 0; padding: 10; }
+.primary:disabled, .secondary:disabled { opacity: 0.55; }
+.recommendation, .token-panel { background-color: #eef3f8; color: #132744; border-radius: 10; padding: 12; font-size: 16; }
+.receipt { border-top-width: 1; border-top-color: #dce3ed; margin-top: 12; padding-top: 10; }
