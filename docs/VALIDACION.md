@@ -2,7 +2,7 @@
 
 Actualizado: 18 de diciembre de 2026. La entrega 3.0 comprobada por el usuario se conserva en la rama [entrega-verificada-3.0](https://github.com/jezmishph-design/aula-movil-angular/tree/entrega-verificada-3.0).
 
-| Comprobación de 3.1 | Resultado local observado | Alcance |
+| Comprobación de 3.1 | Resultado observado | Alcance |
 |---|---|---|
 | npm test | 91 aprobadas | 31 cliente, nueve API, cinco configuración y 46 Jasmine |
 | Jasmine/JUnit | XML generado y verificado | Controladores Firebase/cámara con puertos simulados, reducer/selectores, conservación y payloads; copia en docs/evidencias/karma-junit-3.1.xml |
@@ -14,8 +14,9 @@ Actualizado: 18 de diciembre de 2026. La entrega 3.0 comprobada por el usuario s
 | npm audit | 73 avisos; cero críticos | Quedan 20 altos, 46 moderados y siete bajos; informe e implicaciones en SEGURIDAD-DEPENDENCIAS.md |
 | Código público y claves | Correcto | Escaneo acotado sin detectar keys Google/configuraciones privadas en los archivos revisados |
 | Perfiles locales | Cinco tests aprobados | Desarrollo compatible con archivo anterior, release con huella, rechazos sin sobrescritura y salida sin claves |
+| APK + recorrido Android | Correcto en GitHub Actions | APK org.aulamovil.catalogo.smoke en emulador API 30; navegación, compartir texto e imagen, permiso denegado, cancelación, captura y compartir foto |
 
-La APK Android se compiló en GitHub Actions. El primer recorrido abrió los menús de compartir y detectó un problema del script al comprobar un mensaje fuera de la zona visible; se corrigió la búsqueda con desplazamiento y la comprobación continúa en el job Android. El workflow usa credenciales sintéticas de un proyecto inexistente y desactiva Firebase remoto y Maps. No utiliza cuentas personales ni permite acreditar recepción real de Firebase o autorización de Maps a partir de ese smoke. La prueba de servicios remotos de 3.1 queda para la instalación personal del usuario después de actualizar.
+La APK Android se compiló y el recorrido de controles nativos terminó correctamente en [GitHub Actions](https://github.com/jezmishph-design/aula-movil-angular/actions/runs/50412610224), sobre el commit 4701cce0c5e1e6cad139018d0bce3ae752db59d4. El job check también aprobó las 91 pruebas, los ocho recorridos web, la revisión de dependencias y los bundles. El artefacto android-smoke-evidencias contiene APK, screenshot, XML de la interfaz, logcat y reporte JUnit. El script valida que el APK tenga el package separado de smoke y que el destino sea un emulador antes de instalar o limpiar datos. El workflow usa credenciales sintéticas de un proyecto inexistente y desactiva Firebase remoto y Maps. No utiliza cuentas personales ni permite acreditar recepción real de Firebase o autorización de Maps a partir de ese smoke. La prueba de servicios remotos de 3.1 queda para la instalación personal del usuario después de actualizar.
 
 Los controladores comparten reglas verificables entre los adaptadores reales y los tests; Jasmine no sustituye los SDK por defecto en la app. Los originales Android preparados por la cámara y las copias de compartir se gestionan solo dentro del almacenamiento privado esperado. Las fotografías compartidas se conservan al menos durante el plazo configurado de 24 horas antes de intentar limpiarlas en usos posteriores; la caché puede ser limpiada por el propio sistema.
 

@@ -15,7 +15,7 @@ Las fotos se preparan con un máximo de 1600 píxeles por lado y un JPEG de hast
 - `npm test`: **91 pruebas** (31 cliente, nueve API, cinco configuración y 46 Jasmine).
 - `npm run test:e2e`: **ocho recorridos web** en escritorio y pantalla estrecha.
 - `npm run security:audit`: informe actualizado; la consulta de esta revisión pasó de **79 a 73 avisos**, y de **cuatro a cero críticos**. Quedan **20 altos, 46 moderados y siete bajos**, documentados; no se declara un proyecto libre de vulnerabilidades.
-- El workflow agrega compilación de APK y un recorrido UIAutomator/adb en un emulador Android. Usa una fixture desconectada; la APK smoke no tiene cuenta Firebase ni clave Maps válidas.
+- La [validación de 3.1 en GitHub Actions](https://github.com/jezmishph-design/aula-movil-angular/actions/runs/50412610224) aprobó la compilación de APK y el recorrido UIAutomator/adb en un emulador Android. Usa una fixture desconectada y package separado; la APK smoke no tiene cuenta Firebase ni clave Maps válidas.
 
 [Mejoras y pasos para actualizar Windows](docs/MEJORAS-3.1.md) · [Dependencias y límites de seguridad](docs/SEGURIDAD-DEPENDENCIAS.md).
 

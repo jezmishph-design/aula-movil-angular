@@ -66,3 +66,7 @@ configure:native:release utiliza config/native.release.local.json con otra key d
 Consulta [SEGURIDAD-DEPENDENCIAS.md](SEGURIDAD-DEPENDENCIAS.md) para el inventario, las versiones y los avisos pendientes. Una futura migración de Angular/NativeScript se tratará como una actualización de plataforma, no como una corrección automática de npm.
 
 La APK automatizada usa el paquete separado org.aulamovil.catalogo.smoke. El script exige AULA_ANDROID_SMOKE=1, un emulador y el package id correcto comprobado con apkanalyzer antes de instalar o limpiar datos. No instala ni limpia la aplicación personal org.aulamovil.catalogo.
+
+## Resultado final de la automatización
+
+La [ejecución de GitHub Actions](https://github.com/jezmishph-design/aula-movil-angular/actions/runs/50412610224) aprobó tanto check como android. La APK se compiló y el recorrido UIAutomator/adb terminó correctamente, incluida una captura real de la cámara emulada y la apertura del menú para compartir esa foto. El artefacto android-smoke-evidencias permite revisar la evidencia; reportes-validacion contiene los informes de pruebas y audit. La recepción remota de Firebase y Maps con la cuenta personal conserva la comprobación manual diferenciada descrita arriba.
