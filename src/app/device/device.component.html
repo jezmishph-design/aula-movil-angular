@@ -1,0 +1,35 @@
+<ActionBar title="Dispositivo"><NavigationButton text="Menú" (tap)="onDrawerButtonTap()"></NavigationButton></ActionBar>
+<ScrollView><StackLayout class="p-20">
+  <Label text="Aprende, captura y comparte" class="h1" textWrap="true"></Label>
+  <Label text="Usa las funciones nativas de tu teléfono para acompañar tu aprendizaje." textWrap="true" class="m-b-20"></Label>
+  <Label text="Notificaciones Firebase" class="h2"></Label>
+  <Label [text]="notifications.status$ | async" textWrap="true"></Label>
+  <Button [text]="activating ? 'Conectando…' : 'Activar notificaciones / Obtener token'" [isEnabled]="!activating" (tap)="enable()"></Button>
+  <StackLayout *ngIf="notifications.token$ | async as token">
+    <Label text="Token FCM de este dispositivo" class="h3"></Label>
+    <TextView [text]="token" [editable]="false" height="120" accessibilityLabel="Token FCM real"></TextView>
+    <Button text="Copiar token FCM" (tap)="copyToken()"></Button>
+  </StackLayout>
+  <Label text="Deja la app abierta al enviar la prueba desde Firebase: el mensaje aparecerá como Toast. En segundo plano Android lo muestra en su bandeja." textWrap="true" class="m-b-10"></Label>
+  <StackLayout *ngFor="let receipt of notifications.messages$ | async" class="m-b-10">
+    <Label [text]="receipt.receivedAt + ' · ' + receipt.source" class="h3"></Label>
+    <Label [text]="receipt.text" textWrap="true"></Label>
+  </StackLayout>
+  <Label text="Comparte lo que aprendes" class="h2 m-t-20"></Label>
+  <TextView [(ngModel)]="text" hint="Escribe tu recomendación" height="100" maxLength="500"></TextView>
+  <Button text="Compartir texto" (tap)="shareText()"></Button>
+  <Button text="Compartir imagen de Aula Móvil" (tap)="shareCover()"></Button>
+  <Label text="Tu fotografía de aprendizaje" class="h2 m-t-20" textWrap="true"></Label>
+  <Button [text]="busy ? 'Cámara abierta…' : 'Tomar fotografía'" [isEnabled]="!busy" (tap)="capture()"></Button>
+  <StackLayout *ngIf="photo">
+    <Image [src]="photo" height="240" stretch="aspectFit" accessibilityLabel="Fotografía capturada con la cámara"></Image>
+    <Button text="Compartir mi fotografía" (tap)="sharePhoto()"></Button>
+    <Button text="Eliminar vista previa" (tap)="clearPhoto()"></Button>
+  </StackLayout>
+  <Label [text]="message" textWrap="true" class="m-y-10"></Label>
+  <Label text="Un lugar para aprender" class="h2 m-t-20"></Label>
+  <Label text="Biblioteca Central de la UNAM · Ciudad de México. Es un punto de demostración; no utiliza tu ubicación." textWrap="true"></Label>
+  <MapView *ngIf="mapsConfigured" height="320" [lat]="lat" [lng]="lng" [zoom]="15" (ready)="onMapReady($event)"></MapView>
+  <Label *ngIf="!mapsConfigured" text="Configura tu clave propia de Maps para Android siguiendo docs/PROYECTO-NATIVO.md y vuelve a compilar." textWrap="true"></Label>
+  <Label [text]="mapMessage" textWrap="true"></Label>
+</StackLayout></ScrollView>

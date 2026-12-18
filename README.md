@@ -1,12 +1,25 @@
-# Aula Móvil — Proyecto final: datos y estado reactivo
+# Aula Móvil — Capacidades nativas y pruebas automáticas
 
-Aplicación educativa con **Angular + NativeScript, Express, SQLite y Redux mediante NgRx Store**. La versión 2.1 consulta detalles por ID, muestra búsquedas paginadas, prueba la conexión desde Settings y conserva nombre, favoritos, notas y lecturas con su estado al reiniciar. La API limita las solicitudes y protege la creación externa de talleres.
+Aplicación educativa con **Angular + NativeScript, Express, SQLite y Redux mediante NgRx Store**. Conserva las funciones de la versión 2.1: consulta detalles por ID, muestra búsquedas paginadas, prueba la conexión desde Settings y conserva nombre, favoritos, notas y lecturas con su estado al reiniciar. La API limita las solicitudes y protege la creación externa de talleres.
 
 **URL pública del repositorio para entregar:** https://github.com/jezmishph-design/aula-movil-angular
 
 [Instalación y entrega paso a paso](docs/ENTREGA_FINAL.md) · [Configurar ngrok](docs/NGROK.md) · [Demostración de los diez criterios](docs/DEMO.md) · [Validación y límites](docs/VALIDACION.md).
 
-## Evidencias de los diez requisitos
+## Última etapa: dispositivo y automatización
+
+La versión 3.0 agrega **Menú → Dispositivo** en Android: Firebase Messaging y token FCM, Toast de mensajes entrantes, compartir texto e imagen, cámara con vista previa y compartir fotografía, y Google Maps con un marcador. Las claves propias se aplican localmente con `npm run configure:native`; consulta la **[guía completa del último proyecto](docs/PROYECTO-NATIVO.md)** antes de ejecutar Android. Ahora se requiere el archivo propio de Firebase para compilar la app nativa.
+
+**Pendiente para acreditar toda la última consigna:** conectar la cuenta propia de Firebase/Google Maps y realizar el recorrido en Android. El código y los bundles no sustituyen esa demostración. La versión web incluye una página informativa de Dispositivo; los plugins se ejecutan en la app nativa.
+
+- `npm test`: 31 pruebas de cliente, nueve de API y 11 Jasmine en Chrome Headless.
+- `npm run test:jasmine`: suite del reducer y presentación de notificaciones; genera y verifica `reports/karma/junit.xml`.
+- `npx playwright install chromium` y `npm run test:e2e`: cuatro pruebas funcionales web en escritorio y pantalla estrecha.
+- GitHub Actions ejecuta la validación y publica los XML como artefacto `reportes-junit`.
+
+[Mapa de los diez criterios de esta etapa](docs/PROYECTO-NATIVO.md#7-evidencias-para-los-diez-criterios) · [Reporte Jasmine ejecutado](docs/evidencias/karma-junit.xml).
+
+## Evidencias de los diez requisitos de datos y Redux (etapa anterior)
 
 | N.º | Consigna | Implementación verificable |
 |---|---|---|
@@ -65,6 +78,7 @@ La URL predeterminada web es http://localhost:3000. Para usar ngrok, pega la dir
 Se conserva NativeScript CLI 8.8.2, Core/Android 8.8.6 y Angular 18.0.7. Requiere Java 17, Android SDK y un emulador estándar de 4 KB, como el que funcionó en la actividad anterior.
 
 ```bash
+npm run configure:native
 ns doctor android
 ns platform add android@8.8.6
 ns run android --emulator

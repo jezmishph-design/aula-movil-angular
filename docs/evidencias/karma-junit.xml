@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<testsuite name="Chrome Headless 133.0.6943.0 (Linux 0.0.0)" package="AulaMovil" timestamp="2026-12-18T13:39:50" id="0" hostname="01042072b55e" tests="11" errors="0" failures="0" time="0.025">
+  <properties>
+    <property name="browser.fullName" value="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/133.0.6943.0 Safari/537.36"/>
+  </properties>
+  <testcase name="Presentación de notificaciones combina título y cuerpo de una notificación recibida" time="0.004" classname=".Presentación de notificaciones"/>
+  <testcase name="Presentación de notificaciones limita la longitud para el Toast" time="0" classname=".Presentación de notificaciones"/>
+  <testcase name="Presentación de notificaciones admite mensajes de datos y un texto alternativo sin payload" time="0.007" classname=".Presentación de notificaciones"/>
+  <testcase name="Redux: readingReducer los selectores calculan cursos y cantidad desde el estado del Store" time="0.007" classname=".Redux: readingReducer"/>
+  <testcase name="Redux: readingReducer restaura las lecturas persistidas y conserva su estado" time="0.001" classname=".Redux: readingReducer"/>
+  <testcase name="Redux: readingReducer agrega un curso como pendiente sin mutar el estado anterior" time="0.005" classname=".Redux: readingReducer"/>
+  <testcase name="Redux: readingReducer devuelve el estado inicial ante una acción desconocida" time="0" classname=".Redux: readingReducer"/>
+  <testcase name="Redux: readingReducer cambia solo el estado del curso seleccionado sin mutar los anteriores" time="0" classname=".Redux: readingReducer"/>
+  <testcase name="Redux: readingReducer evita duplicados por id aunque el objeto del curso sea distinto" time="0" classname=".Redux: readingReducer"/>
+  <testcase name="Redux: readingReducer quita solo el curso indicado" time="0" classname=".Redux: readingReducer"/>
+  <testcase name="Redux: readingReducer rechaza un estado de lectura inválido recibido en tiempo de ejecución" time="0.001" classname=".Redux: readingReducer"/>
+  <system-out>
+    <![CDATA[
+]]>
+  </system-out>
+  <system-err/>
+</testsuite>

@@ -1,3 +1,7 @@
+// La clave local se genera con npm run configure:native y nunca se versiona.
+def aulaMapsProperties = new Properties()
+def aulaMapsFile = new File(rootProject.projectDir, "../../App_Resources/Android/maps.properties")
+if (aulaMapsFile.exists()) aulaMapsFile.withInputStream { aulaMapsProperties.load(it) }
 // You can add your native dependencies here
 dependencies {
 //  implementation 'androidx.multidex:multidex:2.0.1'
@@ -9,12 +13,13 @@ android {
   // ndkVersion ""
 
   defaultConfig {
+    manifestPlaceholders = [AULA_MAPS_API_KEY: aulaMapsProperties.getProperty("AULA_MAPS_API_KEY", "")]
     minSdkVersion 23
     targetSdkVersion 34
 
     // Version Information
-    versionCode 1
-    versionName "1.0.0"
+    versionCode 3
+    versionName "3.0.0"
     
     generatedDensities = []
   }

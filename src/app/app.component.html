@@ -27,6 +27,9 @@
           <Label col="1" text="Inicio · Leer ahora" class="p-r-10"></Label>
         </GridLayout>
 
+        <GridLayout columns="auto, *" class="nt-drawer__list-item" [class.-selected]="isComponentSelected('/device')" (tap)="onNavItemTap('/device')">
+          <Label col="0" text="&#xf030;" class="nt-icon fas"></Label><Label col="1" text="Dispositivo" class="p-r-10"></Label>
+        </GridLayout>
         <StackLayout class="hr"></StackLayout>
 
         <GridLayout

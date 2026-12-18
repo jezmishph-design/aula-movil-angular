@@ -1,0 +1,4 @@
+{
+  "androidMapsApiKey": "",
+  "firebaseAndroidFile": "config/google-services.json"
+}

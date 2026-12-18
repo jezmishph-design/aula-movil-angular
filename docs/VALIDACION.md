@@ -1,4 +1,26 @@
-# Validación — Aula Móvil 2.1
+# Validación — Aula Móvil 3.0
+
+Actualizado: 18 de diciembre de 2026.
+
+| Comprobación nueva | Resultado observado | Alcance |
+|---|---|---|
+| `npm test` | 51 aprobadas | 31 cliente, nueve API y 11 Jasmine; ocho de Jasmine prueban el reducer/selectores Redux |
+| Karma + karma-junit-reporter | XML generado y verificado | `reports/karma/junit.xml`; copia de la ejecución en `docs/evidencias/karma-junit.xml` |
+| Playwright | Cuatro recorridos aprobados | Web con Express y SQLite en memoria, escritorio 1280 px y pantalla 390 px |
+| `npm run check:mobile` | Correcto | TypeScript y plantillas con strictTemplates, incluida Dispositivo |
+| `npm run build:web` | Correcto | Build de producción con página informativa Dispositivo |
+| `npm run bundle:android` | Correcto | JavaScript, recursos y AOT; **no compila ni ejecuta APK** |
+| `npm run bundle:ios` | Correcto | Empaquetado AOT; sin ejecución ni configuración de cuenta iOS |
+| Configuración ausente | Rechazo claro sin modificar recursos | `npm run configure:native` explica qué archivo local falta |
+| XML y espacios | Correcto | Manifest, rutas de FileProvider, Info.plist y `git diff --check` |
+
+La cámara, social-share, FCM con token real y el mapa con clave propia **no han sido ejecutados en Android por el asistente**. Requieren la configuración y prueba del usuario según [PROYECTO-NATIVO.md](PROYECTO-NATIVO.md). La confirmación manual de la etapa anterior no acredita estas funciones nuevas. Las pruebas de formato del mensaje solo validan su transformación para el Toast; no prueban la entrega por Firebase.
+
+La ejecución local utilizó Chrome Headless 133 y Node 24; CI se configura con Node 22 y el Chrome del runner. El workflow publica reportes JUnit de Karma y Playwright. Las pruebas funcionales web usan un servidor del build de producción y se cierran al finalizar.
+
+---
+
+## Registro previo — Aula Móvil 2.1
 
 Actualizado: 17 de diciembre de 2026. Esta revisión aplica las recomendaciones de confiabilidad, persistencia, rendimiento y protección manteniendo los diez criterios del proyecto final.
 

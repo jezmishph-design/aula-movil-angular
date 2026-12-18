@@ -3,6 +3,7 @@ import { Routes } from '@angular/router'
 import { NativeScriptRouterModule } from '@nativescript/angular'
 
 const routes: Routes = [
+  { path: 'device', loadChildren: () => import('./device/device.module').then(m => m.DeviceModule) },
   { path: 'cursos', loadChildren: () => import('./cursos/cursos.module').then(m => m.CursosModule) },
   { path: '', redirectTo: '/home', pathMatch: 'full' },
   {

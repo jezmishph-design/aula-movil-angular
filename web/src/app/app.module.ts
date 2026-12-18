@@ -6,6 +6,7 @@ import { initializeReading, ReadingPersistenceService } from '@shared/reading-pe
 import { readingReducer } from '@shared/reading.store';
 import { API_CONFIG } from '@shared/api.config';
 import { APP_SETTINGS, DEFAULT_API_URL, KeyValueStorage } from '@shared/settings.service';
+import { DeviceInfoComponent } from './device-info.component';
 import { HomeComponent } from './home/home.component';
 import { SettingsComponent } from './settings/settings.component';
 import { ProfileComponent } from './settings/profile.component';
@@ -17,6 +18,7 @@ import { AppComponent } from './app.component';
 const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
   { path: 'home', component: HomeComponent },
+  { path: 'device', component: DeviceInfoComponent },
   { path: 'settings/perfil', component: ProfileComponent },
   { path: 'settings', component: SettingsComponent },
   { path: 'cursos', loadChildren: () => import('./cursos/cursos.module').then(m => m.CursosModule) },
@@ -33,7 +35,7 @@ export function webSettingsFactory(): KeyValueStorage {
 }
 @NgModule({
   imports: [BrowserModule, FormsModule, HttpClientModule, StoreModule.forRoot({ reading: readingReducer }), RouterModule.forRoot(routes, { anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' })],
-  declarations: [AppComponent, HomeComponent, SettingsComponent, ProfileComponent], bootstrap: [AppComponent],
+  declarations: [AppComponent, DeviceInfoComponent, HomeComponent, SettingsComponent, ProfileComponent], bootstrap: [AppComponent],
   providers: [{ provide: APP_INITIALIZER, useFactory: initializeReading, deps: [ReadingPersistenceService], multi: true },
     { provide: CATALOG_STORAGE, useFactory: webStorageFactory },
     { provide: APP_SETTINGS, useFactory: webSettingsFactory },
