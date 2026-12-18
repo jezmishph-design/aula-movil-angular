@@ -73,6 +73,13 @@ describe('Notificaciones: estados y coordinación con el puerto Firebase', () =>
     const f = fixture(); f.permission('granted'); await f.controller.start(); f.listeners().token('renovado');
     expect(f.controller.current.token).toBe('renovado'); expect(f.controller.current.label).toContain('Notificaciones activas');
   });
+  it('un token renovado recupera el estado tras un fallo transitorio de registro', async () => {
+    const f = fixture(); f.permission('granted'); f.port.register.and.rejectWith(new Error('offline'));
+    await f.controller.enable(); expect(f.controller.current.connection).toBe('error');
+    f.listeners().token('token-recuperado');
+    expect(f.controller.current.connection).toBe('ready'); expect(f.controller.current.error).toBe('');
+    expect(f.controller.current.label).toContain('Notificaciones activas');
+  });
   it('una recepción real del puerto genera Toast y registro; descarta duplicados por id y origen', async () => {
     const f = fixture(); await f.controller.start(); let messages;
     f.controller.messages$.subscribe(value => { messages = value; });

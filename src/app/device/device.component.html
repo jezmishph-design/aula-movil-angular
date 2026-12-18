@@ -1,4 +1,4 @@
-<ActionBar title="Dispositivo"><NavigationButton text="Menú" accessibilityLabel="Abrir menú" (tap)="onDrawerButtonTap()"></NavigationButton></ActionBar>
+<ActionBar title="Dispositivo"><NavigationButton visibility="hidden"></NavigationButton><ActionItem ios.position="left" android.position="actionBar" (tap)="onDrawerButtonTap()"><Label text="&#xf0c9;" class="fas" accessibilityLabel="Abrir menú"></Label></ActionItem></ActionBar>
 <ScrollView class="device-page"><StackLayout class="device-content">
   <Label text="TU ESPACIO DE APRENDIZAJE" class="eyebrow" textWrap="true"></Label>
   <Label text="Aprende, captura y comparte" class="page-title" textWrap="true" accessibilityRole="header"></Label>
@@ -9,7 +9,7 @@
     <Label text="Recordatorios y novedades de Aula Móvil" class="body" textWrap="true"></Label>
     <Label [text]="push.label" class="status" textWrap="true" automationText="push-status" accessibilityLiveRegion="polite"></Label>
     <ActivityIndicator [busy]="push.enabling || push.connection === 'connecting'" [visibility]="push.enabling || push.connection === 'connecting' ? 'visible' : 'collapsed'"></ActivityIndicator>
-    <Button [text]="push.enabling ? 'Conectando…' : push.permission === 'granted' &amp;&amp; push.token ? 'Actualizar registro' : push.connection === 'error' || push.permission === 'denied' ? 'Reintentar notificaciones' : 'Activar notificaciones'" [isEnabled]="!push.enabling &amp;&amp; push.connection !== 'connecting'" (tap)="enable()" class="primary" automationText="enable-notifications" accessibilityLabel="Activar o reintentar notificaciones"></Button>
+    <Button [text]="push.enabling ? 'Conectando…' : push.connection === 'error' || push.permission === 'denied' ? 'Reintentar notificaciones' : push.permission === 'granted' &amp;&amp; push.token ? 'Actualizar registro' : 'Activar notificaciones'" [isEnabled]="!push.enabling &amp;&amp; push.connection !== 'connecting'" (tap)="enable()" class="primary" automationText="enable-notifications" accessibilityLabel="Activar o reintentar notificaciones"></Button>
     <StackLayout *ngIf="push.token">
       <Button [text]="showToken ? 'Ocultar token FCM' : 'Mostrar token FCM'" (tap)="showToken = !showToken" class="secondary" automationText="toggle-fcm-token"></Button>
       <StackLayout *ngIf="showToken" class="token-panel">

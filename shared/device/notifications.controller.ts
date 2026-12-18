@@ -74,7 +74,7 @@ export class NotificationsController {
       await this.port.initialize();
       if (this.disposed) return false;
       this.stopListening ??= this.port.listen({
-        token: token => { if (typeof token === 'string' && token.trim()) this.patch({ token: token.trim() }); },
+        token: token => { if (typeof token === 'string' && token.trim()) this.patch({ token: token.trim(), connection: 'ready', error: '' }); },
         message: message => this.receive(message, 'Primer plano'),
         opened: message => this.receive(message, 'Notificación abierta')
       });

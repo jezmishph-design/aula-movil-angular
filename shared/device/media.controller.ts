@@ -38,6 +38,7 @@ export class MediaController<Image> {
   private sharing = false;
   constructor(private readonly port: MediaPort<Image>) {}
   capture(): Promise<CapturedPhoto<Image> | undefined> {
+    if (this.sharing) return Promise.reject(new MediaFailure('busy'));
     if (this.capturing) return this.capturing;
     this.capturing = this.take().finally(() => { this.capturing = undefined; });
     return this.capturing;
@@ -49,7 +50,7 @@ export class MediaController<Image> {
     catch (error) { throw error instanceof MediaFailure ? error : new MediaFailure('capture-failed'); }
   }
   private async share(operation: () => void | Promise<void>): Promise<void> {
-    if (this.sharing) throw new MediaFailure('busy');
+    if (this.sharing || this.capturing) throw new MediaFailure('busy');
     this.sharing = true;
     try { await operation(); }
     catch (error) { throw error instanceof MediaFailure ? error : new MediaFailure('share-failed'); }

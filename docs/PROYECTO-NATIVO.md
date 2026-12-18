@@ -1,10 +1,12 @@
-# Aula Móvil 3.0 — Funciones nativas y pruebas automáticas
+# Aula Móvil — Funciones nativas y pruebas automáticas
 
 Repositorio para entregar: https://github.com/jezmishph-design/aula-movil-angular
 
 Esta etapa agrega **Dispositivo** al menú Android: Firebase Messaging, Toast de mensajes entrantes, compartir texto/imagen, cámara y Google Maps con marcador. Conserva Express, SQLite, favoritos, Settings y Redux del proyecto anterior.
 
-**Estado de entrega:** los diez criterios quedaron verificados mediante pruebas automáticas, capturas revisadas y confirmación manual del usuario en Android con su configuración propia. El [registro de validación](VALIDACION.md#verificación-en-windows-y-android-reportada-por-el-usuario) especifica la procedencia y los límites de cada evidencia. Un bundle AOT sigue siendo distinto de la ejecución nativa; cada nueva instalación debe usar su propia configuración Firebase/Maps.
+**Estado de la entrega 3.0:** los diez criterios quedaron verificados mediante pruebas automáticas, capturas revisadas y confirmación manual del usuario en Android con su configuración propia. El [registro de validación](VALIDACION.md#verificación-en-windows-y-android-reportada-por-el-usuario) especifica la procedencia y los límites de cada evidencia. Un bundle AOT sigue siendo distinto de la ejecución nativa; cada nueva instalación debe usar su propia configuración Firebase/Maps.
+
+La revisión **3.1** mejora estados, errores, fotografías, interfaz y automatización. Consulta [MEJORAS-3.1.md](MEJORAS-3.1.md) para sus pruebas y actualización. Conserva tu configuración propia al descargar el nuevo ZIP y vuelve a ejecutar configure:native. El token ahora se muestra con **Mostrar token FCM**. Los comandos de esta guía siguen disponibles.
 
 ## 1. Actualizar el proyecto en Windows
 
@@ -115,7 +117,7 @@ Test-Path reports\karma\junit.xml
 notepad reports\karma\junit.xml
 ```
 
-Se ejecutan **11 pruebas Jasmine en Chrome Headless**: ocho del reducer Redux y selectores y tres de la transformación de mensajes. `karma.conf.cjs` usa `reporters: ['progress', 'junit']` y **karma-junit-reporter**. El comando comprueba además que el XML contenga tests y no registre fallos.
+Se ejecutan **46 pruebas Jasmine en Chrome Headless**: se conservan las ocho del reducer/selectores y las tres originales de presentación, y se agregan casos de Firebase, cámara, conservación y compartir. `karma.conf.cjs` usa `reporters: ['progress', 'junit']` y **karma-junit-reporter**. El comando comprueba además que el XML contenga tests y no registre fallos.
 
 Si Chrome no se encuentra, indica su ruta real antes de ejecutar, por ejemplo:
 
@@ -124,7 +126,7 @@ $env:CHROME_BIN = 'C:\Program Files\Google\Chrome\Application\chrome.exe'
 npm run test:jasmine
 ```
 
-`npm test` ejecuta también las 31 pruebas previas de cliente y nueve de API: **51 pruebas en total**. El reporte de Karma contiene las 11 pruebas Jasmine; no se presenta como reporte de las 51.
+`npm test` ejecuta también las 31 pruebas previas de cliente, nueve de API y cinco de configuración: **91 pruebas en total**. El reporte de Karma contiene las 46 pruebas Jasmine, no las 91.
 
 ### Automatización funcional
 
@@ -133,7 +135,7 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-Playwright compila la web, levanta Express con SQLite en memoria y sirve el build web. Usa los puertos 3000 y 4200: detén las terminales anteriores que los ocupen para esta prueba. Ejecuta dos recorridos a dos tamaños (1280 y 390 px): búsqueda/favorito/Leer ahora/cambio y restauración del estado, y nombre persistente/búsqueda sin resultados/recuperación. Son **cuatro pruebas funcionales web**, con salida adicional `reports/e2e/junit.xml`.
+Playwright compila la web, levanta Express con SQLite en memoria y sirve el build web. Usa los puertos 3000 y 4200: detén las terminales anteriores que los ocupen para esta prueba. Ejecuta dos recorridos a dos tamaños (1280 y 390 px): búsqueda/favorito/Leer ahora/cambio y restauración del estado, y nombre persistente/búsqueda sin resultados/recuperación. La revisión 3.1 añade compartir cursos y fallback seleccionable: son **ocho pruebas funcionales web**, con salida adicional `reports/e2e/junit.xml`.
 
 Si la descarga del navegador no avanza, puedes cancelarla con Ctrl+C y utilizar el Chrome instalado. En la misma PowerShell:
 
@@ -152,9 +154,9 @@ if ($chrome) {
 }
 ```
 
-El usuario completó las cuatro pruebas en Windows usando esta alternativa.
+El usuario completó las cuatro pruebas de la entrega 3.0 en Windows usando esta alternativa; la revisión 3.1 utiliza el mismo mecanismo y amplía a ocho recorridos.
 
-El workflow de GitHub Actions ejecuta las pruebas y publica los XML en el artefacto **reportes-junit**, descargable desde la ejecución de Actions. No se usan capturas web como prueba del funcionamiento de plugins Android. La prueba funcional de cámara, compartir, mapa y FCM se realiza en un Android real o emulador compatible con tu cuenta.
+El workflow de GitHub Actions ejecuta las pruebas y publica los XML en el artefacto **reportes-validacion** en 3.1, descargable desde la ejecución de Actions. No se usan capturas web como prueba del funcionamiento de plugins Android. La prueba funcional de cámara, compartir, mapa y FCM se realiza en un Android real o emulador compatible con tu cuenta.
 
 ## 7. Evidencias para los diez criterios
 

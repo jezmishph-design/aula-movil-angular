@@ -59,6 +59,14 @@ describe('Cámara y compartir mediante puertos nativos simulados', () => {
     await expectAsync(f.controller.text('Dos')).toBeRejectedWith(jasmine.objectContaining({ code: 'busy' }));
     resolve(); await pending;
   });
+  it('no inicia compartir mientras la cámara está pendiente', async () => {
+    const f = fixture(); let resolve;
+    f.port.capture.and.returnValue(new Promise(done => { resolve = done; }));
+    const capture = f.controller.capture();
+    await expectAsync(f.controller.text('Curso')).toBeRejectedWith(jasmine.objectContaining({ code: 'busy' }));
+    resolve(f.photo); await capture;
+    await f.controller.text('Curso'); expect(f.port.shareText).toHaveBeenCalledOnceWith('Curso');
+  });
   it('genera instrucciones diferentes para permiso, captura y almacenamiento', () => {
     expect(mediaErrorMessage(new MediaFailure('permission-denied'))).toContain('ajustes');
     expect(mediaErrorMessage(new MediaFailure('storage-failed'))).toContain('espacio');

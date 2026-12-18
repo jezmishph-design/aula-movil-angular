@@ -7,7 +7,7 @@ import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-APP = 'org.aulamovil.catalogo'
+APP = 'org.aulamovil.catalogo.smoke'
 ARTIFACTS = Path('reports/android')
 ARTIFACTS.mkdir(parents=True, exist_ok=True)
 
@@ -26,15 +26,23 @@ def matches(node, value):
 
 def wait_node(value, timeout=30, scroll=False):
     deadline = time.monotonic() + timeout
+    last_signature = None
+    direction = 'down'
     while time.monotonic() < deadline:
         tree = hierarchy()
         for node in tree.iter('node'):
-            if matches(node, value) and node.attrib.get('bounds') not in ['', '[0,0][0,0]']:
+            bounds = list(map(int, re.findall(r'\d+', node.attrib.get('bounds', ''))))
+            if matches(node, value) and len(bounds) == 4 and bounds[2] - bounds[0] >= 20 and bounds[3] - bounds[1] >= 24:
                 return node
         if scroll:
             size = re.search(r'(\d+)x(\d+)', adb('shell', 'wm', 'size'))
             w, h = map(int, size.groups())
-            adb('shell', 'input', 'swipe', str(w // 2), str(int(h * .84)), str(w // 2), str(int(h * .34)), '400')
+            signature = ET.tostring(tree)
+            if signature == last_signature:
+                direction = 'up' if direction == 'down' else 'down'
+            last_signature = signature
+            start, end = (.84, .34) if direction == 'down' else (.34, .84)
+            adb('shell', 'input', 'swipe', str(w // 2), str(int(h * start)), str(w // 2), str(int(h * end)), '400')
         time.sleep(.6)
     raise AssertionError('No apareció: ' + value)
 
@@ -58,8 +66,12 @@ def wait_activity(fragment, timeout=20):
 
 class AndroidNativeSmoke(unittest.TestCase):
     def test_device_camera_and_share(self):
+        self.assertEqual(os.environ.get('AULA_ANDROID_SMOKE'), '1', 'Esta prueba requiere una instalación smoke separada.')
+        self.assertTrue(adb('get-serialno').strip().startswith('emulator-'), 'Utiliza un emulador dedicado a pruebas.')
         apk = os.environ.get('AULA_APK', 'platforms/android/app/build/outputs/apk/debug/app-debug.apk')
         self.assertTrue(Path(apk).exists(), 'Falta la APK debug')
+        package = subprocess.check_output(['apkanalyzer', 'manifest', 'application-id', apk], text=True, timeout=60).strip()
+        self.assertEqual(package, APP, 'La prueba no instala ni borra datos de la aplicación personal.')
         adb('install', '-r', apk)
         adb('shell', 'pm', 'clear', APP)
         adb('logcat', '-c')
@@ -80,15 +92,15 @@ class AndroidNativeSmoke(unittest.TestCase):
         # Comprobar permiso denegado en el sistema, antes de concederlo para el resto del recorrido.
         tap('Tomar fotografía', scroll=True)
         tap('permission_deny_button', timeout=15)
-        wait_node('Permiso de cámara denegado')
+        wait_node('Permiso de cámara denegado', scroll=True)
         adb('shell', 'pm', 'grant', APP, 'android.permission.CAMERA')
-        tap('Tomar fotografía')
+        tap('Tomar fotografía', scroll=True)
         wait_activity('camera')
         # Cancelación real: debe volver a la app sin perder la navegación.
         adb('shell', 'input', 'keyevent', '4')
         wait_activity(APP)
-        wait_node('Captura cancelada')
-        tap('Tomar fotografía')
+        wait_node('Captura cancelada', scroll=True)
+        tap('Tomar fotografía', scroll=True)
         wait_activity('camera')
         # Camera2 de la imagen Google APIs/API 30 del workflow.
         tap('shutter_button', timeout=30)
@@ -97,13 +109,13 @@ class AndroidNativeSmoke(unittest.TestCase):
         except AssertionError:
             tap('Done', timeout=12)
         wait_activity(APP, timeout=30)
-        wait_node('Vista previa de tu fotografía', timeout=30)
+        wait_node('Vista previa de tu fotografía', timeout=30, scroll=True)
         tap('Compartir mi fotografía', scroll=True)
         wait_activity('ChooserActivity')
         adb('shell', 'input', 'keyevent', '4')
         wait_activity(APP)
         tap('Eliminar vista previa', scroll=True)
-        wait_node('Vista previa eliminada')
+        wait_node('Vista previa eliminada', scroll=True)
         wait_node('El mapa no está disponible', scroll=True)
         # El recorrido se ejecutó sobre controles Android reales; la disponibilidad remota se comprueba aparte.
 

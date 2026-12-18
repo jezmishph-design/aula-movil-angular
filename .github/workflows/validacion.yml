@@ -32,6 +32,8 @@ jobs:
             reports/**/*.xml
             reports/security/npm-audit.json
   android:
+    env:
+      AULA_ANDROID_SMOKE: '1'
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -50,6 +52,20 @@ jobs:
       - run: sdkmanager 'platforms;android-34' 'build-tools;34.0.0'
       - run: npm ci
       - run: npm install --global nativescript@8.8.2
+      - uses: actions/cache/restore@v4
+        id: gradle-cache
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-ns8.8.6-${{ hashFiles('package-lock.json', 'App_Resources/Android/app.gradle') }}
+      - name: Limitar memoria de Gradle en CI
+        run: |
+          mkdir -p "$HOME/.gradle"
+          cat > "$HOME/.gradle/gradle.properties" <<'PROPERTIES'
+          org.gradle.jvmargs=-Xmx3072m -Dfile.encoding=UTF-8
+          org.gradle.workers.max=2
+          PROPERTIES
       - run: npm run prepare:android:smoke
       - run: ns build android --env.production --no-hmr
       - name: Habilitar aceleración KVM
@@ -73,3 +89,10 @@ jobs:
           path: |
             reports/android/
             platforms/android/app/build/outputs/apk/debug/*.apk
+      - uses: actions/cache/save@v4
+        if: always() && steps.gradle-cache.outputs.cache-hit != 'true'
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-ns8.8.6-${{ hashFiles('package-lock.json', 'App_Resources/Android/app.gradle') }}

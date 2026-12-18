@@ -48,3 +48,5 @@ El CI usa una fixture propia de un proyecto inexistente, sin claves válidas ni 
 - https://developers.google.com/maps/api-security-best-practices
 - https://firebase.google.com/docs/cloud-messaging/manage-tokens
 - https://docs.npmjs.com/cli/v11/commands/npm-audit
+
+La APK automatizada usa el paquete separado org.aulamovil.catalogo.smoke. El script exige AULA_ANDROID_SMOKE=1, un emulador y el package id correcto comprobado con apkanalyzer antes de instalar o limpiar datos. No instala ni limpia la aplicación personal org.aulamovil.catalogo.
