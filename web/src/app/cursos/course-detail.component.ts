@@ -1,3 +1,5 @@
+import { CourseSharingService } from '../course-sharing.service';
+import { courseShareText } from '@shared/course-share';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { finalize, Subject, Subscription, takeUntil } from 'rxjs';
@@ -12,6 +14,9 @@ export class CourseDetailComponent implements OnInit, OnDestroy {
   savedNote = '';
   noteMessage = '';
   favoriteMessage = '';
+  shareMessage = '';
+  sharePreview = '';
+  sharing = false;
   error = '';
   loading = false;
   private id = 0;
@@ -19,7 +24,7 @@ export class CourseDetailComponent implements OnInit, OnDestroy {
   private readonly destroyed$ = new Subject<void>();
 
   constructor(public readonly catalog: CatalogService, private readonly route: ActivatedRoute,
-    private readonly details: CourseDetailsService, private readonly favorites: FavoriteCommandsService) {}
+    private readonly details: CourseDetailsService, private readonly favorites: FavoriteCommandsService, private readonly sharingService: CourseSharingService) {}
   ngOnInit(): void {
     this.route.paramMap.pipe(takeUntil(this.destroyed$)).subscribe(params => { this.id = Number(params.get('id')); this.load(); });
   }
@@ -43,6 +48,13 @@ export class CourseDetailComponent implements OnInit, OnDestroy {
       this.savedNote = this.note;
       this.noteMessage = 'Nota de aprendizaje guardada en este dispositivo.';
     } else this.noteMessage = 'No se pudo guardar la nota. Revisa el texto e intenta de nuevo.';
+  }
+  async shareCourse(): Promise<void> {
+    if (!this.course || this.sharing) return;
+    this.sharing = true;
+    this.sharePreview = courseShareText(this.course);
+    try { this.shareMessage = await this.sharingService.share(this.course); }
+    finally { this.sharing = false; }
   }
   favorite(): void { if (this.course) this.favorites.toggle(this.course.id).pipe(takeUntil(this.destroyed$)).subscribe(result => { this.favoriteMessage = result.message; }); }
   ngOnDestroy(): void { this.request?.unsubscribe(); this.destroyed$.next(); this.destroyed$.complete(); }

@@ -21,3 +21,7 @@ App_Resources/iOS/GoogleService-Info.plist
 reports/
 playwright-report/
 test-results/
+config/*.local.json
+
+__pycache__/
+*.pyc

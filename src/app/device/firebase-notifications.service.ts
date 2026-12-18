@@ -1,82 +1,54 @@
-import { Injectable, NgZone } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
+import { Injectable, NgZone, OnDestroy } from '@angular/core';
 import { firebase } from '@nativescript/firebase-core';
-import { AuthorizationStatus, RemoteMessage } from '@nativescript/firebase-messaging';
+import { AuthorizationStatus, Messaging } from '@nativescript/firebase-messaging';
 import { Toasty } from '@triniwiz/nativescript-toasty';
-import { notificationText } from '@shared/notification-text';
-
-export interface NotificationReceipt { text: string; receivedAt: string; source: string; }
+import { NotificationsController } from '@shared/device/notifications.controller';
+import type { PushListeners, PushPermission, PushPort } from '@shared/device/notifications.controller';
+import { nativeSmokeMode } from './native-environment';
+function permission(status: AuthorizationStatus): PushPermission {
+  if ([AuthorizationStatus.AUTHORIZED, AuthorizationStatus.PROVISIONAL, AuthorizationStatus.EPHEMERAL].includes(status)) return 'granted';
+  return status === AuthorizationStatus.DENIED ? 'denied' : 'prompt';
+}
+class FirebasePushPort implements PushPort {
+  private get messaging(): Messaging { return firebase().messaging(); }
+  async initialize(): Promise<void> {
+    if (nativeSmokeMode()) throw new Error('La APK de smoke no tiene una cuenta Firebase.');
+    await firebase().initializeApp();
+  }
+  async permission(): Promise<PushPermission> { return permission(await this.messaging.hasPermission()); }
+  async requestPermission(): Promise<PushPermission> {
+    return permission(await this.messaging.requestPermission({ ios: { alert: true, badge: true, sound: true } }));
+  }
+  register(): Promise<void> { return this.messaging.registerDeviceForRemoteMessages(); }
+  token(): Promise<string | null> { return this.messaging.getToken(); }
+  listen(listeners: PushListeners): () => void {
+    const messaging = this.messaging;
+    messaging.showNotificationsWhenInForeground = false;
+    messaging.onToken(listeners.token);
+    messaging.onMessage(listeners.message);
+    messaging.onNotificationTap(listeners.opened);
+    return () => {
+      // El SDK acepta null para eliminar los listeners, aunque sus tipos declaran solo callbacks.
+      messaging.onToken(null as unknown as (token: string) => void);
+      messaging.onMessage(null as unknown as PushListeners['message']);
+      messaging.onNotificationTap(null as unknown as PushListeners['opened']);
+    };
+  }
+}
 @Injectable({ providedIn: 'root' })
-export class FirebaseNotificationsService {
-  readonly token$ = new BehaviorSubject('');
-  readonly status$ = new BehaviorSubject('Pulsa Activar notificaciones para solicitar permiso y obtener el token FCM.');
-  readonly messages$ = new BehaviorSubject<readonly NotificationReceipt[]>([]);
-  private initialization?: Promise<boolean>;
-  private listening = false;
-  private enabling?: Promise<void>;
-  constructor(private readonly zone: NgZone) {}
-  /** Se invoca una sola vez al iniciar la app, también para recibir fuera de esta pantalla. */
-  start(): Promise<boolean> {
-    return this.initialization ??= this.initialize();
-  }
-  private async initialize(): Promise<boolean> {
-    try {
-      await firebase().initializeApp();
-      const messaging = firebase().messaging();
-      messaging.showNotificationsWhenInForeground = false;
-      if (!this.listening) {
-      messaging.onToken(token => this.zone.run(() => this.token$.next(token)));
-      messaging.onMessage(message => this.receive(message, 'Primer plano'));
-      messaging.onNotificationTap(message => this.receive(message, 'Notificación abierta'));
-      this.listening = true;
-      }
-      const permission = await messaging.hasPermission();
-      if (permission === AuthorizationStatus.AUTHORIZED || permission === AuthorizationStatus.PROVISIONAL) {
-        await this.updateToken();
-      }
-      return true;
-    } catch {
-      this.zone.run(() => this.status$.next('Firebase no está disponible. Revisa tu google-services.json y la conexión; después vuelve a intentarlo.'));
-      return false;
-    }
-  }
-  enable(): Promise<void> {
-    if (this.enabling) return this.enabling;
-    this.enabling = this.activate().finally(() => { this.enabling = undefined; });
-    return this.enabling;
-  }
-  private async activate(): Promise<void> {
-    // Permitir reintentar tras un fallo de configuración o conexión sin duplicar listeners.
-    if (!await this.start()) {
-      this.initialization = undefined;
-      return;
-    }
-    try {
-      const messaging = firebase().messaging();
-      const permission = await messaging.requestPermission({ ios: { alert: true, badge: true, sound: true } });
-      if (permission !== AuthorizationStatus.AUTHORIZED && permission !== AuthorizationStatus.PROVISIONAL) {
-        this.status$.next('Permiso denegado. Puedes habilitar las notificaciones en Ajustes de Android > Aplicaciones > Aula Móvil.');
-        return;
-      }
-      await messaging.registerDeviceForRemoteMessages();
-      await this.updateToken();
-    } catch {
-      this.status$.next('No se pudo registrar el dispositivo. Revisa Internet, los servicios de Google Play y tu configuración de Firebase.');
-    }
-  }
-  private async updateToken(): Promise<void> {
-    const token = await firebase().messaging().getToken();
-    if (!token) throw new Error('Firebase no devolvió un token.');
-    this.zone.run(() => {
-      this.token$.next(token);
-      this.status$.next('Token FCM real de esta instalación. Cópialo para enviar un mensaje de prueba desde tu consola Firebase.');
+export class FirebaseNotificationsService implements OnDestroy {
+  private readonly controller: NotificationsController;
+  readonly state$;
+  readonly messages$;
+  constructor(zone: NgZone) {
+    this.controller = new NotificationsController(new FirebasePushPort(), {
+      run: callback => zone.run(callback), toast: text => new Toasty({ text }).show(), now: () => new Date()
     });
+    this.state$ = this.controller.state$;
+    this.messages$ = this.controller.messages$;
   }
-  private receive(message: RemoteMessage, source: string): void {
-    this.zone.run(() => {
-      const text = notificationText(message);
-      this.messages$.next([{ text, source, receivedAt: new Date().toLocaleTimeString() }, ...this.messages$.value].slice(0, 10));
-      new Toasty({ text }).show();
-    });
-  }
+  get token(): string { return this.controller.current.token; }
+  start(): Promise<boolean> { return this.controller.start(); }
+  enable(): Promise<void> { return this.controller.enable(); }
+  ngOnDestroy(): void { this.controller.dispose(); }
 }

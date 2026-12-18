@@ -13,13 +13,17 @@ android {
   // ndkVersion ""
 
   defaultConfig {
-    manifestPlaceholders = [AULA_MAPS_API_KEY: aulaMapsProperties.getProperty("AULA_MAPS_API_KEY", "")]
+    manifestPlaceholders = [
+      AULA_MAPS_API_KEY: aulaMapsProperties.getProperty("AULA_MAPS_API_KEY", ""),
+      AULA_SMOKE_TEST: aulaMapsProperties.getProperty("AULA_SMOKE_TEST", "false"),
+      AULA_PUSH_AUTO_INIT: aulaMapsProperties.getProperty("AULA_PUSH_AUTO_INIT", "true")
+    ]
     minSdkVersion 23
     targetSdkVersion 34
 
     // Version Information
-    versionCode 3
-    versionName "3.0.0"
+    versionCode 4
+    versionName "3.1.0"
     
     generatedDensities = []
   }
