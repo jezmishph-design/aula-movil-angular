@@ -4,16 +4,18 @@ Repositorio para entregar: https://github.com/jezmishph-design/aula-movil-angula
 
 Esta etapa agrega **Dispositivo** al menú Android: Firebase Messaging, Toast de mensajes entrantes, compartir texto/imagen, cámara y Google Maps con marcador. Conserva Express, SQLite, favoritos, Settings y Redux del proyecto anterior.
 
-**Estado de entrega:** código implementado y pruebas automáticas ejecutadas. La configuración de la cuenta propia de Firebase/Maps y la demostración real en Android siguen pendientes. Un bundle AOT no es una APK ejecutada. No se incluye un token inventado ni claves de otra persona.
+**Estado de entrega:** los diez criterios quedaron verificados mediante pruebas automáticas, capturas revisadas y confirmación manual del usuario en Android con su configuración propia. El [registro de validación](VALIDACION.md#verificación-en-windows-y-android-reportada-por-el-usuario) especifica la procedencia y los límites de cada evidencia. Un bundle AOT sigue siendo distinto de la ejecución nativa; cada nueva instalación debe usar su propia configuración Firebase/Maps.
 
 ## 1. Actualizar el proyecto en Windows
 
-Abre PowerShell en la carpeta del proyecto, donde está `package.json`:
+Si utilizas Git, abre PowerShell en la carpeta del proyecto, donde está `package.json`:
 
 ```powershell
 git pull origin main
 npm ci
 ```
+
+Si Windows no encuentra Git o trabajas desde una copia ZIP, descarga **Code → Download ZIP** desde el repositorio y extrae en una carpeta nueva. Conserva aparte cualquier configuración local de tu copia anterior. En el Explorador abre la carpeta que contiene package.json y package-lock.json, escribe powershell en la barra de direcciones y pulsa Enter. Antes de instalar, `Test-Path .\package.json` y `Test-Path .\package-lock.json` deben devolver True; luego ejecuta `npm ci`. No ejecutes los comandos desde C:\Windows\System32.
 
 Mantén Node 22.13 o superior, Java 17 y el Android SDK usados antes. Esta base sigue en NativeScript CLI 8.8.2 / Android 8.8.6. Usa tu emulador de páginas de 4 KB, preferiblemente una imagen **Google Play** o Google APIs con servicios de Google actualizados. También puedes conectar un teléfono Android con depuración USB.
 
@@ -133,28 +135,47 @@ npm run test:e2e
 
 Playwright compila la web, levanta Express con SQLite en memoria y sirve el build web. Usa los puertos 3000 y 4200: detén las terminales anteriores que los ocupen para esta prueba. Ejecuta dos recorridos a dos tamaños (1280 y 390 px): búsqueda/favorito/Leer ahora/cambio y restauración del estado, y nombre persistente/búsqueda sin resultados/recuperación. Son **cuatro pruebas funcionales web**, con salida adicional `reports/e2e/junit.xml`.
 
+Si la descarga del navegador no avanza, puedes cancelarla con Ctrl+C y utilizar el Chrome instalado. En la misma PowerShell:
+
+```powershell
+$chrome = @(
+  "$env:ProgramFiles\Google\Chrome\Application\chrome.exe"
+  "${env:ProgramFiles(x86)}\Google\Chrome\Application\chrome.exe"
+  "$env:LOCALAPPDATA\Google\Chrome\Application\chrome.exe"
+) | Where-Object { Test-Path $_ } | Select-Object -First 1
+
+if ($chrome) {
+  $env:CHROME_BIN = $chrome
+  npm run test:e2e
+} else {
+  Write-Host "No se encontró Chrome en las rutas habituales."
+}
+```
+
+El usuario completó las cuatro pruebas en Windows usando esta alternativa.
+
 El workflow de GitHub Actions ejecuta las pruebas y publica los XML en el artefacto **reportes-junit**, descargable desde la ejecución de Actions. No se usan capturas web como prueba del funcionamiento de plugins Android. La prueba funcional de cámara, compartir, mapa y FCM se realiza en un Android real o emulador compatible con tu cuenta.
 
 ## 7. Evidencias para los diez criterios
 
 | Criterio | Código / evidencia esperada | Estado de esta revisión |
 |---|---|---|
-| 1. Firebase y token propio | `firebase-notifications.service.ts`; token generado en pantalla, con tu google-services.json | Código listo; falta configurar cuenta y comprobar token real |
-| 2. Toast de notificación entrante | `onMessage` / `onNotificationTap` → Toasty y registro | Código listo; falta envío real desde Firebase |
-| 3. Compartir texto | `DeviceMediaService.text` → `shareText` | Implementado; pendiente prueba de dispositivo |
-| 4. Compartir imagen | `DeviceMediaService.cover` → `shareImage` | Implementado; pendiente prueba de dispositivo |
-| 5. Cámara | `requestCameraPermissions` + `takePicture` | Implementado; pendiente prueba de dispositivo |
-| 6. Compartir foto tomada | ImageSource de la captura → `shareImage` | Implementado; pendiente prueba de dispositivo |
-| 7. Google Maps propio | GoogleMapsModule, metadata y clave local restringida | Código listo; falta cuenta/key y visualización real |
-| 8. Marker | `onMapReady` → `map.addMarker` | Implementado; pendiente mapa real |
-| 9. Jasmine prueba reducer | `tests/jasmine/reading.reducer.spec.mjs` | Ocho pruebas ejecutadas y aprobadas |
-| 10. Karma JUnit Reporter | `karma.conf.cjs`, `scripts/check-junit.mjs`, XML generado | Ejecutado y archivo verificado |
+| 1. Firebase y token propio | `firebase-notifications.service.ts`; token generado en pantalla, con tu google-services.json | Verificado en captura Android tras configurar la cuenta propia |
+| 2. Toast de notificación entrante | `onMessage` / `onNotificationTap` → Toasty y registro | Recepción y Toast confirmados por el usuario |
+| 3. Compartir texto | `DeviceMediaService.text` → `shareText` | Prueba manual confirmada por el usuario |
+| 4. Compartir imagen | `DeviceMediaService.cover` → `shareImage` | Prueba manual confirmada por el usuario |
+| 5. Cámara | `requestCameraPermissions` + `takePicture` | Prueba manual confirmada por el usuario |
+| 6. Compartir foto tomada | ImageSource de la captura → `shareImage` | Prueba manual confirmada por el usuario |
+| 7. Google Maps propio | GoogleMapsModule, metadata y clave local restringida | Mapa cargado verificado en captura con configuración propia |
+| 8. Marker | `onMapReady` → `map.addMarker` | Marcador visible en captura Android |
+| 9. Jasmine prueba reducer | `tests/jasmine/reading.reducer.spec.mjs` | Ocho pruebas del reducer/selectores aprobadas; suite Jasmine confirmada también en Windows |
+| 10. Karma JUnit Reporter | `karma.conf.cjs`, `scripts/check-junit.mjs`, XML generado | XML generado; captura Windows con 11 tests y cero errores/fallos |
 
 Guarda capturas o un video de los pasos nativos una vez probados. Para Firebase muestra el estado y una parte del token ocultando el resto, junto al Toast real. Para Maps muestra teselas y marcador. Para Jasmine muestra el total aprobado y el archivo XML generado. El repositorio contiene una copia del reporte local en `docs/evidencias/karma-junit.xml`; cada ejecución regenera su reporte en `reports/karma/junit.xml`.
 
 ## Compatibilidad y límites
 
-Se fijaron versiones de plugins para la base del curso: Firebase Core/Messaging/Messaging Core 3.3.0, Maps 1.7.5, Camera 5.0.15 y Social Share 2.3.0. Messaging Core se fija explícitamente porque Messaging declara una dependencia comodín. No se ha validado esta combinación mediante compilación Gradle/APK en este entorno. El empaquetado AOT y la comprobación estricta de plantillas se documentan por separado.
+Se fijaron versiones de plugins para la base del curso: Firebase Core/Messaging/Messaging Core 3.3.0, Maps 1.7.5, Camera 5.0.15 y Social Share 2.3.0. Messaging Core se fija explícitamente porque Messaging declara una dependencia comodín. El asistente validó AOT y plantillas estrictas en su entorno. El usuario compiló y ejecutó la app Android y confirmó las pruebas nativas en su equipo. La versión exacta de cada herramienta local no se infiere de esas capturas. Las dos procedencias de validación se documentan por separado.
 
 Esta entrega se enfoca en **Android**, como tu flujo previo. Aunque se comprueba el bundle iOS, la configuración propia de Maps/iOS, APNs, firma Apple y prueba de cámara/notificaciones iOS no forman parte de la validación realizada. Para iOS se necesitan macOS/Xcode y credenciales Apple/Firebase de esa plataforma.
 

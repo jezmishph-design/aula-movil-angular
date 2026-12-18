@@ -14,7 +14,34 @@ Actualizado: 18 de diciembre de 2026.
 | Configuración ausente | Rechazo claro sin modificar recursos | `npm run configure:native` explica qué archivo local falta |
 | XML y espacios | Correcto | Manifest, rutas de FileProvider, Info.plist y `git diff --check` |
 
-La cámara, social-share, FCM con token real y el mapa con clave propia **no han sido ejecutados en Android por el asistente**. Requieren la configuración y prueba del usuario según [PROYECTO-NATIVO.md](PROYECTO-NATIVO.md). La confirmación manual de la etapa anterior no acredita estas funciones nuevas. Las pruebas de formato del mensaje solo validan su transformación para el Toast; no prueban la entrega por Firebase.
+La cámara, social-share, FCM y Maps se probaron en Android **por el usuario**, después de configurar sus propias cuentas según [PROYECTO-NATIVO.md](PROYECTO-NATIVO.md). El asistente revisó las capturas y acompañó las pruebas; no ejecutó el emulador del usuario. Las pruebas unitarias de formato del mensaje validan su transformación para el Toast y se distinguen de la prueba manual de recepción real.
+
+## Verificación en Windows y Android reportada por el usuario
+
+El 18 de diciembre de 2026 se completó este recorrido:
+
+| Criterio | Resultado | Procedencia de la evidencia |
+|---|---|---|
+| 1. Token Firebase propio | Token FCM visible en la app Android tras configurar el archivo propio | Captura de Dispositivo revisada durante el acompañamiento |
+| 2. Toast de notificación entrante | Mensaje enviado desde la consola Firebase; recepción y Toast confirmados | Confirmación manual del usuario tras enviar al token de prueba |
+| 3. Compartir texto | Función confirmada como correcta | Confirmación manual del usuario |
+| 4. Compartir imagen | Función confirmada como correcta | Confirmación manual del usuario |
+| 5. Tomar fotografía | Captura y vista previa confirmadas | Confirmación manual del usuario |
+| 6. Compartir fotografía tomada | Función confirmada como correcta | Confirmación manual del usuario |
+| 7. Google Maps propio | Teselas/calles del mapa cargadas en Android | Captura del mapa revisada tras la configuración propia |
+| 8. Marcador | Marcador rojo visible | Captura del mapa revisada |
+| 9. Jasmine y reducer Redux | 11 pruebas Jasmine aprobadas, incluidas ocho de reducer/selectores | Captura de terminal Windows con TOTAL: 11 SUCCESS |
+| 10. Karma JUnit Reporter | Archivo generado; tests=11, errors=0, failures=0 | Captura de Test-Path y lectura del XML en PowerShell |
+
+La configuración local informó que Firebase y Maps quedaron preparados. La app abrió en Android y se revisaron las pantallas nativas. Tras el envío de prueba desde Firebase, el usuario reportó la llegada del mensaje y confirmó el Toast junto con las cuatro pruebas de cámara/compartir. Este registro no amplía la confirmación a casos de error, permisos denegados, cancelación o entrega en segundo plano que no se hayan reportado.
+
+También se recibieron los resultados de Playwright ejecutado en Windows: **4 passed (23.4s)**, con recorridos de escritorio y pantalla estrecha. La descarga del Chromium incluido quedó sin avanzar; las pruebas se completaron usando el Chrome instalado mediante CHROME_BIN, opción prevista en playwright.config.cjs. No fue necesario modificar las pruebas.
+
+La validación automática del commit de implementación también terminó correctamente en [GitHub Actions](https://github.com/jezmishph-design/aula-movil-angular/actions/runs/50307710432), con el artefacto reportes-junit generado. La copia de XML del repositorio conserva la ejecución local del asistente; no se sustituye por un XML del usuario que no se haya recibido.
+
+Las capturas originales se revisaron en la conversación; no se publican aquí tokens FCM completos, API keys, archivos de configuración propios ni huellas personales del certificado. Cada evaluador debe configurar sus propias cuentas antes de probar las integraciones nativas.
+
+npm ci terminó correctamente en Windows, pero informó dependencias obsoletas y 79 vulnerabilidades (3 bajas, 47 moderadas, 25 altas y 4 críticas). Ese informe no se ha remediado ni auditado individualmente en esta revisión. Las pruebas aprobadas verifican funcionamiento; no equivalen a una auditoría de seguridad ni a una validación de producción.
 
 La ejecución local utilizó Chrome Headless 133 y Node 24; CI se configura con Node 22 y el Chrome del runner. El workflow publica reportes JUnit de Karma y Playwright. Las pruebas funcionales web usan un servidor del build de producción y se cierran al finalizar.
 

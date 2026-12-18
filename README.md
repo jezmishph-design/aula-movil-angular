@@ -10,7 +10,7 @@ Aplicación educativa con **Angular + NativeScript, Express, SQLite y Redux medi
 
 La versión 3.0 agrega **Menú → Dispositivo** en Android: Firebase Messaging y token FCM, Toast de mensajes entrantes, compartir texto e imagen, cámara con vista previa y compartir fotografía, y Google Maps con un marcador. Las claves propias se aplican localmente con `npm run configure:native`; consulta la **[guía completa del último proyecto](docs/PROYECTO-NATIVO.md)** antes de ejecutar Android. Ahora se requiere el archivo propio de Firebase para compilar la app nativa.
 
-**Pendiente para acreditar toda la última consigna:** conectar la cuenta propia de Firebase/Google Maps y realizar el recorrido en Android. El código y los bundles no sustituyen esa demostración. La versión web incluye una página informativa de Dispositivo; los plugins se ejecutan en la app nativa.
+**Última consigna verificada:** el usuario configuró sus propias cuentas, ejecutó la app Android y confirmó la recepción de notificaciones con Toast, compartir texto e imágenes, cámara y compartir la fotografía. Las capturas revisadas muestran token FCM, mapa cargado y marcador. Jasmine y el XML JUnit también se comprobaron en Windows. El [registro de validación](docs/VALIDACION.md#verificación-en-windows-y-android-reportada-por-el-usuario) distingue las evidencias visuales, las confirmaciones manuales y las pruebas automáticas. La versión web incluye una página informativa de Dispositivo; los plugins se ejecutan en la app nativa.
 
 - `npm test`: 31 pruebas de cliente, nueve de API y 11 Jasmine en Chrome Headless.
 - `npm run test:jasmine`: suite del reducer y presentación de notificaciones; genera y verifica `reports/karma/junit.xml`.
@@ -114,7 +114,7 @@ npm run bundle:android
 npm run bundle:ios
 ```
 
-npm test incluye 40 pruebas de cliente y API/SQLite. Entre ellas se comprueban enlaces por ID, escritura bloqueada, persistencia de notas/lecturas, paginación, autorización y límites. Los bundles comprueban JS/CSS/AOT; no construyen APK ni ejecutan controles nativos. [VALIDACION.md](docs/VALIDACION.md) detalla qué se comprobó realmente y qué debe probarse en el emulador y con ngrok.
+npm test incluye 51 pruebas: 31 de cliente, nueve de API/SQLite y 11 Jasmine. Entre ellas se comprueban enlaces por ID, escritura bloqueada, persistencia de notas/lecturas, paginación, autorización y límites. Los bundles comprueban JS/CSS/AOT; no construyen APK ni ejecutan controles nativos. [VALIDACION.md](docs/VALIDACION.md) detalla qué se comprobó realmente y qué debe probarse en el emulador y con ngrok.
 
 CORS permite por defecto http://localhost:4200 y http://127.0.0.1:4200. AULA_WEB_ORIGIN admite una lista de orígenes separada por comas si necesitas servir la web en otro dominio. PORT cambia el puerto de la API; AULA_DB_PATH cambia la ruta de SQLite. Ninguna credencial de ngrok se coloca en el código.
 
@@ -128,7 +128,7 @@ CORS permite por defecto http://localhost:4200 y http://127.0.0.1:4200. AULA_WEB
 - Sin clave, crear talleres solo está permitido desde conexiones locales directas, sin cabeceras de proxy y con origen web permitido si existe. A través de ngrok se necesita AULA_WRITE_TOKEN en el servidor y su valor en Settings → Clave para crear talleres. La búsqueda sigue pública. Consulta NGROK.md.
 - La clave se asocia a la URL base guardada y se envía únicamente en POST, nunca en búsquedas ni pruebas de conexión. Fuera de las direcciones locales de desarrollo se exige HTTPS para enviarla. No se incluye ninguna clave real en el repositorio.
 
-Esta protección corresponde a una demostración de una sola instancia; no constituye un sistema de cuentas o roles. La ejecución en Android y el túnel personal de ngrok deben comprobarse en el equipo del usuario.
+Esta protección corresponde a una demostración de una sola instancia; no constituye un sistema de cuentas o roles. La ejecución de Android y el túnel personal de ngrok se comprobaron en el equipo del usuario, según el registro de validación. Cada nueva instalación utiliza su propia configuración local.
 
 ## Archivos y procedencia
 
